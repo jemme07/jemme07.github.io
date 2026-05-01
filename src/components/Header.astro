@@ -1,5 +1,7 @@
 ---
 import { navigation } from '../data/navigation';
+import { siteMeta } from '../data/site';
+import ParticleField from './ParticleField.astro';
 
 interface Props {
   currentPath: string;
@@ -8,11 +10,16 @@ interface Props {
 const { currentPath } = Astro.props;
 ---
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="site-title" href="/">Jaime Salcido</a>
+<aside class="left-rail" aria-label="Site identity and navigation">
+  <div class="left-rail-bg">
+    <ParticleField />
+  </div>
+  <div class="left-rail-content">
+    <a class="site-title" href="/">{siteMeta.name}</a>
+    <p class="site-subtitle">{siteMeta.title}</p>
+
     <nav aria-label="Primary navigation">
-      <ul class="nav-list">
+      <ul class="rail-nav">
         {navigation.map((item) => {
           const active = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
 
@@ -26,19 +33,23 @@ const { currentPath } = Astro.props;
         })}
       </ul>
     </nav>
+
+    <p class="rail-links">
+      <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a>
+      <span aria-hidden="true">·</span>
+      <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>
+    </p>
+
     <div class="header-actions" aria-label="Display preferences">
       <button type="button" class="toggle-btn" data-theme-toggle aria-label="Toggle dark and light mode">
         Theme
-      </button>
-      <button
-        type="button"
-        class="toggle-btn"
-        data-particle-toggle
-        aria-label="Toggle particle background"
-      >
+    </div>
+      <button type="button" class="toggle-btn" data-particle-toggle aria-label="Toggle particle background">
         Particles
       </button>
     </div>
+  </div>
+</aside>
   </div>
 </header>
 

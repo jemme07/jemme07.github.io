@@ -32,10 +32,14 @@ const pageTitle = `${title} | ${siteMeta.name}`;
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <Header currentPath={Astro.url.pathname} />
-    <main id="main-content" class="container main-content">
-      <slot />
-    </main>
-    <Footer />
+    <div class="site-shell">
+      <Header currentPath={Astro.url.pathname} />
+      <div class="content-column">
+        <main id="main-content" class="main-content">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
   </body>
 </html>
