@@ -19,7 +19,7 @@ from astropy import constants as astro_constants
 from bokeh.io import curdoc
 from bokeh.layouts import column, row
 from bokeh.models import ColumnDataSource, InlineStyleSheet, Range1d
-from bokeh.models.widgets import Slider
+from bokeh.models.widgets import Slider, Div
 from bokeh.plotting import figure
 from bokeh.themes import built_in_themes
 from numpy.typing import NDArray
@@ -382,6 +382,31 @@ def add_errorbars(
     plot.multi_line(err_xs, err_ys, color=color, line_alpha=0.5)
 
 
+def style_plot_for_readability(plot: Any, x_label: str, y_label: str, legend_location: str | None = "top_left") -> None:
+    """Apply consistent, readable styling to a plot.
+
+    Args:
+        plot: Bokeh figure.
+        x_label: x-axis label.
+        y_label: y-axis label.
+        legend_location: Legend position, or None to disable legend placement.
+    """
+    plot.xaxis.axis_label = x_label
+    plot.yaxis.axis_label = y_label
+
+    plot.title.text_font_size = "12pt"
+    plot.xaxis.axis_label_text_font_size = "10pt"
+    plot.yaxis.axis_label_text_font_size = "10pt"
+    plot.xaxis.major_label_text_font_size = "9pt"
+    plot.yaxis.major_label_text_font_size = "9pt"
+
+    if legend_location is not None:
+        plot.legend.location = legend_location
+        plot.legend.label_text_font_size = "9pt"
+        plot.legend.background_fill_alpha = 0.88
+        plot.legend.click_policy = "mute"
+
+
 def compute_curves(
     t_value: float,
     eps_n: float,
@@ -456,20 +481,30 @@ source_lambda_line = ColumnDataSource(data={"x": lambda_line0, "y": np.asarray([
 # Figures
 # -----------------------------
 
-plot_hmf = make_square_log_figure("Halo mass function", (1e10, 2e16), (1e-8, 1e0))
-plot_hmf.line("x", "y", source=source_hmf, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
-plot_hmf.xaxis.axis_label = "Halo Mass [M_sun]"
-plot_hmf.yaxis.axis_label = "dn/dlog(Halo Mass) [cMpc^-3 dex^-1]"
+plot_hmf = make_square_log_figure("How many dark matter halos exist at each mass?", (1e10, 2e16), (1e-8, 1e0))
+plot_hmf.line("x", "y", source=source_hmf, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
+style_plot_for_readability(
+    plot_hmf,
+    x_label="Halo mass (solar masses)",
+    y_label="Halo number density (per Mpc^3 per log mass)",
+)
 
-plot_shmr = make_square_log_figure("Stellar-Halo mass ratio", (1e10, 2e16), (1e-4, 1e0))
-plot_shmr.line("x", "y", source=source_shmr, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
-plot_shmr.xaxis.axis_label = "Halo Mass [M_sun]"
-plot_shmr.yaxis.axis_label = "Stellar Mass / Halo Mass"
+plot_shmr = make_square_log_figure("How efficiently do halos convert gas into stars?", (1e10, 2e16), (1e-4, 1e0))
+plot_shmr.line("x", "y", source=source_shmr, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
+style_plot_for_readability(
+    plot_shmr,
+    x_label="Halo mass (solar masses)",
+    y_label="Stellar-to-halo mass ratio",
+)
 
-plot_smf = make_square_log_figure("Stellar mass function", (1e7, 2e13), (1e-7, 1e0))
-plot_smf.line("x", "y", source=source_smf, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
-plot_smf.xaxis.axis_label = "Stellar Mass [M_sun]"
-plot_smf.yaxis.axis_label = "dn/dlog(Stellar Mass) [cMpc^-3 dex^-1]"
+plot_smf = make_square_log_figure("How many galaxies exist at each stellar mass?", (1e7, 2e13), (1e-7, 1e0))
+plot_smf.line("x", "y", source=source_smf, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
+style_plot_for_readability(
+    plot_smf,
+    x_label="Stellar mass (solar masses)",
+    y_label="Galaxy number density (per Mpc^3 per log mass)",
+    legend_location="bottom_left",
+)
 
 moustakas = read_table(
     DATA_DIR / "moustakas_z0.01_z0.20.smf",
@@ -485,7 +520,7 @@ moustakas_y = moustakas["ND"].to_numpy(dtype=float)
 moustakas_err_plus = moustakas["err_plus"].to_numpy(dtype=float)
 moustakas_err_min = moustakas["err_min"].to_numpy(dtype=float)
 
-plot_smf.scatter(moustakas_x, moustakas_y, color=POINT_COLOR, size=4, fill_alpha=0.25, legend_label="Moustakas et al. (2013)")
+plot_smf.scatter(moustakas_x, moustakas_y, color=POINT_COLOR, size=4, fill_alpha=0.25, legend_label="Observed: Moustakas et al. (2013)")
 add_errorbars(plot_smf, moustakas_x, moustakas_y, moustakas_err_min, moustakas_err_plus)
 
 baldry = read_table(
@@ -509,15 +544,17 @@ plot_smf.scatter(
     size=4,
     fill_alpha=0.25,
     marker="square",
-    legend_label="Baldry et al. (2012)",
+    legend_label="Observed: Baldry et al. (2012)",
 )
 add_errorbars(plot_smf, baldry_x, baldry_y, baldry_err_min, baldry_err_plus)
-plot_smf.legend.location = "bottom_left"
 
-plot_ssfr = make_square_log_figure("sSFR", (1e8, 2e12), (1e-2, 1e1))
-plot_ssfr.line("x", "y", source=source_ssfr, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
-plot_ssfr.xaxis.axis_label = "Stellar Mass [M_sun]"
-plot_ssfr.yaxis.axis_label = "sSFR [Gyr^-1]"
+plot_ssfr = make_square_log_figure("How quickly are galaxies growing?", (1e8, 2e12), (1e-2, 1e1))
+plot_ssfr.line("x", "y", source=source_ssfr, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
+style_plot_for_readability(
+    plot_ssfr,
+    x_label="Stellar mass (solar masses)",
+    y_label="Specific star-formation rate (per Gyr)",
+)
 
 gilbank = pd.read_csv(DATA_DIR / "GB_2010.csv", names=["x", "y", "err_min", "err_plus"])
 gilbank_x = gilbank["x"].to_numpy(dtype=float)
@@ -525,15 +562,27 @@ gilbank_y = gilbank["y"].to_numpy(dtype=float)
 gilbank_err_min = gilbank["err_min"].to_numpy(dtype=float)
 gilbank_err_plus = gilbank["err_plus"].to_numpy(dtype=float)
 
-plot_ssfr.scatter(gilbank_x, gilbank_y, color=POINT_COLOR, size=4, fill_alpha=0.25, legend_label="Gilbank et al. (2010)")
+plot_ssfr.scatter(gilbank_x, gilbank_y, color=POINT_COLOR, size=4, fill_alpha=0.25, legend_label="Observed: Gilbank et al. (2010)")
 add_errorbars(plot_ssfr, gilbank_x, gilbank_y, gilbank_err_min, gilbank_err_plus)
 
-plot_rho_sfr = make_square_log_figure("rho_SFR", (0.6, 40.0), (1e-3, 1e1))
+plot_rho_sfr = make_square_log_figure("How fast does the Universe form stars over time?", (0.6, 40.0), (1e-3, 1e1))
 plot_rho_sfr.line([13.8, 13.8], [1e-3, 1e2], line_width=2, line_alpha=0.6, color="lightslategray", line_dash=[4, 4])
-plot_rho_sfr.line("x", "y", source=source_lambda_line, line_width=2, line_alpha=0.7, color=LAMBDA_LINE_COLOR, line_dash=[5, 5])
-plot_rho_sfr.line("x", "y", source=source_rho_sfr, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
-plot_rho_sfr.xaxis.axis_label = "Age of the Universe [Gyr]"
-plot_rho_sfr.yaxis.axis_label = "rho_SFR [M_sun yr^-1 cMpc^-3]"
+plot_rho_sfr.line(
+    "x",
+    "y",
+    source=source_lambda_line,
+    line_width=2,
+    line_alpha=0.7,
+    color=LAMBDA_LINE_COLOR,
+    line_dash=[5, 5],
+    legend_label="Lambda-dominated era marker",
+)
+plot_rho_sfr.line("x", "y", source=source_rho_sfr, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
+style_plot_for_readability(
+    plot_rho_sfr,
+    x_label="Age of the Universe (Gyr)",
+    y_label="Cosmic star-formation density (solar masses / year / Mpc^3)",
+)
 
 csfr = read_table(
     DATA_DIR / "csfrs_new.dat",
@@ -550,7 +599,7 @@ csfr_y = np.power(10.0, csfr["LogCSFR"].to_numpy(dtype=float))
 csfr_err_min = csfr["err_min"].to_numpy(dtype=float)
 csfr_err_plus = csfr["err_plus"].to_numpy(dtype=float)
 
-plot_rho_sfr.scatter(csfr_t, csfr_y, color=POINT_COLOR, size=4, fill_alpha=0.25)
+plot_rho_sfr.scatter(csfr_t, csfr_y, color=POINT_COLOR, size=4, fill_alpha=0.25, legend_label="Observed cosmic SFR")
 add_errorbars(plot_rho_sfr, csfr_t, csfr_y, csfr_err_min, csfr_err_plus)
 
 
@@ -558,12 +607,12 @@ add_errorbars(plot_rho_sfr, csfr_t, csfr_y, csfr_err_min, csfr_err_plus)
 # Widgets and callback
 # -----------------------------
 
-lambda_factor_slider = Slider(title="x, where Lambda = x * Lambda0", value=1.0, start=1e-8, end=5.0, step=0.1)
-time_slider = Slider(title="t", value=INITIAL_T, start=0.1, end=float(TLAMBDA * 2.0), step=0.1)
-eps_n_slider = Slider(title="eps_N", value=INITIAL_EPS_N, start=0.01, end=1.0, step=0.01)
-alpha_slider = Slider(title="alpha", value=INITIAL_ALPHA, start=0.01, end=2.5, step=0.01)
-beta_slider = Slider(title="beta", value=INITIAL_BETA, start=0.01, end=0.99, step=0.01)
-log_mcrit_slider = Slider(title="log10(m_crit)", value=INITIAL_LOG_MCRIT, start=8.0, end=16.0, step=0.1)
+lambda_factor_slider = Slider(title="Dark-energy scaling x (Lambda = x * Lambda0)", value=1.0, start=1e-8, end=5.0, step=0.1)
+time_slider = Slider(title="Universe age t (Gyr)", value=INITIAL_T, start=0.1, end=float(TLAMBDA * 2.0), step=0.1)
+eps_n_slider = Slider(title="Efficiency normalization (eps_N)", value=INITIAL_EPS_N, start=0.01, end=1.0, step=0.01)
+alpha_slider = Slider(title="Low-mass slope (alpha)", value=INITIAL_ALPHA, start=0.01, end=2.5, step=0.01)
+beta_slider = Slider(title="High-mass slope (beta)", value=INITIAL_BETA, start=0.01, end=0.99, step=0.01)
+log_mcrit_slider = Slider(title="Characteristic mass log10(m_crit / M_sun)", value=INITIAL_LOG_MCRIT, start=8.0, end=16.0, step=0.1)
 
 slider_stylesheet = InlineStyleSheet(
         css=f"""
@@ -631,6 +680,15 @@ for widget in [
 
 
 controls = column(
+    Div(
+        text="""
+        <div style='font-size: 0.92rem; line-height: 1.45;'>
+          <strong>How to read these plots</strong><br>
+          Blue lines are model predictions. Turquoise points are observed data from the literature.
+          Move the sliders to see how assumptions change the predictions.
+        </div>
+        """
+    ),
     lambda_factor_slider,
     time_slider,
     eps_n_slider,
