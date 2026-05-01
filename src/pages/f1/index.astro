@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const methods = [
+  {
+    name: 'Modelling under changing conditions',
+    summary:
+      'Transfer of simulation thinking to applied settings where processes drift and assumptions need regular re-checking.',
+  },
+  {
+    name: 'Feature extraction from noisy signals',
+    summary:
+      'Use of physically informed feature choices, rather than only black-box optimisation, to preserve interpretability.',
+  },
+  {
+    name: 'Decision-making under uncertainty',
+    summary:
+      'Practical work with uncertainty intervals, scenario testing, and trade-offs between speed and confidence.',
+  },
+];
+---
+
+<BaseLayout title="F1 / Data Science" description="Applied data work and transfer of modelling methods to motorsport contexts.">
+  <h1>F1 / Data Science</h1>
+  <p class="page-intro">
+    The same habits that matter in cosmology also matter in applied work: explicit assumptions,
+    uncertainty-aware modelling, and careful interpretation of noisy data.
+  </p>
+
+  <div class="cards">
+    {methods.map((method) => (
+      <ProjectCard name={method.name} summary={method.summary} />
+    ))}
+  </div>
+
+  <h2>Example Concept: Plank Wear Modelling</h2>
+  <p>
+    At a high level, plank wear can be treated as a sequential inference problem: combine telemetry,
+    setup, and track-state proxies to estimate wear trajectories and risk windows during a session.
+  </p>
+  <p>
+    The objective is not just raw prediction accuracy. It is to provide stable, interpretable estimates
+    that support decisions under time pressure, without exposing confidential implementation details.
+  </p>
+</BaseLayout>

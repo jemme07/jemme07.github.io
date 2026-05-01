@@ -1,0 +1,16 @@
+---
+import { siteMeta } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      <strong>{siteMeta.name}</strong> · Cosmology, simulations, and applied data work
+    </p>
+    <p class="footer-links">
+      <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a>
+      <span aria-hidden="true">·</span>
+      <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>
+    </p>
+  </div>
+</footer>

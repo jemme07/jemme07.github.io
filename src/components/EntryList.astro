@@ -1,0 +1,36 @@
+---
+interface Entry {
+  id: string;
+  data: {
+    title: string;
+    description: string;
+    published: Date;
+  };
+}
+
+interface Props {
+  entries: Entry[];
+  basePath: '/explainers' | '/notes';
+}
+
+const { entries, basePath } = Astro.props;
+const toSlug = (id: string) => id.replace(/\.md$/i, '');
+---
+
+<div class="entry-list">
+  {entries.map((entry) => (
+    <article class="entry-card">
+      <p class="entry-date">
+        {entry.data.published.toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        })}
+      </p>
+      <h3>
+        <a href={`${basePath}/${toSlug(entry.id)}`}>{entry.data.title}</a>
+      </h3>
+      <p>{entry.data.description}</p>
+    </article>
+  ))}
+</div>

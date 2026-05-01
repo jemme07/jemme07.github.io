@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ParticleField from '../components/ParticleField.astro';
+---
+
+<BaseLayout
+	title="Home"
+	description="Astrophysics research and applied data science across cosmology, simulations, and complex systems."
+>
+	<div class="hero-shell" style="margin-bottom: 2rem;">
+		<ParticleField />
+		<Hero />
+	</div>
+
+	<section>
+		<h2>What You Will Find Here</h2>
+		<div class="cards">
+			<article class="card">
+				<h3>Research</h3>
+				<p>
+					Current work in cosmology, simulation-based inference, baryonic feedback, and large-scale
+					structure.
+				</p>
+			</article>
+			<article class="card">
+				<h3>Explainers</h3>
+				<p>
+					Concise technical explainers designed to make assumptions and uncertainty visible.
+				</p>
+			</article>
+			<article class="card">
+				<h3>Notes</h3>
+				<p>
+					Brief reflections on scientific practice, communication, and decision-making under constraint.
+				</p>
+			</article>
+		</div>
+	</section>
+</BaseLayout>

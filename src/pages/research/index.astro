@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { researchThemes, selectedProjects } from '../../data/research';
+import { siteMeta } from '../../data/site';
+---
+
+<BaseLayout title="Research" description="Research in cosmology, hydrodynamical simulations, and large-scale structure.">
+  <h1>Research</h1>
+  <p class="page-intro">
+    My research sits at the intersection of cosmology, hydrodynamical simulations, and inference under
+    realistic uncertainty. A recurring question is how astrophysical baryonic processes alter the
+    observables used for cosmological constraints.
+  </p>
+  <p class="page-intro">
+    I focus on building methods that stay interpretable while remaining robust to modelling assumptions,
+    simulation choices, and survey systematics.
+  </p>
+
+  <h2>Key Themes</h2>
+  <ul>
+    {researchThemes.map((theme) => (
+      <li>{theme}</li>
+    ))}
+  </ul>
+
+  <h2>Selected Projects</h2>
+  <div class="cards">
+    {selectedProjects.map((project) => (
+      <ProjectCard name={project.name} summary={project.summary} />
+    ))}
+  </div>
+
+  <h2>Profiles</h2>
+  <p>
+    Full publication lists and citation records are available on
+    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a>
+    and
+    <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>.
+  </p>
+</BaseLayout>

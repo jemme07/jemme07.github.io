@@ -1,0 +1,82 @@
+---
+import { navigation } from '../data/navigation';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-title" href="/">Jaime Salcido</a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-list">
+        {navigation.map((item) => {
+          const active = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+
+          return (
+            <li>
+              <a href={item.href} aria-current={active ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <div class="header-actions" aria-label="Display preferences">
+      <button type="button" class="toggle-btn" data-theme-toggle aria-label="Toggle dark and light mode">
+        Theme
+      </button>
+      <button
+        type="button"
+        class="toggle-btn"
+        data-particle-toggle
+        aria-label="Toggle particle background"
+      >
+        Particles
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const themeButton = document.querySelector('[data-theme-toggle]');
+  const particleButton = document.querySelector('[data-particle-toggle]');
+
+  const getTheme = () => document.documentElement.dataset.theme || 'light';
+  const getParticles = () => localStorage.getItem('particles-enabled') !== 'false';
+
+  const setThemeLabel = () => {
+    if (!themeButton) return;
+    const dark = getTheme() === 'dark';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.textContent = dark ? 'Dark' : 'Light';
+  };
+
+  const setParticleLabel = () => {
+    if (!particleButton) return;
+    const enabled = getParticles();
+    particleButton.setAttribute('aria-pressed', String(enabled));
+    particleButton.textContent = enabled ? 'Particles on' : 'Particles off';
+  };
+
+  themeButton?.addEventListener('click', () => {
+    const next = getTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme-preference', next);
+    setThemeLabel();
+  });
+
+  particleButton?.addEventListener('click', () => {
+    const next = !getParticles();
+    localStorage.setItem('particles-enabled', String(next));
+    window.dispatchEvent(new CustomEvent('particles:toggle', { detail: { enabled: next } }));
+    setParticleLabel();
+  });
+
+  setThemeLabel();
+  setParticleLabel();
+</script>

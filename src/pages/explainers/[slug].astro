@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const toSlug = (id: string) => id.replace(/\.md$/i, '');
+  const entries = await getCollection('explainers', ({ data }) =>
+    import.meta.env.DEV ? true : !data.draft,
+  );
+
+  return entries.map((entry) => ({
+    params: { slug: toSlug(entry.id) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <article class="prose">
+    <p class="entry-date">
+      {entry.data.published.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      })}
+    </p>
+    <h1>{entry.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>
