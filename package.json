@@ -13,6 +13,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/michroma": "^5.2.8",
+    "@fontsource/orbitron": "^5.2.8",
+    "@fortawesome/fontawesome-free": "^7.2.0",
     "astro": "^6.2.1",
     "particles.js": "^2.0.0"
   }
