@@ -13,6 +13,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.2.1"
+    "astro": "^6.2.1",
+    "particles.js": "^2.0.0"
   }
 }

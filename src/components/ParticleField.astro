@@ -1,85 +1,134 @@
 <section class="particle-wrap" aria-hidden="true">
-  <canvas id="particle-canvas"></canvas>
+  <div id="particles-js"></div>
 </section>
+
+<script is:inline src="/vendor/particles.js"></script>
 
 <script is:inline>
   const root = document.querySelector('.particle-wrap');
-  const canvas = document.getElementById('particle-canvas');
+  const host = document.getElementById('particles-js');
 
-  if (!root || !canvas) {
+  if (!root || !host) {
     throw new Error('Particle field failed to initialise.');
   }
 
-  const context = canvas.getContext('2d');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const getParticlesEnabled = () => localStorage.getItem('particles-enabled') !== 'false';
 
-  let particles = [];
-  let raf = 0;
-
-  const resetCanvas = () => {
-    const rect = root.getBoundingClientRect();
-    canvas.width = Math.floor(rect.width * window.devicePixelRatio);
-    canvas.height = Math.floor(rect.height * window.devicePixelRatio);
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
-    context.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+  const particlesConfig = {
+    particles: {
+      number: {
+        value: 192,
+        density: {
+          enable: true,
+          value_area: 920,
+        },
+      },
+      color: {
+        value: ['#d9ecff', '#9ec8eb', '#7fafd8'],
+      },
+      shape: {
+        type: 'circle',
+        polygon: {
+          nb_sides: 6,
+        },
+      },
+      opacity: {
+        value: 0.4,
+        random: true,
+      },
+      size: {
+        value: 3.5,
+        random: true,
+      },
+      line_linked: {
+        enable: true,
+        distance: 170,
+        color: '#95bde4',
+        opacity: 0.3,
+        width: 1,
+      },
+      move: {
+        enable: true,
+        speed: 0.62,
+        direction: 'none',
+        random: true,
+        straight: false,
+        out_mode: 'out',
+        bounce: false,
+      },
+    },
+    interactivity: {
+      detect_on: 'canvas',
+      events: {
+        onhover: {
+          enable: true,
+          mode: 'grab',
+        },
+        onclick: {
+          enable: false,
+          mode: 'push',
+        },
+        resize: true,
+      },
+      modes: {
+        grab: {
+          distance: 200,
+          line_linked: {
+            opacity: 0.55,
+          },
+        },
+      },
+    },
+    retina_detect: true,
   };
 
-  const spawn = () => {
-    const width = canvas.width / window.devicePixelRatio;
-    const height = canvas.height / window.devicePixelRatio;
-    const count = Math.max(14, Math.min(36, Math.floor((width * height) / 26000)));
+  const hasLibrary = () => typeof window.particlesJS === 'function';
 
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      r: 1 + Math.random() * 1.8,
-    }));
-  };
+  const destroy = () => {
+    if (!Array.isArray(window.pJSDom) || window.pJSDom.length === 0) return;
 
-  const draw = () => {
-    const width = canvas.width / window.devicePixelRatio;
-    const height = canvas.height / window.devicePixelRatio;
-
-    context.clearRect(0, 0, width, height);
-
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > width) p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
-
-      context.beginPath();
-      context.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      context.fillStyle = 'rgba(107, 127, 170, 0.35)';
-      context.fill();
+    for (const instance of window.pJSDom) {
+      instance.pJS.fn.vendors.destroypJS();
     }
 
-    raf = requestAnimationFrame(draw);
+    window.pJSDom = [];
+    host.innerHTML = '';
   };
 
+  const init = () => {
+    if (!hasLibrary()) return;
+    destroy();
+    window.particlesJS('particles-js', particlesConfig);
+  };
+
+  const shouldShow = () => !reducedMotionQuery.matches && getParticlesEnabled();
+
   const start = () => {
-    if (reducedMotion || !getParticlesEnabled()) {
+    if (!shouldShow()) {
       root.style.display = 'none';
-      cancelAnimationFrame(raf);
+      destroy();
       return;
     }
 
     root.style.display = 'block';
-    resetCanvas();
-    spawn();
-    cancelAnimationFrame(raf);
-    draw();
+    init();
+  };
+
+  const waitForLibraryThenStart = () => {
+    if (hasLibrary()) {
+      start();
+      return;
+    }
+
+    window.setTimeout(waitForLibraryThenStart, 32);
   };
 
   window.addEventListener('resize', start);
   window.addEventListener('particles:toggle', start);
   window.addEventListener('storage', start);
+  reducedMotionQuery.addEventListener('change', start);
 
-  start();
+  waitForLibraryThenStart();
 </script>

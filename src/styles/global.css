@@ -1,15 +1,19 @@
 :root {
   --bg: #f8f7f4;
   --bg-soft: #f1eee7;
+  --bg-elevated: #fcfbf8;
   --text: #1d232b;
   --muted: #4b5665;
   --line: #d7d3c9;
   --accent: #1f4f7a;
   --accent-soft: #d7e6f3;
+  --accent-ink: #183f63;
   --focus: #b65a20;
   --max: 72rem;
-  --radius: 0.55rem;
-  --shadow: 0 8px 30px rgba(20, 24, 35, 0.08);
+  --radius: 0.7rem;
+  --radius-soft: 0.95rem;
+  --shadow: 0 16px 40px rgba(20, 24, 35, 0.09);
+  --shadow-soft: 0 6px 20px rgba(20, 24, 35, 0.05);
   --font-serif: Charter, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   --font-sans: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Helvetica, sans-serif;
 }
@@ -17,13 +21,16 @@
 :root[data-theme='dark'] {
   --bg: #15191f;
   --bg-soft: #1d222b;
+  --bg-elevated: #1b2028;
   --text: #eef2f7;
   --muted: #b5c0cf;
   --line: #333a44;
   --accent: #82b8e6;
   --accent-soft: #1f3348;
+  --accent-ink: #9fc8ee;
   --focus: #f4aa70;
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.24);
 }
 
 * {
@@ -40,10 +47,21 @@ body {
   color: var(--text);
   background:
     radial-gradient(circle at 10% 10%, rgba(93, 127, 170, 0.08), transparent 40%),
-    radial-gradient(circle at 90% 0%, rgba(182, 90, 32, 0.07), transparent 35%),
+    radial-gradient(circle at 88% -10%, rgba(182, 90, 32, 0.08), transparent 36%),
+    radial-gradient(circle at 50% 120%, rgba(93, 127, 170, 0.06), transparent 45%),
     var(--bg);
   font-family: var(--font-serif);
   line-height: 1.75;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, transparent 0 95%, color-mix(in srgb, var(--line) 38%, transparent) 95% 96%, transparent 96%);
+  background-size: 32px 1px;
+  opacity: 0.16;
 }
 
 .container {
@@ -53,7 +71,7 @@ body {
 
 .main-content {
   min-height: calc(100dvh - 10rem);
-  padding-block: 3rem 4rem;
+  padding-block: 3.4rem 4.2rem;
   animation: reveal 380ms ease-out;
 }
 
@@ -81,8 +99,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: blur(8px);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
   border-bottom: 1px solid var(--line);
 }
 
@@ -98,9 +116,14 @@ body {
   color: var(--text);
   text-decoration: none;
   font-family: var(--font-sans);
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-  font-weight: 650;
+  font-size: 1.02rem;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+  transition: color 180ms ease;
+}
+
+.site-title:hover {
+  color: var(--accent-ink);
 }
 
 .nav-list {
@@ -116,14 +139,17 @@ body {
 .nav-list a {
   color: var(--muted);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 0.15rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.24rem 0.6rem;
+  transition: all 180ms ease;
 }
 
 .nav-list a[aria-current='page'],
 .nav-list a:hover {
   color: var(--text);
-  border-bottom-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--bg-elevated) 70%, var(--accent-soft));
 }
 
 .header-actions {
@@ -137,13 +163,15 @@ body {
   background: var(--bg-soft);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 0.77rem;
-  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  padding: 0.36rem 0.7rem;
   cursor: pointer;
+  transition: all 160ms ease;
 }
 
 .toggle-btn:hover {
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--bg-elevated) 75%, var(--accent-soft));
 }
 
 h1,
@@ -154,14 +182,15 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(1.95rem, 4.2vw, 3.15rem);
   margin-bottom: 1rem;
+  letter-spacing: 0.01em;
 }
 
 h2 {
-  font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+  font-size: clamp(1.35rem, 2.6vw, 1.82rem);
   margin-top: 2.6rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.8rem;
 }
 
 h3 {
@@ -177,6 +206,8 @@ li {
 
 a {
   color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.17em;
 }
 
 a:focus-visible,
@@ -196,10 +227,16 @@ button:focus-visible {
 
 .hero-shell {
   position: relative;
-  padding: 2.2rem;
+  padding: 2.3rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: linear-gradient(140deg, var(--bg-soft), color-mix(in srgb, var(--bg) 88%, transparent));
+  border-radius: var(--radius-soft);
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--bg) 64%, transparent), color-mix(in srgb, var(--bg-soft) 34%, transparent)),
+    linear-gradient(180deg, rgba(8, 15, 26, 0.1), rgba(8, 15, 26, 0.26)),
+    url('/images/cosmo-hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: normal, multiply, normal;
   box-shadow: var(--shadow);
   overflow: hidden;
 }
@@ -208,12 +245,87 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 0.98;
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
+}
+
+.hero-content h1,
+.hero-content p,
+.hero-content li {
+  color: #eaf1fb;
+  text-shadow: 0 1px 2px rgba(6, 10, 18, 0.42);
+}
+
+.hero-content .eyebrow {
+  color: #c9ddf4;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 1.4rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 1fr);
+}
+
+.hero-lead {
+  font-size: clamp(1.04rem, 2vw, 1.2rem);
+  line-height: 1.72;
+  margin-top: 0.4rem;
+}
+
+.hero-links {
+  margin-top: 1.3rem;
+  font-family: var(--font-sans);
+  color: var(--muted);
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-links a {
+  text-decoration: none;
+  color: #d9edff;
+  border: 1px solid rgba(150, 191, 231, 0.7);
+  border-radius: 999px;
+  padding: 0.25rem 0.62rem;
+  background: rgba(13, 24, 40, 0.32);
+}
+
+.hero-meta {
+  border: 1px solid rgba(160, 195, 229, 0.5);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: rgba(10, 18, 31, 0.44);
+  box-shadow: 0 10px 24px rgba(3, 8, 16, 0.36);
+}
+
+.hero-meta h2 {
+  font-size: 1rem;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #d8ebff;
+}
+
+.hero-meta ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.hero-meta li {
+  margin: 0.18rem 0;
+  font-size: 0.95rem;
+  color: #e6f2ff;
+}
+
+#particles-js {
+  width: 100%;
+  height: 100%;
 }
 
 .particle-wrap canvas {
@@ -224,7 +336,7 @@ button:focus-visible {
 .cards,
 .entry-list {
   display: grid;
-  gap: 1rem;
+  gap: 1.05rem;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 }
 
@@ -232,8 +344,17 @@ button:focus-visible {
 .entry-card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1rem;
-  background: color-mix(in srgb, var(--bg) 94%, var(--bg-soft));
+  padding: 1.05rem;
+  background: color-mix(in srgb, var(--bg-elevated) 90%, var(--bg-soft));
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card:hover,
+.entry-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: var(--shadow);
 }
 
 .entry-date {
@@ -245,6 +366,7 @@ button:focus-visible {
 
 .prose {
   max-width: 76ch;
+  font-size: 1.03rem;
 }
 
 .prose p {
@@ -254,12 +376,26 @@ button:focus-visible {
 .page-intro {
   max-width: 76ch;
   color: var(--muted);
-  margin-bottom: 2rem;
+  margin-bottom: 1.45rem;
+}
+
+.highlights {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 2.2rem;
+  padding: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, var(--accent-soft));
+}
+
+.highlights p {
+  margin: 0;
 }
 
 .site-footer {
   border-top: 1px solid var(--line);
-  padding-block: 1.2rem 1.8rem;
+  padding-block: 1.4rem 2rem;
   font-size: 0.95rem;
 }
 
@@ -283,6 +419,10 @@ button:focus-visible {
     padding-block: 0.7rem;
   }
 
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
   .nav-list {
     width: 100%;
     overflow-x: auto;
@@ -297,6 +437,10 @@ button:focus-visible {
 
   .hero-shell {
     padding: 1.3rem;
+  }
+
+  .highlights {
+    padding: 0.85rem;
   }
 }
 
