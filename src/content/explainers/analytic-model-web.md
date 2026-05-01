@@ -17,7 +17,7 @@ The interactive panel below exposes that model directly. By changing a few param
 halo growth, stellar assembly, and cosmic star-formation trends respond in real time.
 
 <section style="background: #ffffff; border: 1px solid #d9e1ea; border-radius: 1rem; padding: 0.8rem; box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);">
-  <iframe src="http://localhost:5006/analytic_model" width="100%" height="1620" style="border: 1px solid #e2e8f0; border-radius: 0.75rem; min-height: 1620px; background: #ffffff;" title="The Universe on a Piece of Paper interactive plots">
+  <iframe src="http://localhost:5006/analytic_model" width="100%" height="1250" style="border: 1px solid #e2e8f0; border-radius: 0.75rem; min-height: 1180px; background: #ffffff;" title="The Universe on a Piece of Paper interactive plots">
     Start the local Bokeh server and refresh this page to load the interactive plots.
   </iframe>
 </section>
@@ -32,4 +32,13 @@ halo growth, stellar assembly, and cosmic star-formation trends respond in real 
 
 The point is not brute-force complexity. It is that a carefully chosen analytic framework can already
 capture broad, testable structure in the galaxy population.
+
+### Source publication
+
+This interactive model is based on:
+
+Salcido, J., Bower, R. G., & Theuns, T. (2020), *How feedback shapes galaxies: an analytic model*,
+*MNRAS*, **491**(4), 5083-5100. DOI: 10.1093/mnras/stz3156.
+
+[View on NASA ADS](https://ui.adsabs.harvard.edu/abs/2020MNRAS.491.5083S)
 

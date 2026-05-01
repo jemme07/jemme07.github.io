@@ -21,6 +21,7 @@ from bokeh.layouts import column, row
 from bokeh.models import ColumnDataSource, InlineStyleSheet, Range1d
 from bokeh.models.widgets import Slider
 from bokeh.plotting import figure
+from bokeh.themes import built_in_themes
 from numpy.typing import NDArray
 from scipy import special
 
@@ -51,7 +52,10 @@ MASS_GRID = np.power(10.0, LOGM_GRID)
 T_ARRAY = np.logspace(-2.0, np.log10(40.0), 100)
 
 # Bokeh presentation
-PLOT_SIZE = 300
+PLOT_SIZE = 280
+PLOT_GAP = 18
+PLOT_GRID_WIDTH = PLOT_SIZE * 2 + PLOT_GAP
+PLOT_GRID_HEIGHT = PLOT_SIZE * 3 + PLOT_GAP * 2
 POINT_COLOR = "darkturquoise"
 MODEL_COLOR = "#4a90e2"
 LAMBDA_LINE_COLOR = "darkorchid"
@@ -336,7 +340,8 @@ def make_square_log_figure(
     Returns:
         Configured Bokeh figure.
     """
-    return figure(
+    figure_factory = cast(Any, figure)
+    return figure_factory(
         title=title,
         width=PLOT_SIZE,
         height=PLOT_SIZE,
@@ -642,18 +647,27 @@ controls = column(
     },
 )
 
-plot_row_1 = row(plot_hmf, plot_shmr, spacing=18, sizing_mode="fixed")
-plot_row_2 = row(plot_smf, plot_ssfr, spacing=18, sizing_mode="fixed")
-plot_row_3 = row(plot_rho_sfr, sizing_mode="fixed")
+plot_row_1 = row(plot_hmf, plot_shmr, spacing=PLOT_GAP, sizing_mode="fixed", width=PLOT_GRID_WIDTH, height=PLOT_SIZE)
+plot_row_2 = row(plot_smf, plot_ssfr, spacing=PLOT_GAP, sizing_mode="fixed", width=PLOT_GRID_WIDTH, height=PLOT_SIZE)
+plot_row_3 = row(plot_rho_sfr, spacing=PLOT_GAP, sizing_mode="fixed", width=PLOT_GRID_WIDTH, height=PLOT_SIZE)
 
-layout = column(
-    controls,
+plots_grid = column(
     plot_row_1,
     plot_row_2,
     plot_row_3,
+    sizing_mode="fixed",
+    width=PLOT_GRID_WIDTH,
+    height=PLOT_GRID_HEIGHT,
+    spacing=PLOT_GAP,
+)
+
+layout = column(
+    controls,
+    plots_grid,
     sizing_mode="stretch_width",
     spacing=22,
 )
 
+curdoc().theme = built_in_themes["light_minimal"]
 curdoc().add_root(layout)
 curdoc().title = "Analytic Universe Explorer"
