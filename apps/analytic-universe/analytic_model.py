@@ -17,8 +17,8 @@ import pandas as pd
 from astropy import units as u
 from astropy import constants as astro_constants
 from bokeh.io import curdoc
-from bokeh.layouts import column
-from bokeh.models import ColumnDataSource, Range1d
+from bokeh.layouts import column, row
+from bokeh.models import ColumnDataSource, InlineStyleSheet, Range1d
 from bokeh.models.widgets import Slider
 from bokeh.plotting import figure
 from numpy.typing import NDArray
@@ -55,6 +55,10 @@ PLOT_SIZE = 300
 POINT_COLOR = "darkturquoise"
 MODEL_COLOR = "#4a90e2"
 LAMBDA_LINE_COLOR = "darkorchid"
+
+CONTROL_TEXT_COLOR = "#0f172a"
+CONTROL_BG_COLOR = "#f8fafc"
+CONTROL_BORDER_COLOR = "#cbd5e1"
 
 
 # -----------------------------
@@ -556,6 +560,19 @@ alpha_slider = Slider(title="alpha", value=INITIAL_ALPHA, start=0.01, end=2.5, s
 beta_slider = Slider(title="beta", value=INITIAL_BETA, start=0.01, end=0.99, step=0.01)
 log_mcrit_slider = Slider(title="log10(m_crit)", value=INITIAL_LOG_MCRIT, start=8.0, end=16.0, step=0.1)
 
+slider_stylesheet = InlineStyleSheet(
+        css=f"""
+        .bk-slider-title {{
+            color: {CONTROL_TEXT_COLOR} !important;
+            font-weight: 600;
+        }}
+
+        .bk-input {{
+            color: {CONTROL_TEXT_COLOR} !important;
+        }}
+        """
+)
+
 
 def update_data(attrname: str, old: float, new: float) -> None:
     """Recompute model curves when sliders change.
@@ -604,6 +621,7 @@ for widget in [
     beta_slider,
     log_mcrit_slider,
 ]:
+    widget.stylesheets = [slider_stylesheet]
     widget.on_change("value", update_data)
 
 
@@ -616,15 +634,23 @@ controls = column(
     log_mcrit_slider,
     sizing_mode="stretch_width",
     width=PLOT_SIZE,
+    styles={
+        "background-color": CONTROL_BG_COLOR,
+        "border": f"1px solid {CONTROL_BORDER_COLOR}",
+        "border-radius": "10px",
+        "padding": "12px",
+    },
 )
+
+plot_row_1 = row(plot_hmf, plot_shmr, spacing=18, sizing_mode="fixed")
+plot_row_2 = row(plot_smf, plot_ssfr, spacing=18, sizing_mode="fixed")
+plot_row_3 = row(plot_rho_sfr, sizing_mode="fixed")
 
 layout = column(
     controls,
-    plot_hmf,
-    plot_shmr,
-    plot_smf,
-    plot_ssfr,
-    plot_rho_sfr,
+    plot_row_1,
+    plot_row_2,
+    plot_row_3,
     sizing_mode="stretch_width",
     spacing=22,
 )
