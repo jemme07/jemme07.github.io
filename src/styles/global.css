@@ -182,9 +182,13 @@ body {
   transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
-.social-icon svg {
+.social-icon svg,
+.social-icon img {
   width: 1.08rem;
   height: 1.08rem;
+}
+
+.social-icon svg {
   fill: currentColor;
 }
 
