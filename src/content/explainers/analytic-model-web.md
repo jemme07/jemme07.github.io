@@ -16,7 +16,7 @@ numerical simulation pipeline.
 The interactive panel below exposes that model directly. By changing a few parameters, you can see how
 halo growth, stellar assembly, and cosmic star-formation trends respond in real time.
 
-<iframe src="http://localhost:5006/analytic_model" width="100%" height="920" style="border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 1rem; min-height: 920px; background: rgba(8, 16, 28, 0.12);" title="The Universe on a Piece of Paper interactive plots">
+<iframe src="http://localhost:5006/analytic_model" width="100%" height="2220" style="border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 1rem; min-height: 2220px; background: rgba(8, 16, 28, 0.12);" title="The Universe on a Piece of Paper interactive plots">
   Start the local Bokeh server and refresh this page to load the interactive plots.
 </iframe>
 

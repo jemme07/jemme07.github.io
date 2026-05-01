@@ -1,409 +1,633 @@
-''' Present an interactive function explorer with slider widgets.
-Use the ``bokeh serve`` command to run the example by executing:
+"""Interactive analytic-universe explorer using Bokeh.
 
-    bokeh serve analytic_model.py
+This app exposes a compact, equation-driven model for galaxy evolution and
+cosmic star formation history. It is designed to be run with:
 
-at your command prompt. Then navigate to the URL:
+    bokeh serve apps/analytic-universe/analytic_model.py
+"""
 
-    http://localhost:5006/analytic_model
+from __future__ import annotations
 
-in your browser.
-'''
-
-import numpy as np
-import astropy.cosmology as cosmology
-from astropy import units as u
-from astropy import constants
-import pandas as pd
 from pathlib import Path
+from typing import Any, cast
 
+import astropy.cosmology as cosmology
+import numpy as np
+import pandas as pd
+from astropy import units as u
+from astropy import constants as astro_constants
 from bokeh.io import curdoc
-from bokeh.layouts import row, column, gridplot
-from bokeh.models import ColumnDataSource, Span
-from bokeh.models.widgets import Slider, TextInput
+from bokeh.layouts import column
+from bokeh.models import ColumnDataSource, Range1d
+from bokeh.models.widgets import Slider
 from bokeh.plotting import figure
-from scipy import stats
+from numpy.typing import NDArray
 from scipy import special
 
-DATA_DIR = Path(__file__).resolve().parent / 'data'
+# -----------------------------
+# Constants and configuration
+# -----------------------------
 
+FloatArray = NDArray[np.float64]
+
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+# Cosmological parameters
 H0 = 67.77
-Om0 = 0.307
-Ob0 = 0.04825
-fb = Ob0 / Om0
+OMEGA_M = 0.307
+OMEGA_B = 0.04825
+BARYON_FRACTION = OMEGA_B / OMEGA_M
 
-Planck = cosmology.FlatLambdaCDM(H0=H0, Om0=Om0, Ob0=Ob0, Tcmb0=0.0*u.K)
-cosmo_model = cosmology.FlatLambdaCDM(H0=H0, Om0=Om0, Ob0=Ob0, Tcmb0=0.0*u.K)
-rho = (Planck.critical_density(0).to(u.Msun * u.Mpc ** -3) * Planck.Om0).value
-
-G = constants.G.to(u.Mpc ** 3 * u.Msun ** (-1) * u.Gyr ** (-2)).value
-c = constants.c.to(u.Mpc * u.Gyr ** -1).value
-
-# tm = 1 / ((H0 * u.km * u.s ** -1 * u.Mpc ** -1).to(u.Gyr ** -1).value * np.sqrt(Om0))
-
-tm = np.sqrt(3 / (8 * np.pi * G * rho))
-tlambda0 = 1 / ((H0 * u.km * u.s ** -1 * u.Mpc ** -1).to(u.Gyr ** -1).value * np.sqrt(1 - Om0))
-lambda0 = np.sqrt(3 / (c ** 2 * tlambda0 ** 2))
-fac = 1
-lambda_val = fac * lambda0
-tlambda = np.sqrt(3 / (c ** 2 * lambda_val ** 2))
-
-
+# Model constants
 M0 = 1e12
-S = 3.98
-gamma = 0.3
-S0 = S / (M0 ** -gamma)
-
-
-def eps(epsN, mass, alpha, beta, mcrit):
-
-    fac = 2 * epsN * fb * ((mass / mcrit) ** beta + (mass / mcrit) ** - alpha) ** -1
-
-    return fac
-
-
-def eps_der(mass, alpha, beta, mcrit):
-
-    A = 1 + alpha
-    B = 1 + (mass / mcrit) ** (alpha + beta)
-    C = special.hyp2f1(1, (1 + alpha)/(alpha + beta), 1 + (1 + alpha)/(alpha + beta), - (mass / mcrit) ** (alpha + beta))
-
-    return A / (B * C)
-
-
-def dn_dM_approx_dex(mass, t, tm=26.0399, tlambda=17.3317):
-
-    S = S0 * mass ** - gamma
-    
-    A = 81.5919 * rho / S ** (1./2) / t ** (2./3) / tm ** (4./3) / mass ** 2.
-    B = 1. + (0.1590 * (t/tlambda) ** 2.) - (0.01125 * (t/tlambda) ** 4.)
-    C = -232382. / S / t ** (4./3) / tm ** (8./3) 
-    D = 1. + (0.3182 * (t/tlambda) ** 2.) + (0.0028 * (t/tlambda) ** 4.)
-
-    return A * B * np.exp(C * D) * mass * np.log(10)
-
-
-def SHMR(m, epsN, alpha, beta, mcrit):
-
-    A = 2 * epsN * fb * (mass / mcrit) ** alpha
-    B = special.hyp2f1(1, (1 + alpha)/(alpha + beta), 1 + (1 + alpha)/(alpha + beta), - (mass / mcrit) ** (alpha + beta))
-    C = 1 + alpha
-    fac = A * B / C
-
-    return fac
-
-
-def SFR_analytic(mass, t, epsN, alpha, beta, mcrit, tm=26.0399, tlambda=17.3317):
-
-    gamma = 0.3
-    S0 = 3.98
-
-    A = 5.666e14 / np.sqrt(S0) / t ** (5./3) / tm ** (4./3)
-    B = (1 - 0.3182 * (t / tlambda) ** 2. + 0.0563 * (t / tlambda) ** 4.)
-    
-    eps_star = eps(epsN, mass, alpha, beta, mcrit)
-    sfr = eps_star * A * B * (mass / 1e12) ** (gamma/2 + 1)
-    sfr_real = sfr * in_situ(mass, mcrit) / (1 - 0.42)
-    return sfr_real
-
-
-def in_situ_s(mass, mcrit):
-
-    if mass >= mcrit:
-        return (mass / mcrit) ** (-.3)
-    else:
-        return 1.0
-
-
-in_situ = np.vectorize(in_situ_s)
-
-
-def drho_star_approx(mass, t, epsN, alpha, beta, mcrit, tm=26.0399, tlambda=17.3317):
-
-    S = S0 * mass ** - gamma
-    fac = eps(epsN, mass, alpha, beta, mcrit)
-    
-    A = 46230.9 * rho / S / t ** (7./3) / tm ** (8./3)  # / M
-    B = 1. - (0.1590 * (t/tlambda)**2.) - (0.0056 * (t/tlambda)**4.)
-    C = -232382. / S / t**(4./3) / tm**(8./3) 
-    D = 1. + (0.3182 * (t/tlambda)**2.) + (0.0028 * (t/tlambda)**4.)
-
-    rhosfr = fac * A * B * np.exp(C * D) / 1e9  # To yrs
-    rhosfr = rhosfr * np.log(10) * in_situ(mass, mcrit) / (1 - 0.42)
-    return rhosfr
-
-
-def t_a(h, omega_L, a):
-    
-    h_gyrs = h * u.km * u.s ** -1 * u.Mpc ** -1
-    h_gyrs *= 100
-    h_gyrs = h_gyrs.to(u.Gyr ** -1)
-    
-    if omega_L == 0:
-        return (1. / h_gyrs) * (2. / 3) * a**(3. / 2)
-    else:
-        omega_m = 1 - omega_L
-        return (1. / h_gyrs) * (2. / 3) * omega_L ** (-1. / 2) * np.log((omega_L ** (1. / 2) * a ** (3. / 2) + (omega_L * a ** 3 + omega_m) ** (1. / 2)) / omega_m ** (1. / 2))
-
-
-t = 13.8
-alpha = 1.5
-beta = 0.65
-epsN = 0.18
-log_mcrit = 11.8
-mcrit = 10 ** log_mcrit
-
-# Set up data
-
-dlogm = 0.1
-logM_array = np.arange(6, 16.5, dlogm)
-mass = np.power(10, logM_array)
-
-hmf = dn_dM_approx_dex(mass, t, tm, tlambda)
-shmr = SHMR(mass, epsN, alpha, beta, mcrit)
-smf = 1 / eps_der(mass, alpha, beta, mcrit) * hmf
-sfr = SFR_analytic(mass, t, epsN, alpha, beta, mcrit, tm, tlambda)
-stellar_mass = shmr * mass
-
-y0 = hmf
-
-x1 = mass
-y1 = shmr
-
-x2 = stellar_mass
-y2 = smf
-
-x3 = stellar_mass
-y3 = sfr / stellar_mass
-
-t_array = np.logspace(-2, np.log10(40), int(1e2))
-
-rho_sfr_approx = 0
-for mass_i in mass:
-    rho_sfr_approx += drho_star_approx(mass_i, t_array, epsN, alpha, beta, mcrit, tm, tlambda) * dlogm
-
-x4 = t_array
-y4 = rho_sfr_approx
-
-x5 = [tlambda * 2, tlambda * 2]
-y5 = [1e-3, 1e2]
-
-source0 = ColumnDataSource(data=dict(x=x1, y=y0))
-source1 = ColumnDataSource(data=dict(x=x1, y=y1))
-source2 = ColumnDataSource(data=dict(x=x2, y=y2))
-source3 = ColumnDataSource(data=dict(x=x3, y=y3))
-source4 = ColumnDataSource(data=dict(x=x4, y=y4))
-source5 = ColumnDataSource(data=dict(x=x5, y=y5))
-
-# Set up plot 
-plot0 = figure(height=400, width=400, title="Halo mass function",
-               tools="crosshair,save", x_axis_type="log", 
-               y_axis_type="log", x_range=[1e10, 2e16], y_range=[1e-8, 1e0], toolbar_location="above", output_backend="webgl")
-
-plot0.line('x', 'y', source=source0, line_width=3, line_alpha=0.6)
-
-plot0.xaxis.axis_label = "Halo Mass  [M_sun]"
-plot0.yaxis.axis_label = "dn/dlog(Halo Mass)  [cMpc^-3 dex^-1]"
-
-plot1 = figure(height=400, width=400, title="Stellar-Halo mass ratio",
-               tools="crosshair,save", x_axis_type="log", 
-               y_axis_type="log", x_range=[1e10, 2e16], y_range=[1e-4, 1], toolbar_location="above", output_backend="webgl")
-
-plot1.line('x', 'y', source=source1, line_width=3, line_alpha=0.6)
-
-plot1.xaxis.axis_label = "Halo Mass  [M_sun]"
-plot1.yaxis.axis_label = "Stellar Mass / Halo Mass"
-
-plot2 = figure(height=400, width=400, title="Stellar mass function",
-               tools="crosshair,save", x_axis_type="log", 
-               y_axis_type="log", x_range=[1e7, 2e13], y_range=[1e-7, 1e0], toolbar_location="above", output_backend="webgl")
-
-# Plot data
-data = pd.read_csv(DATA_DIR / 'moustakas_z0.01_z0.20.smf', sep=r'\s+', comment='#', names=['LogM', 'ND', 'err_plus', 'err_min'])
-z = 0.105
-a = 1 / (1 + z)
-
-h_paper = 0.678
-omega_L_paper = 0.693
-
-data.LogM = data.LogM + 2 * np.log10(h_paper / 0.6777)
-data.ND = data.ND * (0.6777 / h_paper) ** 3
-data.err_plus = data.err_plus * (0.6777 / h_paper) ** 3
-data.err_min = data.err_min * (0.6777 / h_paper) ** 3
-
-plot2.circle(np.power(10, data.LogM), data.ND, color='darkturquoise', size=5, fill_alpha=0.2, legend_label='Moustakas et al. (2013)')
-
-# create the coordinates for the errorbars
-err_xs = []
-err_ys = []
-for x, y, yerr_min, yerr_plus in zip(np.power(10, data.LogM), data.ND, data.err_min, data.err_plus):
-    err_xs.append((x, x))
-    err_ys.append((y - yerr_min, y + yerr_plus))
-plot2.multi_line(err_xs, err_ys, color='darkturquoise', line_alpha=0.5)
-
-
-data = pd.read_csv(DATA_DIR / 'baldry_z0.002_z0.06.smf', sep=r'\s+', comment='#', names=['LogM', 'ND', 'err_plus', 'err_min'])
-z = 0.031
-a = 1 / (1 + z)
-
-h_paper = 0.678
-omega_L_paper = 0.693
-
-data.LogM = data.LogM + .1 + 2 * np.log10(h_paper / 0.6777)
-data.ND = data.ND * (0.6777 / h_paper) ** 3
-data.err_plus = data.err_plus * (0.6777 / h_paper) ** 3
-data.err_min = data.err_min * (0.6777 / h_paper) ** 3
-plot2.square(np.power(10, data.LogM), data.ND, color='darkturquoise', size=5, fill_alpha=0.2, legend_label='Baldry et al. (2012)')
-
-# create the coordinates for the errorbars
-err_xs = []
-err_ys = []
-for x, y, yerr_min, yerr_plus in zip(np.power(10, data.LogM), data.ND, data.err_min, data.err_plus):
-    err_xs.append((x, x))
-    err_ys.append((y - yerr_min, y + yerr_plus))
-plot2.multi_line(err_xs, err_ys, color='darkturquoise', line_alpha=0.5)
-
-plot2.legend.location = "bottom_left"
-
-plot2.line('x', 'y', source=source2, line_width=3, line_alpha=0.6)
-
-plot2.xaxis.axis_label = "Stellar Mass  [M_sun]"
-plot2.yaxis.axis_label = "dn/dlog(Stellar Mass)  [cMpc^-3 dex^-1]"
-
-
-plot3 = figure(height=400, width=400, title="sSFR",
-               tools="crosshair,save", x_axis_type="log", 
-               y_axis_type="log", x_range=[1e8, 2e12], y_range=[1e-2, 1e1], toolbar_location="above", output_backend="webgl")
-
-data = pd.read_csv(DATA_DIR / 'GB_2010.csv', names=['x', 'y', 'err_min', 'err_plus'])
-
-plot3.circle(data.x, data.y, color='darkturquoise', size=5, fill_alpha=0.2, legend_label='Gilbank et al. (2010)')
-err_xs = []
-err_ys = []
-for x, y, yerr_min, yerr_plus in zip(data.x, data.y, data.err_min, data.err_plus):
-    err_xs.append((x, x))
-    err_ys.append((y - yerr_min, y + yerr_plus))
-plot3.multi_line(err_xs, err_ys, color='darkturquoise', line_alpha=0.5)
-
-plot3.line('x', 'y', source=source3, line_width=3, line_alpha=0.6)
-
-plot3.xaxis.axis_label = "Stellar Mass  [M_sun]"
-plot3.yaxis.axis_label = "sSFR    [Gyr^-1]"
-
-plot4 = figure(height=400, width=400, title="rho_SFR",
-               tools="crosshair,save", x_axis_type="log", 
-               y_axis_type="log", x_range=[0.6, 40], y_range=[1e-3, 1e1], toolbar_location="above", output_backend="webgl")
-
-plot4.line([13.8, 13.8], [1e-3, 1e2], line_width=3, line_alpha=0.6, color='lightslategray', line_dash=[4, 4])
-
-plot4.line('x', 'y', source=source5, line_width=2, line_alpha=0.6, color='darkorchid', line_dash=[5, 5])
-
-data = pd.read_csv(DATA_DIR / 'csfrs_new.dat', sep=r'\s+', comment='#', names=['z', 'LogCSFR', 'err_plus', 'err_min'])
-data['a'] = 1 / (1 + data.z)
-h_paper = 0.7
-omega_L_paper = 1 - 0.27
-data['t'] = t_a(h_paper, omega_L_paper, data.a).values
-data.LogCSFR = data.LogCSFR - np.log10(h_paper / 0.6777)  # Correct for cosmology
-data.err_plus = np.power(10, data.LogCSFR) * data.err_plus * np.log(10)
-data.err_min = np.power(10, data.LogCSFR) * data.err_min * np.log(10)
-
-plot4.circle(data.t, np.power(10, data.LogCSFR), color='darkturquoise', size=5, fill_alpha=0.2)
-err_xs = []
-err_ys = []
-for x, y, yerr_min, yerr_plus in zip(data.t, np.power(10, data.LogCSFR), data.err_min, data.err_plus):
-    err_xs.append((x, x))
-    err_ys.append((y - yerr_min, y + yerr_plus))
-plot4.multi_line(err_xs, err_ys, color='darkturquoise', line_alpha=0.5)
-
-plot4.line('x', 'y', source=source4, line_width=3, line_alpha=0.6)
-
-plot4.xaxis.axis_label = "Age of the Universe  [Gyr]"
-plot4.yaxis.axis_label = "rho_SFR    [M_sun^ yr^-1 cMpc^-3]"
-
-#####################
-
-# Set up widgets
-# H0_slider = Slider(title="H0", value=67.7, start=40, end=100, step=0.1) 
-l_factor_slider = Slider(title="x, where Lambda = x * Lambda0", value=1, start=1e-8, end=5, step=0.1)
-t_slider = Slider(title="t", value=t, start=0.1, end=tlambda * 2, step=0.1)
-epsN_slider = Slider(title="eps_N", value=epsN, start=0.01, end=1, step=0.01)
-alpha_slider = Slider(title="alpha", value=alpha, start=0.01, end=2.5, step=0.01)
-beta_slider = Slider(title="beta", value=beta, start=0.01, end=0.99, step=0.01)
-log_mcrit_slider = Slider(title="log10(m_crit)", value=log_mcrit, start=8, end=16, step=0.1)
-
-
-def update_data(attrname, old, new):
-
-    global cosmo_model, rho
-
-    tm_new = tm
-    lambda_val = l_factor_slider.value * lambda0
-    tlambda_new = np.sqrt(3 / (c ** 2 * lambda_val ** 2))
-
-    #####################################################################
-    #  This needs to be used in case x > 2, where lambda = x * lambda0  #
-    #####################################################################
-    end_time = tlambda_new * 2
-    if end_time > 40:
-        end_time = 40
-    t_slider.end = end_time
-
-    if t_slider.value > end_time:
-        t_slider.value = end_time
-    # vline = Span(location=tlambda_new * 2, dimension='height', line_color='red', line_width=3)
-    # plot4.add_layout(vline)
-    #####################################################################
-
-    t_new = t_slider.value
-    epsN_new = epsN_slider.value
-    alpha_new = alpha_slider.value
-    beta_new = beta_slider.value
-    log_mcrit_new = log_mcrit_slider.value
-    mcrit_new = 10 ** log_mcrit_new
-
-    # Generate the new curves
-
-    hmf = dn_dM_approx_dex(mass, t_new, tm_new, tlambda_new)
-    shmr = SHMR(mass, epsN_new, alpha_new, beta_new, mcrit_new)
-    smf = 1 / eps_der(mass, alpha_new, beta_new, mcrit_new) * hmf
-    sfr = SFR_analytic(mass, t_new, epsN_new, alpha_new, beta_new, mcrit_new, tm_new, tlambda_new)
-    stellar_mass = shmr * mass  
-
-    y0 = hmf    
-
-    x1 = mass
-    y1 = shmr   
-
-    x2 = stellar_mass
-    y2 = smf    
-
-    x3 = stellar_mass
-    y3 = sfr / stellar_mass
-
-    rho_sfr_approx = 0
-    for mass_i in mass:
-        rho_sfr_approx += drho_star_approx(mass_i, t_array, epsN_new, alpha_new, beta_new, mcrit_new, tm_new, tlambda_new) * dlogm   
-
-    x4 = t_array
-    y4 = rho_sfr_approx
-
-    x5 = [tlambda_new * 2, tlambda_new * 2]
-
-    source0.data = dict(x=x1, y=y0)
-    source1.data = dict(x=x1, y=y1)
-    source2.data = dict(x=x2, y=y2)
-    source3.data = dict(x=x3, y=y3)
-    source4.data = dict(x=x4, y=y4)
-    source5.data = dict(x=x5, y=y5)
-
-
-for w in [l_factor_slider, t_slider, epsN_slider, alpha_slider, beta_slider, log_mcrit_slider]:
-    w.on_change('value', update_data)
-
-
-# Set up layouts and add to document
-inputs = column(l_factor_slider, t_slider, epsN_slider, alpha_slider, beta_slider, log_mcrit_slider)
-
-grid = gridplot([[inputs, plot0, plot1], [plot2, plot3, plot4]], merge_tools=False)
-curdoc().add_root(grid)
-curdoc().title = "SBT_model"
+S_NORMALIZATION = 3.98
+GAMMA = 0.3
+S0 = S_NORMALIZATION / (M0 ** -GAMMA)
+
+# Numerical grids
+DLOGM = 0.1
+LOGM_GRID = np.arange(6.0, 16.5, DLOGM)
+MASS_GRID = np.power(10.0, LOGM_GRID)
+T_ARRAY = np.logspace(-2.0, np.log10(40.0), 100)
+
+# Bokeh presentation
+PLOT_SIZE = 300
+POINT_COLOR = "darkturquoise"
+MODEL_COLOR = "#4a90e2"
+LAMBDA_LINE_COLOR = "darkorchid"
+
+
+# -----------------------------
+# Core cosmology setup
+# -----------------------------
+
+PLANCK = cast(
+    Any,
+    cosmology.FlatLambdaCDM(H0=H0, Om0=OMEGA_M, Ob0=OMEGA_B, Tcmb0=0.0 * u.K),  # type: ignore[call-arg]
+)
+ASTRO_CONSTANTS = cast(Any, astro_constants)
+
+RHO_MATTER = float(
+    (
+        cast(Any, PLANCK.critical_density(0)).to(u.Msun / (u.Mpc**3))
+        * cast(float, PLANCK.Om0)
+    ).value
+)
+
+G_MPC_MSUN_GYR = float(
+    cast(Any, ASTRO_CONSTANTS.G.to(u.Mpc**3 * u.Msun**-1 * u.Gyr**-2)).value
+)
+C_MPC_GYR = float(cast(Any, ASTRO_CONSTANTS.c.to(u.Mpc / u.Gyr)).value)
+H0_GYR_INV = float(cast(Any, (H0 * u.km / u.s / u.Mpc).to(1 / u.Gyr)).value)
+
+TM = np.sqrt(3.0 / (8.0 * np.pi * G_MPC_MSUN_GYR * RHO_MATTER))
+TLAMBDA0 = 1.0 / (H0_GYR_INV * np.sqrt(1.0 - OMEGA_M))
+LAMBDA0 = np.sqrt(3.0 / (C_MPC_GYR**2 * TLAMBDA0**2))
+TLAMBDA = np.sqrt(3.0 / (C_MPC_GYR**2 * LAMBDA0**2))
+
+
+# -----------------------------
+# Model functions
+# -----------------------------
+
+def star_formation_efficiency(
+    eps_n: float,
+    mass: FloatArray,
+    alpha: float,
+    beta: float,
+    m_crit: float,
+) -> FloatArray:
+    """Return stellar efficiency as a function of halo mass.
+
+    Args:
+        eps_n: Efficiency normalization.
+        mass: Halo-mass array.
+        alpha: Low-mass slope.
+        beta: High-mass slope.
+        m_crit: Characteristic halo mass.
+
+    Returns:
+        Array of baryon-conversion efficiencies.
+    """
+    factor = (mass / m_crit) ** beta + (mass / m_crit) ** -alpha
+    return 2.0 * eps_n * BARYON_FRACTION * factor**-1
+
+
+def efficiency_derivative(mass: FloatArray, alpha: float, beta: float, m_crit: float) -> FloatArray:
+    """Return derivative correction used for SMF transformation.
+
+    Args:
+        mass: Halo-mass array.
+        alpha: Low-mass slope.
+        beta: High-mass slope.
+        m_crit: Characteristic halo mass.
+
+    Returns:
+        Derivative term for mapping from HMF to SMF.
+    """
+    a_term = 1.0 + alpha
+    b_term = 1.0 + (mass / m_crit) ** (alpha + beta)
+    c_term = special.hyp2f1(
+        1,
+        (1 + alpha) / (alpha + beta),
+        1 + (1 + alpha) / (alpha + beta),
+        -(mass / m_crit) ** (alpha + beta),
+    )
+    return a_term / (b_term * c_term)
+
+
+def halo_mass_function_dex(
+    mass: FloatArray,
+    time_gyr: float,
+    tm: float = 26.0399,
+    tlambda: float = 17.3317,
+) -> FloatArray:
+    """Approximate halo mass function in dex units.
+
+    Args:
+        mass: Halo-mass array.
+        time_gyr: Cosmic time in Gyr.
+        tm: Matter timescale.
+        tlambda: Dark-energy timescale.
+
+    Returns:
+        Halo mass function per dex.
+    """
+    s_val = S0 * mass**-GAMMA
+
+    a_term = 81.5919 * RHO_MATTER / np.sqrt(s_val) / time_gyr ** (2.0 / 3.0) / tm ** (4.0 / 3.0) / mass**2
+    b_term = 1.0 + 0.1590 * (time_gyr / tlambda) ** 2.0 - 0.01125 * (time_gyr / tlambda) ** 4.0
+    c_term = -232382.0 / s_val / time_gyr ** (4.0 / 3.0) / tm ** (8.0 / 3.0)
+    d_term = 1.0 + 0.3182 * (time_gyr / tlambda) ** 2.0 + 0.0028 * (time_gyr / tlambda) ** 4.0
+
+    return a_term * b_term * np.exp(c_term * d_term) * mass * np.log(10.0)
+
+
+def stellar_halo_mass_ratio(
+    mass: FloatArray,
+    eps_n: float,
+    alpha: float,
+    beta: float,
+    m_crit: float,
+) -> FloatArray:
+    """Return stellar-to-halo mass ratio from analytic model.
+
+    Args:
+        mass: Halo-mass array.
+        eps_n: Efficiency normalization.
+        alpha: Low-mass slope.
+        beta: High-mass slope.
+        m_crit: Characteristic halo mass.
+
+    Returns:
+        Stellar-to-halo mass ratio array.
+    """
+    a_term = 2.0 * eps_n * BARYON_FRACTION * (mass / m_crit) ** alpha
+    b_term = special.hyp2f1(
+        1,
+        (1 + alpha) / (alpha + beta),
+        1 + (1 + alpha) / (alpha + beta),
+        -(mass / m_crit) ** (alpha + beta),
+    )
+    c_term = 1.0 + alpha
+    return a_term * b_term / c_term
+
+
+def in_situ_fraction_scalar(mass: float, m_crit: float) -> float:
+    """Return in-situ star-formation fraction for one halo mass.
+
+    Args:
+        mass: Halo mass.
+        m_crit: Characteristic halo mass.
+
+    Returns:
+        In-situ fraction.
+    """
+    return (mass / m_crit) ** -0.3 if mass >= m_crit else 1.0
+
+
+in_situ_fraction = np.vectorize(in_situ_fraction_scalar)
+
+
+def sfr_analytic(
+    mass: FloatArray,
+    time_gyr: float,
+    eps_n: float,
+    alpha: float,
+    beta: float,
+    m_crit: float,
+    tm: float = 26.0399,
+    tlambda: float = 17.3317,
+) -> FloatArray:
+    """Return star-formation rate estimate.
+
+    Args:
+        mass: Halo-mass array.
+        time_gyr: Cosmic time in Gyr.
+        eps_n: Efficiency normalization.
+        alpha: Low-mass slope.
+        beta: High-mass slope.
+        m_crit: Characteristic halo mass.
+        tm: Matter timescale.
+        tlambda: Dark-energy timescale.
+
+    Returns:
+        Star-formation rate array.
+    """
+    a_term = 5.666e14 / np.sqrt(S_NORMALIZATION) / time_gyr ** (5.0 / 3.0) / tm ** (4.0 / 3.0)
+    b_term = 1.0 - 0.3182 * (time_gyr / tlambda) ** 2.0 + 0.0563 * (time_gyr / tlambda) ** 4.0
+    eps_star = star_formation_efficiency(eps_n, mass, alpha, beta, m_crit)
+    sfr = eps_star * a_term * b_term * (mass / 1e12) ** (GAMMA / 2.0 + 1.0)
+    return sfr * in_situ_fraction(mass, m_crit) / (1.0 - 0.42)
+
+
+def drho_star_approx(
+    mass: float,
+    time_gyr: FloatArray,
+    eps_n: float,
+    alpha: float,
+    beta: float,
+    m_crit: float,
+    tm: float = 26.0399,
+    tlambda: float = 17.3317,
+) -> FloatArray:
+    """Return contribution to cosmic SFR density from one halo mass.
+
+    Args:
+        mass: Halo mass.
+        time_gyr: Time grid.
+        eps_n: Efficiency normalization.
+        alpha: Low-mass slope.
+        beta: High-mass slope.
+        m_crit: Characteristic halo mass.
+        tm: Matter timescale.
+        tlambda: Dark-energy timescale.
+
+    Returns:
+        Differential SFR density contribution array.
+    """
+    s_val = S0 * mass**-GAMMA
+    eff = star_formation_efficiency(eps_n, np.asarray([mass], dtype=float), alpha, beta, m_crit)[0]
+
+    a_term = 46230.9 * RHO_MATTER / s_val / time_gyr ** (7.0 / 3.0) / tm ** (8.0 / 3.0)
+    b_term = 1.0 - 0.1590 * (time_gyr / tlambda) ** 2.0 - 0.0056 * (time_gyr / tlambda) ** 4.0
+    c_term = -232382.0 / s_val / time_gyr ** (4.0 / 3.0) / tm ** (8.0 / 3.0)
+    d_term = 1.0 + 0.3182 * (time_gyr / tlambda) ** 2.0 + 0.0028 * (time_gyr / tlambda) ** 4.0
+
+    rhosfr = eff * a_term * b_term * np.exp(c_term * d_term) / 1e9
+    return rhosfr * np.log(10.0) * in_situ_fraction(mass, m_crit) / (1.0 - 0.42)
+
+
+def cosmic_time_from_scale_factor(hubble_h: float, omega_lambda: float, scale_factor: FloatArray) -> FloatArray:
+    """Convert scale factor to cosmic time.
+
+    Args:
+        hubble_h: Reduced Hubble parameter (H0/100).
+        omega_lambda: Dark-energy density fraction.
+        scale_factor: Scale-factor array.
+
+    Returns:
+        Cosmic-time array in Gyr.
+    """
+    h_gyr = cast(Any, (hubble_h * 100.0 * u.km / u.s / u.Mpc).to(1 / u.Gyr)).value
+    if omega_lambda == 0.0:
+        return (1.0 / h_gyr) * (2.0 / 3.0) * scale_factor ** (3.0 / 2.0)
+
+    omega_m = 1.0 - omega_lambda
+    numerator = omega_lambda ** 0.5 * scale_factor ** 1.5 + np.sqrt(omega_lambda * scale_factor**3 + omega_m)
+    denominator = omega_m**0.5
+    return (1.0 / h_gyr) * (2.0 / 3.0) * omega_lambda**-0.5 * np.log(numerator / denominator)
+
+
+# -----------------------------
+# Data + plotting helpers
+# -----------------------------
+
+def read_table(path: Path, names: list[str], sep: str = r"\s+") -> pd.DataFrame:
+    """Read a table into a DataFrame.
+
+    Args:
+        path: Input file path.
+        names: Column names.
+        sep: Delimiter expression.
+
+    Returns:
+        Parsed DataFrame.
+    """
+    return pd.read_csv(path, sep=sep, comment="#", names=names)
+
+
+def make_square_log_figure(
+    title: str,
+    x_range: tuple[float, float],
+    y_range: tuple[float, float],
+) -> Any:
+    """Create a square log-log Bokeh figure.
+
+    Args:
+        title: Figure title.
+        x_range: x-axis limits.
+        y_range: y-axis limits.
+
+    Returns:
+        Configured Bokeh figure.
+    """
+    return figure(
+        title=title,
+        width=PLOT_SIZE,
+        height=PLOT_SIZE,
+        sizing_mode="fixed",
+        tools="crosshair,save",
+        x_axis_type="log",
+        y_axis_type="log",
+        x_range=Range1d(start=x_range[0], end=x_range[1]),
+        y_range=Range1d(start=y_range[0], end=y_range[1]),
+        toolbar_location="above",
+        output_backend="webgl",
+    )
+
+
+def add_errorbars(
+    plot: Any,
+    x_values: FloatArray,
+    y_values: FloatArray,
+    yerr_min: FloatArray,
+    yerr_plus: FloatArray,
+    color: str = POINT_COLOR,
+) -> None:
+    """Add vertical error bars to a scatter plot.
+
+    Args:
+        plot: Bokeh figure.
+        x_values: x coordinates.
+        y_values: y coordinates.
+        yerr_min: Negative error values.
+        yerr_plus: Positive error values.
+        color: Errorbar color.
+    """
+    err_xs: list[tuple[float, float]] = []
+    err_ys: list[tuple[float, float]] = []
+    for x_val, y_val, y_min, y_plus in zip(x_values, y_values, yerr_min, yerr_plus):
+        err_xs.append((float(x_val), float(x_val)))
+        err_ys.append((float(y_val - y_min), float(y_val + y_plus)))
+    plot.multi_line(err_xs, err_ys, color=color, line_alpha=0.5)
+
+
+def compute_curves(
+    t_value: float,
+    eps_n: float,
+    alpha: float,
+    beta: float,
+    m_crit: float,
+    tm_value: float,
+    tlambda_value: float,
+) -> tuple[FloatArray, FloatArray, FloatArray, FloatArray, FloatArray, FloatArray]:
+    """Compute all model curves for current slider parameters.
+
+    Args:
+        t_value: Cosmic time in Gyr.
+        eps_n: Efficiency normalization.
+        alpha: Low-mass slope.
+        beta: High-mass slope.
+        m_crit: Characteristic halo mass.
+        tm_value: Matter timescale.
+        tlambda_value: Dark-energy timescale.
+
+    Returns:
+        Tuple of arrays: hmf, shmr, smf, ssfr, rho_sfr, lambda_line_x.
+    """
+    hmf = halo_mass_function_dex(MASS_GRID, t_value, tm_value, tlambda_value)
+    shmr = stellar_halo_mass_ratio(MASS_GRID, eps_n, alpha, beta, m_crit)
+    smf = hmf / efficiency_derivative(MASS_GRID, alpha, beta, m_crit)
+    sfr = sfr_analytic(MASS_GRID, t_value, eps_n, alpha, beta, m_crit, tm_value, tlambda_value)
+
+    stellar_mass = shmr * MASS_GRID
+    ssfr = sfr / stellar_mass
+
+    rho_sfr = np.zeros_like(T_ARRAY, dtype=float)
+    for mass_i in MASS_GRID:
+        rho_sfr += drho_star_approx(mass_i, T_ARRAY, eps_n, alpha, beta, m_crit, tm_value, tlambda_value) * DLOGM
+
+    lambda_line_x = np.asarray([tlambda_value * 2.0, tlambda_value * 2.0], dtype=float)
+    return hmf, shmr, smf, ssfr, rho_sfr, lambda_line_x
+
+
+# -----------------------------
+# Initial model state
+# -----------------------------
+
+INITIAL_T = 13.8
+INITIAL_ALPHA = 1.5
+INITIAL_BETA = 0.65
+INITIAL_EPS_N = 0.18
+INITIAL_LOG_MCRIT = 11.8
+INITIAL_MCRIT = 10**INITIAL_LOG_MCRIT
+
+hmf0, shmr0, smf0, ssfr0, rho_sfr0, lambda_line0 = compute_curves(
+    t_value=INITIAL_T,
+    eps_n=INITIAL_EPS_N,
+    alpha=INITIAL_ALPHA,
+    beta=INITIAL_BETA,
+    m_crit=INITIAL_MCRIT,
+    tm_value=TM,
+    tlambda_value=TLAMBDA,
+)
+
+stellar_mass0 = shmr0 * MASS_GRID
+
+source_hmf = ColumnDataSource(data={"x": MASS_GRID, "y": hmf0})
+source_shmr = ColumnDataSource(data={"x": MASS_GRID, "y": shmr0})
+source_smf = ColumnDataSource(data={"x": stellar_mass0, "y": smf0})
+source_ssfr = ColumnDataSource(data={"x": stellar_mass0, "y": ssfr0})
+source_rho_sfr = ColumnDataSource(data={"x": T_ARRAY, "y": rho_sfr0})
+source_lambda_line = ColumnDataSource(data={"x": lambda_line0, "y": np.asarray([1e-3, 1e2], dtype=float)})
+
+
+# -----------------------------
+# Figures
+# -----------------------------
+
+plot_hmf = make_square_log_figure("Halo mass function", (1e10, 2e16), (1e-8, 1e0))
+plot_hmf.line("x", "y", source=source_hmf, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
+plot_hmf.xaxis.axis_label = "Halo Mass [M_sun]"
+plot_hmf.yaxis.axis_label = "dn/dlog(Halo Mass) [cMpc^-3 dex^-1]"
+
+plot_shmr = make_square_log_figure("Stellar-Halo mass ratio", (1e10, 2e16), (1e-4, 1e0))
+plot_shmr.line("x", "y", source=source_shmr, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
+plot_shmr.xaxis.axis_label = "Halo Mass [M_sun]"
+plot_shmr.yaxis.axis_label = "Stellar Mass / Halo Mass"
+
+plot_smf = make_square_log_figure("Stellar mass function", (1e7, 2e13), (1e-7, 1e0))
+plot_smf.line("x", "y", source=source_smf, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
+plot_smf.xaxis.axis_label = "Stellar Mass [M_sun]"
+plot_smf.yaxis.axis_label = "dn/dlog(Stellar Mass) [cMpc^-3 dex^-1]"
+
+moustakas = read_table(
+    DATA_DIR / "moustakas_z0.01_z0.20.smf",
+    ["LogM", "ND", "err_plus", "err_min"],
+)
+moustakas["LogM"] = moustakas["LogM"] + 2.0 * np.log10(0.678 / 0.6777)
+moustakas["ND"] = moustakas["ND"] * (0.6777 / 0.678) ** 3
+moustakas["err_plus"] = moustakas["err_plus"] * (0.6777 / 0.678) ** 3
+moustakas["err_min"] = moustakas["err_min"] * (0.6777 / 0.678) ** 3
+
+moustakas_x = np.power(10.0, moustakas["LogM"].to_numpy(dtype=float))
+moustakas_y = moustakas["ND"].to_numpy(dtype=float)
+moustakas_err_plus = moustakas["err_plus"].to_numpy(dtype=float)
+moustakas_err_min = moustakas["err_min"].to_numpy(dtype=float)
+
+plot_smf.scatter(moustakas_x, moustakas_y, color=POINT_COLOR, size=4, fill_alpha=0.25, legend_label="Moustakas et al. (2013)")
+add_errorbars(plot_smf, moustakas_x, moustakas_y, moustakas_err_min, moustakas_err_plus)
+
+baldry = read_table(
+    DATA_DIR / "baldry_z0.002_z0.06.smf",
+    ["LogM", "ND", "err_plus", "err_min"],
+)
+baldry["LogM"] = baldry["LogM"] + 0.1 + 2.0 * np.log10(0.678 / 0.6777)
+baldry["ND"] = baldry["ND"] * (0.6777 / 0.678) ** 3
+baldry["err_plus"] = baldry["err_plus"] * (0.6777 / 0.678) ** 3
+baldry["err_min"] = baldry["err_min"] * (0.6777 / 0.678) ** 3
+
+baldry_x = np.power(10.0, baldry["LogM"].to_numpy(dtype=float))
+baldry_y = baldry["ND"].to_numpy(dtype=float)
+baldry_err_plus = baldry["err_plus"].to_numpy(dtype=float)
+baldry_err_min = baldry["err_min"].to_numpy(dtype=float)
+
+plot_smf.scatter(
+    baldry_x,
+    baldry_y,
+    color=POINT_COLOR,
+    size=4,
+    fill_alpha=0.25,
+    marker="square",
+    legend_label="Baldry et al. (2012)",
+)
+add_errorbars(plot_smf, baldry_x, baldry_y, baldry_err_min, baldry_err_plus)
+plot_smf.legend.location = "bottom_left"
+
+plot_ssfr = make_square_log_figure("sSFR", (1e8, 2e12), (1e-2, 1e1))
+plot_ssfr.line("x", "y", source=source_ssfr, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
+plot_ssfr.xaxis.axis_label = "Stellar Mass [M_sun]"
+plot_ssfr.yaxis.axis_label = "sSFR [Gyr^-1]"
+
+gilbank = pd.read_csv(DATA_DIR / "GB_2010.csv", names=["x", "y", "err_min", "err_plus"])
+gilbank_x = gilbank["x"].to_numpy(dtype=float)
+gilbank_y = gilbank["y"].to_numpy(dtype=float)
+gilbank_err_min = gilbank["err_min"].to_numpy(dtype=float)
+gilbank_err_plus = gilbank["err_plus"].to_numpy(dtype=float)
+
+plot_ssfr.scatter(gilbank_x, gilbank_y, color=POINT_COLOR, size=4, fill_alpha=0.25, legend_label="Gilbank et al. (2010)")
+add_errorbars(plot_ssfr, gilbank_x, gilbank_y, gilbank_err_min, gilbank_err_plus)
+
+plot_rho_sfr = make_square_log_figure("rho_SFR", (0.6, 40.0), (1e-3, 1e1))
+plot_rho_sfr.line([13.8, 13.8], [1e-3, 1e2], line_width=2, line_alpha=0.6, color="lightslategray", line_dash=[4, 4])
+plot_rho_sfr.line("x", "y", source=source_lambda_line, line_width=2, line_alpha=0.7, color=LAMBDA_LINE_COLOR, line_dash=[5, 5])
+plot_rho_sfr.line("x", "y", source=source_rho_sfr, line_width=2, line_alpha=0.8, color=MODEL_COLOR)
+plot_rho_sfr.xaxis.axis_label = "Age of the Universe [Gyr]"
+plot_rho_sfr.yaxis.axis_label = "rho_SFR [M_sun yr^-1 cMpc^-3]"
+
+csfr = read_table(
+    DATA_DIR / "csfrs_new.dat",
+    ["z", "LogCSFR", "err_plus", "err_min"],
+)
+scale_factor = 1.0 / (1.0 + csfr["z"].to_numpy(dtype=float))
+csfr["t"] = cosmic_time_from_scale_factor(0.7, 0.73, scale_factor)
+csfr["LogCSFR"] = csfr["LogCSFR"] - np.log10(0.7 / 0.6777)
+csfr["err_plus"] = np.power(10.0, csfr["LogCSFR"]) * csfr["err_plus"] * np.log(10.0)
+csfr["err_min"] = np.power(10.0, csfr["LogCSFR"]) * csfr["err_min"] * np.log(10.0)
+
+csfr_t = csfr["t"].to_numpy(dtype=float)
+csfr_y = np.power(10.0, csfr["LogCSFR"].to_numpy(dtype=float))
+csfr_err_min = csfr["err_min"].to_numpy(dtype=float)
+csfr_err_plus = csfr["err_plus"].to_numpy(dtype=float)
+
+plot_rho_sfr.scatter(csfr_t, csfr_y, color=POINT_COLOR, size=4, fill_alpha=0.25)
+add_errorbars(plot_rho_sfr, csfr_t, csfr_y, csfr_err_min, csfr_err_plus)
+
+
+# -----------------------------
+# Widgets and callback
+# -----------------------------
+
+lambda_factor_slider = Slider(title="x, where Lambda = x * Lambda0", value=1.0, start=1e-8, end=5.0, step=0.1)
+time_slider = Slider(title="t", value=INITIAL_T, start=0.1, end=float(TLAMBDA * 2.0), step=0.1)
+eps_n_slider = Slider(title="eps_N", value=INITIAL_EPS_N, start=0.01, end=1.0, step=0.01)
+alpha_slider = Slider(title="alpha", value=INITIAL_ALPHA, start=0.01, end=2.5, step=0.01)
+beta_slider = Slider(title="beta", value=INITIAL_BETA, start=0.01, end=0.99, step=0.01)
+log_mcrit_slider = Slider(title="log10(m_crit)", value=INITIAL_LOG_MCRIT, start=8.0, end=16.0, step=0.1)
+
+
+def update_data(attrname: str, old: float, new: float) -> None:
+    """Recompute model curves when sliders change.
+
+    Args:
+        attrname: Bokeh callback attribute name.
+        old: Previous slider value.
+        new: New slider value.
+    """
+    del attrname, old, new
+
+    tlambda_new = np.sqrt(3.0 / (C_MPC_GYR**2 * (lambda_factor_slider.value * LAMBDA0) ** 2))
+
+    end_time = min(float(tlambda_new * 2.0), 40.0)
+    time_slider.end = end_time
+    if time_slider.value > end_time:
+        time_slider.value = end_time
+
+    m_crit_new = 10 ** log_mcrit_slider.value
+
+    hmf, shmr, smf, ssfr, rho_sfr, lambda_line_x = compute_curves(
+        t_value=time_slider.value,
+        eps_n=eps_n_slider.value,
+        alpha=alpha_slider.value,
+        beta=beta_slider.value,
+        m_crit=m_crit_new,
+        tm_value=TM,
+        tlambda_value=float(tlambda_new),
+    )
+
+    stellar_mass = shmr * MASS_GRID
+
+    source_hmf.data = {"x": MASS_GRID, "y": hmf}
+    source_shmr.data = {"x": MASS_GRID, "y": shmr}
+    source_smf.data = {"x": stellar_mass, "y": smf}
+    source_ssfr.data = {"x": stellar_mass, "y": ssfr}
+    source_rho_sfr.data = {"x": T_ARRAY, "y": rho_sfr}
+    source_lambda_line.data = {"x": lambda_line_x, "y": np.asarray([1e-3, 1e2], dtype=float)}
+
+
+for widget in [
+    lambda_factor_slider,
+    time_slider,
+    eps_n_slider,
+    alpha_slider,
+    beta_slider,
+    log_mcrit_slider,
+]:
+    widget.on_change("value", update_data)
+
+
+controls = column(
+    lambda_factor_slider,
+    time_slider,
+    eps_n_slider,
+    alpha_slider,
+    beta_slider,
+    log_mcrit_slider,
+    sizing_mode="stretch_width",
+    width=PLOT_SIZE,
+)
+
+layout = column(
+    controls,
+    plot_hmf,
+    plot_shmr,
+    plot_smf,
+    plot_ssfr,
+    plot_rho_sfr,
+    sizing_mode="stretch_width",
+    spacing=22,
+)
+
+curdoc().add_root(layout)
+curdoc().title = "Analytic Universe Explorer"

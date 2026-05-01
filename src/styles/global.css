@@ -377,6 +377,22 @@ button:focus-visible {
   margin-block: 1rem;
 }
 
+.prose-wide {
+  max-width: min(96vw, 1200px);
+}
+
+.prose-wide p,
+.prose-wide li {
+  max-width: 76ch;
+}
+
+.prose-wide iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.25rem 0;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 1.2rem clamp(1.2rem, 4vw, 3.8rem) 1.7rem;

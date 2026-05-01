@@ -15,12 +15,13 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const isAnalyticModelPage = entry.id.replace(/\.md$/i, '') === 'analytic-model-web';
 
 const { Content } = await render(entry);
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
-  <article class="prose">
+  <article class:list={["prose", { "prose-wide": isAnalyticModelPage }]}>
     <p class="entry-date">
       {entry.data.published.toLocaleDateString('en-GB', {
         day: '2-digit',
