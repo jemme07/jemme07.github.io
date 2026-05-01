@@ -5,78 +5,81 @@
 <script is:inline src="/vendor/particles.js"></script>
 
 <script is:inline>
-  const root = document.querySelector('.particle-wrap');
-  const host = document.getElementById('particles-js');
+  const root = document.querySelector(".particle-wrap");
+  const host = document.getElementById("particles-js");
 
   if (!root || !host) {
-    throw new Error('Particle field failed to initialise.');
+    throw new Error("Particle field failed to initialise.");
   }
 
-  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotionQuery = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
 
-  const getParticlesEnabled = () => localStorage.getItem('particles-enabled') !== 'false';
+  const getParticlesEnabled = () =>
+    localStorage.getItem("particles-enabled") !== "false";
 
   const particlesConfig = {
     particles: {
       number: {
-        value: 192,
+        value: 80,
         density: {
           enable: true,
-          value_area: 920,
+          value_area: 800,
         },
       },
       color: {
-        value: ['#d9ecff', '#9ec8eb', '#7fafd8'],
+        value: '#ffffff',
       },
       shape: {
-        type: 'circle',
+        type: "circle",
         polygon: {
           nb_sides: 6,
         },
       },
       opacity: {
-        value: 0.4,
-        random: true,
+        value: 1,
+        random: false,
       },
       size: {
-        value: 3.5,
+        value: 1,
         random: true,
       },
       line_linked: {
         enable: true,
-        distance: 170,
-        color: '#95bde4',
-        opacity: 0.3,
+        distance: 150,
+        color: '#ffffff',
+        opacity: 0.4,
         width: 1,
       },
       move: {
         enable: true,
-        speed: 0.62,
-        direction: 'none',
+        speed: 1,
+        direction: "none",
         random: true,
         straight: false,
-        out_mode: 'out',
+        out_mode: "out",
         bounce: false,
       },
     },
     interactivity: {
-      detect_on: 'canvas',
+      detect_on: "canvas",
       events: {
         onhover: {
           enable: true,
-          mode: 'grab',
+          mode: "grab",
         },
         onclick: {
           enable: false,
-          mode: 'push',
+          mode: "push",
         },
         resize: true,
       },
       modes: {
         grab: {
-          distance: 200,
+          distance: 140,
           line_linked: {
-            opacity: 0.55,
+            opacity: 1,
           },
         },
       },
@@ -84,7 +87,7 @@
     retina_detect: true,
   };
 
-  const hasLibrary = () => typeof window.particlesJS === 'function';
+  const hasLibrary = () => typeof window.particlesJS === "function";
 
   const destroy = () => {
     if (!Array.isArray(window.pJSDom) || window.pJSDom.length === 0) return;
@@ -94,41 +97,52 @@
     }
 
     window.pJSDom = [];
-    host.innerHTML = '';
+    host.innerHTML = "";
   };
 
   const init = () => {
     if (!hasLibrary()) return;
     destroy();
-    window.particlesJS('particles-js', particlesConfig);
+    window.particlesJS("particles-js", particlesConfig);
   };
 
   const shouldShow = () => !reducedMotionQuery.matches && getParticlesEnabled();
 
   const start = () => {
     if (!shouldShow()) {
-      root.style.display = 'none';
+      root.style.display = "none";
       destroy();
       return;
     }
 
-    root.style.display = 'block';
+    root.style.display = "block";
     init();
+  };
+
+  // Run after two frames so the hero has reached its final size before particles measure.
+  const startAfterLayout = () => {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        start();
+      });
+    });
   };
 
   const waitForLibraryThenStart = () => {
     if (hasLibrary()) {
-      start();
+      startAfterLayout();
       return;
     }
 
     window.setTimeout(waitForLibraryThenStart, 32);
   };
 
-  window.addEventListener('resize', start);
-  window.addEventListener('particles:toggle', start);
-  window.addEventListener('storage', start);
-  reducedMotionQuery.addEventListener('change', start);
+  window.addEventListener("resize", start);
+  window.addEventListener("particles:toggle", start);
+  window.addEventListener("storage", start);
+  window.addEventListener("load", startAfterLayout, { once: true });
+  window.addEventListener("pageshow", startAfterLayout);
+  reducedMotionQuery.addEventListener("change", start);
 
   waitForLibraryThenStart();
 </script>
