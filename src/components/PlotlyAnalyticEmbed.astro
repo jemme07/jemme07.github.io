@@ -209,7 +209,20 @@ const ids = {
         return (rhoSfr * Math.log(10) * inSituFraction(mass, mCrit)) / (1 - 0.42);
       }
 
-      function logLayout(title, xLabel, yLabel, xRange, yRange) {
+      function logLayout(title, xLabel, yLabel, xRange, yRange, options = {}) {
+        const xAxisTickOverrides = options.xTickVals
+          ? {
+              tickvals: options.xTickVals,
+              ticktext: options.xTickText ?? options.xTickVals.map((v) => String(v)),
+              exponentformat: 'none',
+              showexponent: 'none',
+            }
+          : {
+              tickformat: '.0e',
+              exponentformat: 'e',
+              showexponent: 'all',
+            };
+
         return {
           template: 'plotly_dark',
           title: {
@@ -233,9 +246,7 @@ const ids = {
             range: [Math.log10(xRange[0]), Math.log10(xRange[1])],
             automargin: true,
             title: { text: xLabel, standoff: 12 },
-            tickformat: '.0e',
-            exponentformat: 'e',
-            showexponent: 'all',
+            ...xAxisTickOverrides,
           },
           yaxis: {
             type: 'log',
@@ -493,7 +504,11 @@ const ids = {
             'Age of the Universe, t [Gyr]',
             'Cosmic star-formation density, ρ<sub>SFR</sub> [M☉ yr<sup>-1</sup> Mpc<sup>-3</sup>]',
             [0.6, 40.0],
-            [1e-3, 1e1]
+            [1e-3, 1e1],
+            {
+              xTickVals: [0.6, 1, 2, 5, 10, 20, 40],
+              xTickText: ['0.6', '1', '2', '5', '10', '20', '40'],
+            }
           ),
           plotConfig
         );
