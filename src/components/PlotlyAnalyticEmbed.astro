@@ -122,8 +122,9 @@ const ids = {
 
       function hypergeomSpecial(x, b) {
         if (x === 0) return 1;
-        const n = 600;
-        const uMax = 28;
+        const uMax = Math.max(28, Math.log(x) + 14);
+        let n = Math.max(600, Math.ceil(uMax * 30));
+        if (n % 2 !== 0) n += 1;
         const h = uMax / n;
         let sum = 0;
 
@@ -158,6 +159,22 @@ const ids = {
         const b = (1 + alpha) / (alpha + beta);
         const cTerm = hypergeomSpecial(Math.pow(mass / mCrit, alpha + beta), b);
         return (1 + alpha) / (bTerm * Math.max(cTerm, 1e-8));
+      }
+
+      function numericalDerivative(values, xGrid) {
+        const out = new Array(values.length).fill(0);
+        if (values.length < 2) return out;
+
+        out[0] = (values[1] - values[0]) / Math.max(xGrid[1] - xGrid[0], 1e-12);
+        for (let i = 1; i < values.length - 1; i += 1) {
+          const dx = Math.max(xGrid[i + 1] - xGrid[i - 1], 1e-12);
+          out[i] = (values[i + 1] - values[i - 1]) / dx;
+        }
+        out[values.length - 1] =
+          (values[values.length - 1] - values[values.length - 2]) /
+          Math.max(xGrid[values.length - 1] - xGrid[values.length - 2], 1e-12);
+
+        return out;
       }
 
       function haloMassFunctionDex(mass, timeGyr, tm, tlambda) {
@@ -352,19 +369,26 @@ const ids = {
         const smf = [];
         const ssfr = [];
         const stellarMass = [];
+        const logMassGrid = [];
 
         for (const mass of MASS_GRID) {
           const hmfVal = haloMassFunctionDex(mass, values.time, TM, values.tlambda);
           const shmrVal = stellarHaloMassRatio(mass, values.epsN, values.alpha, values.beta, mCrit);
-          const dEff = efficiencyDerivative(mass, values.alpha, values.beta, mCrit);
           const starMass = Math.max(shmrVal * mass, 1e-8);
           const sfrVal = sfrAnalytic(mass, values.time, values.epsN, values.alpha, values.beta, mCrit, TM, values.tlambda);
 
           hmf.push(Math.max(hmfVal, 1e-12));
           shmr.push(Math.max(shmrVal, 1e-8));
-          smf.push(Math.max(hmfVal / Math.max(dEff, 1e-8), 1e-12));
           stellarMass.push(starMass);
+          logMassGrid.push(Math.log10(mass));
           ssfr.push(Math.max(sfrVal / starMass, 1e-6));
+        }
+
+        const logStellarMass = stellarMass.map((v) => Math.log10(Math.max(v, 1e-30)));
+        const dLogMstarDLogMhalo = numericalDerivative(logStellarMass, logMassGrid);
+        for (let i = 0; i < hmf.length; i += 1) {
+          const jacobian = Math.max(Math.abs(dLogMstarDLogMhalo[i]), 1e-5);
+          smf.push(Math.max(hmf[i] / jacobian, 1e-12));
         }
 
         const rhoSfr = new Array(T_ARRAY.length).fill(0);
