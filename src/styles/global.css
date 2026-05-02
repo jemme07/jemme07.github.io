@@ -386,6 +386,24 @@ button:focus-visible {
   max-width: 76ch;
 }
 
+.bokeh-embed-shell {
+  margin: 1.25rem 0 1.5rem;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 1rem;
+  padding: 0.8rem;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+}
+
+.bokeh-embed-root {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  overflow: auto;
+}
+
 .prose-wide iframe {
   display: block;
   width: 100%;

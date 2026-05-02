@@ -1,0 +1,29 @@
+---
+interface Props {
+  appPath?: string;
+  serverBaseUrl?: string;
+  title?: string;
+  minHeight?: string;
+}
+
+const {
+  appPath = '/analytic_model',
+  serverBaseUrl = 'http://localhost:5006',
+  title = 'The Universe on a Piece of Paper interactive plots',
+  minHeight = '1180px',
+} = Astro.props;
+
+const elementId = 'analytic-model-bokeh-root';
+const normalizedBase = serverBaseUrl.replace(/\/$/, '');
+const normalizedPath = appPath.startsWith('/') ? appPath : `/${appPath}`;
+const appUrl = `${normalizedBase}${normalizedPath}`;
+const autoloadUrl = `${appUrl}/autoload.js?bokeh-autoload-element=${elementId}&bokeh-app-path=${normalizedPath}&bokeh-absolute-url=${encodeURIComponent(appUrl)}`;
+---
+
+<section class="bokeh-embed-shell" aria-label={title}>
+  <div id={elementId} class="bokeh-embed-root" style={`min-height:${minHeight}`}></div>
+  <script src={autoloadUrl} async></script>
+  <noscript>
+    JavaScript is required to load the interactive model.
+  </noscript>
+</section>

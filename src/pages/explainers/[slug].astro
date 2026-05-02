@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BokehServerEmbed from '../../components/BokehServerEmbed.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -31,5 +32,11 @@ const { Content } = await render(entry);
     </p>
     <h1>{entry.data.title}</h1>
     <Content />
+    {isAnalyticModelPage && (
+      <>
+        <h2>Interactive model</h2>
+        <BokehServerEmbed />
+      </>
+    )}
   </article>
 </BaseLayout>
