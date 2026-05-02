@@ -18,7 +18,7 @@ from astropy import units as u
 from astropy import constants as astro_constants
 from bokeh.io import curdoc
 from bokeh.layouts import column, row
-from bokeh.models import ColumnDataSource, InlineStyleSheet, Range1d
+from bokeh.models import ColumnDataSource, InlineStyleSheet, Range1d, Spacer
 from bokeh.models.widgets import Slider, Div
 from bokeh.plotting import figure
 from bokeh.themes import built_in_themes
@@ -54,8 +54,7 @@ T_ARRAY = np.logspace(-2.0, np.log10(40.0), 100)
 # Bokeh presentation
 PLOT_SIZE = 360
 PLOT_GAP = 18
-PLOT_GRID_WIDTH = PLOT_SIZE * 2 + PLOT_GAP
-PLOT_GRID_HEIGHT = PLOT_SIZE * 3 + PLOT_GAP * 2
+PLOT_MIN_WIDTH = 260
 POINT_COLOR = "darkturquoise"
 MODEL_COLOR = "#4a90e2"
 LAMBDA_LINE_COLOR = "darkorchid"
@@ -343,9 +342,9 @@ def make_square_log_figure(
     figure_factory = cast(Any, figure)
     return figure_factory(
         title=title,
-        width=PLOT_SIZE,
         height=PLOT_SIZE,
-        sizing_mode="fixed",
+        min_width=PLOT_MIN_WIDTH,
+        sizing_mode="stretch_width",
         tools="crosshair,save",
         x_axis_type="log",
         y_axis_type="log",
@@ -705,17 +704,21 @@ controls = column(
     },
 )
 
-plot_row_1 = row(plot_hmf, plot_shmr, spacing=PLOT_GAP, sizing_mode="fixed", width=PLOT_GRID_WIDTH, height=PLOT_SIZE)
-plot_row_2 = row(plot_smf, plot_ssfr, spacing=PLOT_GAP, sizing_mode="fixed", width=PLOT_GRID_WIDTH, height=PLOT_SIZE)
-plot_row_3 = row(plot_rho_sfr, spacing=PLOT_GAP, sizing_mode="fixed", width=PLOT_GRID_WIDTH, height=PLOT_SIZE)
+plot_row_2 = row(plot_smf, plot_ssfr, spacing=PLOT_GAP, sizing_mode="stretch_width")
+plot_row_3 = row(
+    plot_rho_sfr,
+    Spacer(sizing_mode="stretch_width", min_width=PLOT_MIN_WIDTH, height=PLOT_SIZE),
+    spacing=PLOT_GAP,
+    sizing_mode="stretch_width",
+)
+
+plot_row_1 = row(plot_hmf, plot_shmr, spacing=PLOT_GAP, sizing_mode="stretch_width")
 
 plots_grid = column(
     plot_row_1,
     plot_row_2,
     plot_row_3,
-    sizing_mode="fixed",
-    width=PLOT_GRID_WIDTH,
-    height=PLOT_GRID_HEIGHT,
+    sizing_mode="stretch_width",
     spacing=PLOT_GAP,
 )
 
