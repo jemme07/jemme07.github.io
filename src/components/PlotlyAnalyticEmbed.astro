@@ -73,6 +73,14 @@ const ids = {
       const RHO_MATTER = 3.91e10;
       const TM = 26.0399;
       const TLAMBDA = 17.3317;
+      const COLOR_BG = '#0b0f1a';
+      const COLOR_PANEL = '#101828';
+      const COLOR_TEXT = '#d3e9ff';
+      const COLOR_GRID = '#243145';
+      const COLOR_MODEL = '#00f6ff';
+      const COLOR_OBS = '#ff4fd8';
+      const COLOR_OBS_ALT = '#ffd166';
+      const COLOR_LAMBDA = '#c77dff';
 
       const MASS_GRID = [];
       for (let lg = 6.0; lg < 16.5; lg += DLOGM) MASS_GRID.push(Math.pow(10, lg));
@@ -177,14 +185,18 @@ const ids = {
 
       function logLayout(title, xLabel, yLabel, xRange, yRange) {
         return {
+          template: 'plotly_dark',
           title: { text: title, font: { size: 16 } },
           margin: { t: 56, r: 14, b: 54, l: 60 },
-          paper_bgcolor: '#ffffff',
-          plot_bgcolor: '#ffffff',
+          paper_bgcolor: COLOR_BG,
+          plot_bgcolor: COLOR_PANEL,
+          font: { color: COLOR_TEXT },
           xaxis: {
             type: 'log',
             title: xLabel,
-            gridcolor: '#e2e8f0',
+            gridcolor: COLOR_GRID,
+            linecolor: '#35506f',
+            zerolinecolor: COLOR_GRID,
             range: [Math.log10(xRange[0]), Math.log10(xRange[1])],
             tickformat: '.0e',
             exponentformat: 'e',
@@ -193,14 +205,24 @@ const ids = {
           yaxis: {
             type: 'log',
             title: yLabel,
-            gridcolor: '#e2e8f0',
+            gridcolor: COLOR_GRID,
+            linecolor: '#35506f',
+            zerolinecolor: COLOR_GRID,
             range: [Math.log10(yRange[0]), Math.log10(yRange[1])],
             tickformat: '.0e',
             exponentformat: 'e',
             showexponent: 'all',
           },
           showlegend: true,
-          legend: { orientation: 'h', y: 1.12, x: 0.0 },
+          legend: {
+            orientation: 'h',
+            y: 1.12,
+            x: 0.0,
+            bgcolor: 'rgba(11, 15, 26, 0.62)',
+            bordercolor: '#243145',
+            borderwidth: 1,
+            font: { color: COLOR_TEXT },
+          },
         };
       }
 
@@ -218,13 +240,13 @@ const ids = {
           x: points.map((d) => d.x),
           y: points.map((d) => d.y),
           mode: 'markers',
-          marker: { size: 6, color: 'darkturquoise', opacity: 0.5 },
+          marker: { size: 6, color: COLOR_OBS, opacity: 0.72 },
           error_y: {
             type: 'data',
             symmetric: false,
             array: points.map((d) => d.err_plus),
             arrayminus: points.map((d) => d.err_min),
-            color: 'darkturquoise',
+            color: COLOR_OBS,
             thickness: 1,
             width: 0,
           },
@@ -292,7 +314,7 @@ const ids = {
 
         const commonTrace = {
           mode: 'lines',
-          line: { width: 2, color: '#4a90e2' },
+          line: { width: 2, color: COLOR_MODEL },
           name: 'Analytic model',
         };
 
@@ -330,7 +352,16 @@ const ids = {
             {
               ...withErrorBars(observed.baldry),
               name: 'Observed: Baldry et al. (2012)',
-              marker: { size: 6, color: 'darkturquoise', opacity: 0.5, symbol: 'square' },
+              marker: { size: 6, color: COLOR_OBS_ALT, opacity: 0.75, symbol: 'square' },
+              error_y: {
+                type: 'data',
+                symmetric: false,
+                array: observed.baldry.map((d) => d.err_plus),
+                arrayminus: observed.baldry.map((d) => d.err_min),
+                color: COLOR_OBS_ALT,
+                thickness: 1,
+                width: 0,
+              },
             },
           ],
           logLayout(
@@ -369,7 +400,7 @@ const ids = {
             },
             {
               mode: 'lines',
-              line: { width: 2, color: 'darkorchid', dash: 'dash' },
+              line: { width: 2, color: COLOR_LAMBDA, dash: 'dash' },
               x: [values.tlambda * 2, values.tlambda * 2],
               y: [1e-3, 1e2],
               name: 'Lambda-dominated era marker',

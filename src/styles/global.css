@@ -388,11 +388,11 @@ button:focus-visible {
 
 .plotly-embed-shell {
   margin: 1.25rem 0 1.5rem;
-  background: #ffffff;
-  border: 1px solid #d9e1ea;
+  background: radial-gradient(120% 130% at 0% 0%, #10182a 0%, #080d16 72%);
+  border: 1px solid #223045;
   border-radius: 1rem;
   padding: 0.8rem;
-  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 36px rgba(3, 8, 20, 0.5);
 }
 
 .plotly-dashboard {
@@ -405,9 +405,9 @@ button:focus-visible {
 .plotly-controls {
   width: 100%;
   max-width: 100%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #26364c;
   border-radius: 0.75rem;
-  background: #ffffff;
+  background: #101828;
 }
 
 .plotly-card {
@@ -420,7 +420,7 @@ button:focus-visible {
   display: grid;
   gap: 0.45rem;
   align-content: start;
-  color: #0f172a;
+  color: #d3e9ff;
 }
 
 .plotly-controls h3 {
@@ -428,24 +428,25 @@ button:focus-visible {
   font-family: var(--font-sans);
   font-size: 0.98rem;
   letter-spacing: 0.01em;
-  color: #0f172a;
+  color: #00f6ff;
 }
 
 .plotly-controls label {
   margin-top: 0.2rem;
   font-size: 0.85rem;
   line-height: 1.25;
-  color: #1e293b;
+  color: #d3e9ff;
 }
 
 .plotly-controls input[type='range'] {
   width: 100%;
+  accent-color: #ff4fd8;
 }
 
 .plotly-controls output {
   justify-self: end;
   font-size: 0.84rem;
-  color: #334155;
+  color: #ffd166;
 }
 
 .prose-wide iframe {
