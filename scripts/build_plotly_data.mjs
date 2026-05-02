@@ -34,17 +34,17 @@ const parseCSV = (file, cols) =>
 
 const hRatio = 0.6777 / 0.678;
 
-const moustakasRaw = parseWS('moustakas_z0.01_z0.20.smf', ['LogM', 'ND', 'err_plus', 'err_min']);
+const moustakasRaw = parseWS('moustakas_z0.01_z0.20.smf', ['LogM_low', 'LogM_high', 'ND', 'err_plus', 'err_min']);
 const moustakas = moustakasRaw.map((d) => ({
-  x: 10 ** (d.LogM + 2 * Math.log10(hRatio)),
+  x: 10 ** (((d.LogM_low + d.LogM_high) / 2) + 2 * Math.log10(hRatio)),
   y: d.ND * hRatio ** 3,
   err_plus: d.err_plus * hRatio ** 3,
   err_min: d.err_min * hRatio ** 3,
 }));
 
-const baldryRaw = parseWS('baldry_z0.002_z0.06.smf', ['LogM', 'ND', 'err_plus', 'err_min']);
+const baldryRaw = parseWS('baldry_z0.002_z0.06.smf', ['LogM_low', 'LogM_high', 'ND', 'err_plus', 'err_min']);
 const baldry = baldryRaw.map((d) => ({
-  x: 10 ** (d.LogM + 0.1 + 2 * Math.log10(hRatio)),
+  x: 10 ** (((d.LogM_low + d.LogM_high) / 2) + 0.1 + 2 * Math.log10(hRatio)),
   y: d.ND * hRatio ** 3,
   err_plus: d.err_plus * hRatio ** 3,
   err_min: d.err_min * hRatio ** 3,

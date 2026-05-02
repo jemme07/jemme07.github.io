@@ -82,6 +82,9 @@ const ids = {
       const COLOR_OBS_ALT = '#ffd166';
       const COLOR_LAMBDA = '#c77dff';
       const PLOT_HEIGHT = 450;
+      const GLOW_LAYERS = 10;
+      const GLOW_LINEWIDTH_STEP = 1.05;
+      const GLOW_ALPHA = 0.03;
 
       const embedShell = document.querySelector('.plotly-embed-shell');
       if (embedShell) {
@@ -270,6 +273,49 @@ const ids = {
         };
       }
 
+      function hexToRgb(hex) {
+        const normalized = hex.replace('#', '');
+        const int = parseInt(normalized, 16);
+        return {
+          r: (int >> 16) & 255,
+          g: (int >> 8) & 255,
+          b: int & 255,
+        };
+      }
+
+      function withGlow(x, y, color, name, baseWidth = 2, lineDash = 'solid') {
+        const { r, g, b } = hexToRgb(color);
+        const glow = [];
+        for (let n = 1; n <= GLOW_LAYERS; n += 1) {
+          glow.push({
+            x,
+            y,
+            mode: 'lines',
+            hoverinfo: 'skip',
+            showlegend: false,
+            line: {
+              width: baseWidth + GLOW_LINEWIDTH_STEP * n,
+              color: `rgba(${r}, ${g}, ${b}, ${GLOW_ALPHA})`,
+              dash: lineDash,
+            },
+          });
+        }
+
+        glow.push({
+          x,
+          y,
+          mode: 'lines',
+          name,
+          line: {
+            width: baseWidth,
+            color,
+            dash: lineDash,
+          },
+        });
+
+        return glow;
+      }
+
       async function loadJsonDataset(path) {
         const response = await fetch(path);
         if (!response.ok) {
@@ -329,15 +375,9 @@ const ids = {
           }
         }
 
-        const commonTrace = {
-          mode: 'lines',
-          line: { width: 2, color: COLOR_MODEL },
-          name: 'Analytic model',
-        };
-
         Plotly.react(
           ids.shmr,
-          [{ ...commonTrace, x: MASS_GRID, y: shmr }],
+          withGlow(MASS_GRID, shmr, COLOR_MODEL, 'Analytic model'),
           logLayout(
             'How efficiently do halos convert gas into stars?',
             'Halo mass (solar masses)',
@@ -350,7 +390,7 @@ const ids = {
 
         Plotly.react(
           ids.hmf,
-          [{ ...commonTrace, x: MASS_GRID, y: hmf }],
+          withGlow(MASS_GRID, hmf, COLOR_MODEL, 'Analytic model'),
           logLayout(
             'How many dark matter halos exist at each mass?',
             'Halo mass (solar masses)',
@@ -364,7 +404,7 @@ const ids = {
         Plotly.react(
           ids.smf,
           [
-            { ...commonTrace, x: stellarMass, y: smf },
+            ...withGlow(stellarMass, smf, COLOR_MODEL, 'Analytic model'),
             { ...withErrorBars(observed.moustakas), name: 'Observed: Moustakas et al. (2013)' },
             {
               ...withErrorBars(observed.baldry),
@@ -394,7 +434,7 @@ const ids = {
         Plotly.react(
           ids.ssfr,
           [
-            { ...commonTrace, x: stellarMass, y: ssfr },
+            ...withGlow(stellarMass, ssfr, COLOR_MODEL, 'Analytic model'),
             { ...withErrorBars(observed.gilbank), name: 'Observed: Gilbank et al. (2010)' },
           ],
           logLayout(
@@ -410,18 +450,15 @@ const ids = {
         Plotly.react(
           ids.csfr,
           [
-            {
-              ...commonTrace,
-              x: T_ARRAY,
-              y: rhoSfr.map((v) => Math.max(v, 1e-6)),
-            },
-            {
-              mode: 'lines',
-              line: { width: 2, color: COLOR_LAMBDA, dash: 'dash' },
-              x: [values.tlambda * 2, values.tlambda * 2],
-              y: [1e-3, 1e2],
-              name: 'Lambda-dominated era marker',
-            },
+            ...withGlow(T_ARRAY, rhoSfr.map((v) => Math.max(v, 1e-6)), COLOR_MODEL, 'Analytic model'),
+            ...withGlow(
+              [values.tlambda * 2, values.tlambda * 2],
+              [1e-3, 1e2],
+              COLOR_LAMBDA,
+              'Lambda-dominated era marker',
+              2,
+              'dash'
+            ),
             { ...withErrorBars(observed.csfr), name: 'Observed cosmic SFR' },
           ],
           logLayout(
