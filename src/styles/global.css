@@ -386,7 +386,7 @@ button:focus-visible {
   max-width: 76ch;
 }
 
-.bokeh-embed-shell {
+.plotly-embed-shell {
   margin: 1.25rem 0 1.5rem;
   background: #ffffff;
   border: 1px solid #d9e1ea;
@@ -395,13 +395,57 @@ button:focus-visible {
   box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
 }
 
-.bokeh-embed-root {
+.plotly-dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.plotly-card,
+.plotly-controls {
   width: 100%;
   max-width: 100%;
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   background: #ffffff;
-  overflow: auto;
+}
+
+.plotly-card {
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.plotly-controls {
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  color: #0f172a;
+}
+
+.plotly-controls h3 {
+  margin: 0.2rem 0 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  color: #0f172a;
+}
+
+.plotly-controls label {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  color: #1e293b;
+}
+
+.plotly-controls input[type='range'] {
+  width: 100%;
+}
+
+.plotly-controls output {
+  justify-self: end;
+  font-size: 0.84rem;
+  color: #334155;
 }
 
 .prose-wide iframe {
@@ -476,5 +520,9 @@ button:focus-visible {
 
   .site-footer {
     padding: 1rem 1rem 1.5rem;
+  }
+
+  .plotly-dashboard {
+    grid-template-columns: 1fr;
   }
 }

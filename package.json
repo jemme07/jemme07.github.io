@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
+    "analytic:data": "node scripts/build_plotly_data.mjs",
     "analytic:serve": "uv run bokeh serve apps/analytic-universe/analytic_model.py --port 5006 --allow-websocket-origin localhost:4321 --allow-websocket-origin 127.0.0.1:4321 --allow-websocket-origin localhost:5006 --allow-websocket-origin 127.0.0.1:5006"
   },
   "dependencies": {

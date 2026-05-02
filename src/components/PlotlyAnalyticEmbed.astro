@@ -1,0 +1,396 @@
+---
+const ids = {
+  shmr: 'plotly-shmr',
+  hmf: 'plotly-hmf',
+  smf: 'plotly-smf',
+  ssfr: 'plotly-ssfr',
+  csfr: 'plotly-csfr',
+};
+---
+
+<section class="plotly-embed-shell" aria-label="The Universe on a Piece of Paper interactive plots">
+  <div class="plotly-dashboard">
+    <div id={ids.shmr} class="plotly-card"></div>
+
+    <aside class="plotly-controls" aria-label="Interactive model controls">
+      <h3>Efficiency parameters</h3>
+
+      <label for="eps-n">Efficiency normalization (eps_N)</label>
+      <input id="eps-n" type="range" min="0.01" max="1.0" step="0.01" value="0.18" />
+      <output id="eps-n-value">0.18</output>
+
+      <label for="alpha">Low-mass slope (alpha)</label>
+      <input id="alpha" type="range" min="0.01" max="2.5" step="0.01" value="1.5" />
+      <output id="alpha-value">1.50</output>
+
+      <label for="beta">High-mass slope (beta)</label>
+      <input id="beta" type="range" min="0.01" max="0.99" step="0.01" value="0.65" />
+      <output id="beta-value">0.65</output>
+
+      <label for="log-mcrit">Characteristic mass log10(m_crit / M_sun)</label>
+      <input id="log-mcrit" type="range" min="8.0" max="16.0" step="0.1" value="11.8" />
+      <output id="log-mcrit-value">11.8</output>
+
+      <h3>Cosmology parameters</h3>
+
+      <label for="lambda-factor">Dark-energy scaling x (Lambda = x * Lambda0)</label>
+      <input id="lambda-factor" type="range" min="0.01" max="5.0" step="0.01" value="1.0" />
+      <output id="lambda-factor-value">1.00</output>
+
+      <label for="time">Universe age t (Gyr)</label>
+      <input id="time" type="range" min="0.1" max="34.6" step="0.1" value="13.8" />
+      <output id="time-value">13.8</output>
+    </aside>
+
+    <div id={ids.hmf} class="plotly-card"></div>
+    <div id={ids.smf} class="plotly-card"></div>
+    <div id={ids.ssfr} class="plotly-card"></div>
+    <div id={ids.csfr} class="plotly-card"></div>
+  </div>
+
+  <noscript>JavaScript is required to load the interactive model.</noscript>
+
+  <script is:inline>
+    (() => {
+      let Plotly = null;
+
+      const ids = {
+        shmr: 'plotly-shmr',
+        hmf: 'plotly-hmf',
+        smf: 'plotly-smf',
+        ssfr: 'plotly-ssfr',
+        csfr: 'plotly-csfr',
+      };
+
+      const DLOGM = 0.1;
+      const GAMMA = 0.3;
+      const OMEGA_M = 0.307;
+      const OMEGA_B = 0.04825;
+      const BARYON_FRACTION = OMEGA_B / OMEGA_M;
+      const M0 = 1e12;
+      const S_NORMALIZATION = 3.98;
+      const S0 = S_NORMALIZATION / Math.pow(M0, -GAMMA);
+      const RHO_MATTER = 1.79e10;
+      const TM = 26.0399;
+      const TLAMBDA = 17.3317;
+
+      const MASS_GRID = [];
+      for (let lg = 6.0; lg < 16.5; lg += DLOGM) MASS_GRID.push(Math.pow(10, lg));
+
+      const T_ARRAY = [];
+      for (let i = 0; i < 100; i += 1) {
+        const t = -2 + (Math.log10(40) + 2) * (i / 99);
+        T_ARRAY.push(Math.pow(10, t));
+      }
+
+      const controls = {
+        epsN: document.getElementById('eps-n'),
+        alpha: document.getElementById('alpha'),
+        beta: document.getElementById('beta'),
+        logMCrit: document.getElementById('log-mcrit'),
+        lambdaFactor: document.getElementById('lambda-factor'),
+        time: document.getElementById('time'),
+      };
+
+      const outputs = {
+        epsN: document.getElementById('eps-n-value'),
+        alpha: document.getElementById('alpha-value'),
+        beta: document.getElementById('beta-value'),
+        logMCrit: document.getElementById('log-mcrit-value'),
+        lambdaFactor: document.getElementById('lambda-factor-value'),
+        time: document.getElementById('time-value'),
+      };
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+      function hypergeomSpecial(x, b) {
+        if (x === 0) return 1;
+        const n = 60;
+        const h = 1 / n;
+        let sum = 0;
+        for (let i = 0; i <= n; i += 1) {
+          const t = i * h;
+          const tSafe = t === 0 ? 1e-8 : t;
+          const integrand = Math.pow(tSafe, b - 1) / (1 + x * tSafe);
+          const weight = i === 0 || i === n ? 1 : i % 2 === 0 ? 2 : 4;
+          sum += weight * integrand;
+        }
+        return b * (h / 3) * sum;
+      }
+
+      function starFormationEfficiency(epsN, mass, alpha, beta, mCrit) {
+        const factor = Math.pow(mass / mCrit, beta) + Math.pow(mass / mCrit, -alpha);
+        return 2 * epsN * BARYON_FRACTION / factor;
+      }
+
+      function stellarHaloMassRatio(mass, epsN, alpha, beta, mCrit) {
+        const x = Math.pow(mass / mCrit, alpha + beta);
+        const b = (1 + alpha) / (alpha + beta);
+        const hyp = hypergeomSpecial(x, b);
+        const aTerm = 2 * epsN * BARYON_FRACTION * Math.pow(mass / mCrit, alpha);
+        return (aTerm * hyp) / (1 + alpha);
+      }
+
+      function efficiencyDerivative(mass, alpha, beta, mCrit) {
+        const bTerm = 1 + Math.pow(mass / mCrit, alpha + beta);
+        const b = (1 + alpha) / (alpha + beta);
+        const cTerm = hypergeomSpecial(Math.pow(mass / mCrit, alpha + beta), b);
+        return (1 + alpha) / (bTerm * Math.max(cTerm, 1e-8));
+      }
+
+      function haloMassFunctionDex(mass, timeGyr, tm, tlambda) {
+        const sVal = S0 * Math.pow(mass, -GAMMA);
+        const aTerm = (81.5919 * RHO_MATTER) / Math.sqrt(sVal) / Math.pow(timeGyr, 2 / 3) / Math.pow(tm, 4 / 3) / Math.pow(mass, 2);
+        const bTerm = 1 + 0.159 * Math.pow(timeGyr / tlambda, 2) - 0.01125 * Math.pow(timeGyr / tlambda, 4);
+        const cTerm = -232382 / sVal / Math.pow(timeGyr, 4 / 3) / Math.pow(tm, 8 / 3);
+        const dTerm = 1 + 0.3182 * Math.pow(timeGyr / tlambda, 2) + 0.0028 * Math.pow(timeGyr / tlambda, 4);
+        return aTerm * bTerm * Math.exp(cTerm * dTerm) * mass * Math.log(10);
+      }
+
+      function inSituFraction(mass, mCrit) {
+        return mass >= mCrit ? Math.pow(mass / mCrit, -0.3) : 1;
+      }
+
+      function sfrAnalytic(mass, timeGyr, epsN, alpha, beta, mCrit, tm, tlambda) {
+        const aTerm = 5.666e14 / Math.sqrt(S_NORMALIZATION) / Math.pow(timeGyr, 5 / 3) / Math.pow(tm, 4 / 3);
+        const bTerm = 1 - 0.3182 * Math.pow(timeGyr / tlambda, 2) + 0.0563 * Math.pow(timeGyr / tlambda, 4);
+        const epsStar = starFormationEfficiency(epsN, mass, alpha, beta, mCrit);
+        const sfr = epsStar * aTerm * bTerm * Math.pow(mass / 1e12, GAMMA / 2 + 1);
+        return (sfr * inSituFraction(mass, mCrit)) / (1 - 0.42);
+      }
+
+      function drhoStarApprox(mass, timeGyr, epsN, alpha, beta, mCrit, tm, tlambda) {
+        const sVal = S0 * Math.pow(mass, -GAMMA);
+        const eff = starFormationEfficiency(epsN, mass, alpha, beta, mCrit);
+        const aTerm = (46230.9 * RHO_MATTER) / sVal / Math.pow(timeGyr, 7 / 3) / Math.pow(tm, 8 / 3);
+        const bTerm = 1 - 0.159 * Math.pow(timeGyr / tlambda, 2) - 0.0056 * Math.pow(timeGyr / tlambda, 4);
+        const cTerm = -232382 / sVal / Math.pow(timeGyr, 4 / 3) / Math.pow(tm, 8 / 3);
+        const dTerm = 1 + 0.3182 * Math.pow(timeGyr / tlambda, 2) + 0.0028 * Math.pow(timeGyr / tlambda, 4);
+        const rhoSfr = (eff * aTerm * bTerm * Math.exp(cTerm * dTerm)) / 1e9;
+        return (rhoSfr * Math.log(10) * inSituFraction(mass, mCrit)) / (1 - 0.42);
+      }
+
+      function logLayout(title, xLabel, yLabel) {
+        return {
+          title: { text: title, font: { size: 16 } },
+          margin: { t: 56, r: 14, b: 54, l: 60 },
+          paper_bgcolor: '#ffffff',
+          plot_bgcolor: '#ffffff',
+          xaxis: { type: 'log', title: xLabel, gridcolor: '#e2e8f0' },
+          yaxis: { type: 'log', title: yLabel, gridcolor: '#e2e8f0' },
+          showlegend: true,
+          legend: { orientation: 'h', y: 1.12, x: 0.0 },
+        };
+      }
+
+      function updateOutputValues(values) {
+        outputs.epsN.textContent = values.epsN.toFixed(2);
+        outputs.alpha.textContent = values.alpha.toFixed(2);
+        outputs.beta.textContent = values.beta.toFixed(2);
+        outputs.logMCrit.textContent = values.logMCrit.toFixed(1);
+        outputs.lambdaFactor.textContent = values.lambdaFactor.toFixed(2);
+        outputs.time.textContent = values.time.toFixed(1);
+      }
+
+      function withErrorBars(points) {
+        return {
+          x: points.map((d) => d.x),
+          y: points.map((d) => d.y),
+          mode: 'markers',
+          marker: { size: 6, color: 'darkturquoise', opacity: 0.5 },
+          error_y: {
+            type: 'data',
+            symmetric: false,
+            array: points.map((d) => d.err_plus),
+            arrayminus: points.map((d) => d.err_min),
+            color: 'darkturquoise',
+            thickness: 1,
+            width: 0,
+          },
+        };
+      }
+
+      async function loadJsonDataset(path) {
+        const response = await fetch(path);
+        if (!response.ok) {
+          throw new Error(`Failed to load ${path}`);
+        }
+        return response.json();
+      }
+
+      function getValues() {
+        const lambdaFactor = Number(controls.lambdaFactor.value);
+        const tlambda = TLAMBDA / Math.sqrt(lambdaFactor);
+        const maxTime = clamp(tlambda * 2, 0.1, 40.0);
+        controls.time.max = String(maxTime.toFixed(1));
+        if (Number(controls.time.value) > maxTime) controls.time.value = String(maxTime.toFixed(1));
+
+        return {
+          epsN: Number(controls.epsN.value),
+          alpha: Number(controls.alpha.value),
+          beta: Number(controls.beta.value),
+          logMCrit: Number(controls.logMCrit.value),
+          lambdaFactor,
+          time: Number(controls.time.value),
+          tlambda,
+        };
+      }
+
+      function render(observed) {
+        const values = getValues();
+        updateOutputValues(values);
+
+        const mCrit = Math.pow(10, values.logMCrit);
+        const hmf = [];
+        const shmr = [];
+        const smf = [];
+        const ssfr = [];
+        const stellarMass = [];
+
+        for (const mass of MASS_GRID) {
+          const hmfVal = haloMassFunctionDex(mass, values.time, TM, values.tlambda);
+          const shmrVal = stellarHaloMassRatio(mass, values.epsN, values.alpha, values.beta, mCrit);
+          const dEff = efficiencyDerivative(mass, values.alpha, values.beta, mCrit);
+          const starMass = Math.max(shmrVal * mass, 1e-8);
+          const sfrVal = sfrAnalytic(mass, values.time, values.epsN, values.alpha, values.beta, mCrit, TM, values.tlambda);
+
+          hmf.push(Math.max(hmfVal, 1e-12));
+          shmr.push(Math.max(shmrVal, 1e-8));
+          smf.push(Math.max(hmfVal / Math.max(dEff, 1e-8), 1e-12));
+          stellarMass.push(starMass);
+          ssfr.push(Math.max(sfrVal / starMass, 1e-6));
+        }
+
+        const rhoSfr = new Array(T_ARRAY.length).fill(0);
+        for (const mass of MASS_GRID) {
+          for (let i = 0; i < T_ARRAY.length; i += 1) {
+            rhoSfr[i] +=
+              drhoStarApprox(mass, T_ARRAY[i], values.epsN, values.alpha, values.beta, mCrit, TM, values.tlambda) * DLOGM;
+          }
+        }
+
+        const commonTrace = {
+          mode: 'lines',
+          line: { width: 2, color: '#4a90e2' },
+          name: 'Analytic model',
+        };
+
+        Plotly.react(
+          ids.shmr,
+          [{ ...commonTrace, x: MASS_GRID, y: shmr }],
+          logLayout('How efficiently do halos convert gas into stars?', 'Halo mass (solar masses)', 'Stellar-to-halo mass ratio'),
+          { responsive: true, displaylogo: false }
+        );
+
+        Plotly.react(
+          ids.hmf,
+          [{ ...commonTrace, x: MASS_GRID, y: hmf }],
+          logLayout('How many dark matter halos exist at each mass?', 'Halo mass (solar masses)', 'Halo number density (per Mpc^3 per log mass)'),
+          { responsive: true, displaylogo: false }
+        );
+
+        Plotly.react(
+          ids.smf,
+          [
+            { ...commonTrace, x: stellarMass, y: smf },
+            { ...withErrorBars(observed.moustakas), name: 'Observed: Moustakas et al. (2013)' },
+            {
+              ...withErrorBars(observed.baldry),
+              name: 'Observed: Baldry et al. (2012)',
+              marker: { size: 6, color: 'darkturquoise', opacity: 0.5, symbol: 'square' },
+            },
+          ],
+          logLayout('How many galaxies exist at each stellar mass?', 'Stellar mass (solar masses)', 'Galaxy number density (per Mpc^3 per log mass)'),
+          { responsive: true, displaylogo: false }
+        );
+
+        Plotly.react(
+          ids.ssfr,
+          [
+            { ...commonTrace, x: stellarMass, y: ssfr },
+            { ...withErrorBars(observed.gilbank), name: 'Observed: Gilbank et al. (2010)' },
+          ],
+          logLayout('How quickly are galaxies growing?', 'Stellar mass (solar masses)', 'Specific star-formation rate (per Gyr)'),
+          { responsive: true, displaylogo: false }
+        );
+
+        Plotly.react(
+          ids.csfr,
+          [
+            {
+              ...commonTrace,
+              x: T_ARRAY,
+              y: rhoSfr.map((v) => Math.max(v, 1e-6)),
+            },
+            {
+              mode: 'lines',
+              line: { width: 2, color: 'darkorchid', dash: 'dash' },
+              x: [values.tlambda * 2, values.tlambda * 2],
+              y: [1e-3, 1e2],
+              name: 'Lambda-dominated era marker',
+            },
+            { ...withErrorBars(observed.csfr), name: 'Observed cosmic SFR' },
+          ],
+          logLayout('How fast does the Universe form stars over time?', 'Age of the Universe (Gyr)', 'Cosmic star-formation density (solar masses / year / Mpc^3)'),
+          { responsive: true, displaylogo: false }
+        );
+      }
+
+      function ensurePlotlyLoaded() {
+        if (window.Plotly) {
+          return Promise.resolve(window.Plotly);
+        }
+
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector('script[data-plotly-cdn="true"]');
+          if (existing) {
+            existing.addEventListener('load', () => resolve(window.Plotly), { once: true });
+            existing.addEventListener('error', () => reject(new Error('Plotly script failed to load')), { once: true });
+            return;
+          }
+
+          const script = document.createElement('script');
+          script.src = 'https://cdn.plot.ly/plotly-2.35.2.min.js';
+          script.async = true;
+          script.dataset.plotlyCdn = 'true';
+          script.onload = () => resolve(window.Plotly);
+          script.onerror = () => reject(new Error('Plotly script failed to load'));
+          document.head.appendChild(script);
+        });
+      }
+
+      async function init() {
+        try {
+          Plotly = await ensurePlotlyLoaded();
+
+          const [moustakas, baldry, gilbank, csfr] = await Promise.all([
+            loadJsonDataset('/data/moustakas_smf.json'),
+            loadJsonDataset('/data/baldry_smf.json'),
+            loadJsonDataset('/data/gilbank_ssfr.json'),
+            loadJsonDataset('/data/csfr_observed.json'),
+          ]);
+
+          const observed = { moustakas, baldry, gilbank, csfr };
+          const renderCurrent = () => render(observed);
+
+          for (const element of Object.values(controls)) {
+            element.addEventListener('input', renderCurrent);
+          }
+
+          renderCurrent();
+        } catch (error) {
+          const shell = document.querySelector('.plotly-embed-shell');
+          if (shell) {
+            shell.insertAdjacentHTML(
+              'beforeend',
+              '<p style="margin:0.75rem 0 0;color:#7f1d1d;font-size:0.9rem;">Interactive plots failed to load. Please refresh the page.</p>'
+            );
+          }
+          console.error(error);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</section>
