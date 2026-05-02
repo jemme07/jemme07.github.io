@@ -18,7 +18,7 @@ from astropy import units as u
 from astropy import constants as astro_constants
 from bokeh.io import curdoc
 from bokeh.layouts import column, row
-from bokeh.models import ColumnDataSource, InlineStyleSheet, Range1d, Spacer
+from bokeh.models import ColumnDataSource, InlineStyleSheet, Range1d
 from bokeh.models.widgets import Slider, Div
 from bokeh.plotting import figure
 from bokeh.themes import built_in_themes
@@ -680,39 +680,41 @@ for widget in [
 
 controls = column(
     Div(
-        text="""
-        <div style='font-size: 0.92rem; line-height: 1.45;'>
-          <strong>How to read these plots</strong><br>
-          Blue lines are model predictions. Turquoise points are observed data from the literature.
-          Move the sliders to see how assumptions change the predictions.
-        </div>
-        """
+        text=(
+            f"<h3 style='margin: 0 0 0.3rem 0; "
+            f"color: {CONTROL_TEXT_COLOR}; font-size: 1rem; letter-spacing: 0.01em;'>"
+            "Efficiency parameters"
+            "</h3>"
+        )
     ),
-    lambda_factor_slider,
-    time_slider,
     eps_n_slider,
     alpha_slider,
     beta_slider,
     log_mcrit_slider,
+    Div(
+        text=(
+            f"<h3 style='margin: 0.6rem 0 0.3rem 0; "
+            f"color: {CONTROL_TEXT_COLOR}; font-size: 1rem; letter-spacing: 0.01em;'>"
+            "Cosmology parameters"
+            "</h3>"
+        )
+    ),
+    lambda_factor_slider,
+    time_slider,
     sizing_mode="stretch_width",
+    min_width=PLOT_MIN_WIDTH,
     width=PLOT_SIZE,
     styles={
         "background-color": CONTROL_BG_COLOR,
         "border": f"1px solid {CONTROL_BORDER_COLOR}",
         "border-radius": "10px",
-        "padding": "12px",
+        "padding": "10px",
     },
 )
 
-plot_row_2 = row(plot_smf, plot_ssfr, spacing=PLOT_GAP, sizing_mode="stretch_width")
-plot_row_3 = row(
-    plot_rho_sfr,
-    Spacer(sizing_mode="stretch_width", min_width=PLOT_MIN_WIDTH, height=PLOT_SIZE),
-    spacing=PLOT_GAP,
-    sizing_mode="stretch_width",
-)
-
-plot_row_1 = row(plot_hmf, plot_shmr, spacing=PLOT_GAP, sizing_mode="stretch_width")
+plot_row_1 = row(plot_shmr, controls, spacing=PLOT_GAP, sizing_mode="stretch_width")
+plot_row_2 = row(plot_hmf, plot_smf, spacing=PLOT_GAP, sizing_mode="stretch_width")
+plot_row_3 = row(plot_ssfr, plot_rho_sfr, spacing=PLOT_GAP, sizing_mode="stretch_width")
 
 plots_grid = column(
     plot_row_1,
@@ -723,7 +725,6 @@ plots_grid = column(
 )
 
 layout = column(
-    controls,
     plots_grid,
     sizing_mode="stretch_width",
     spacing=22,
