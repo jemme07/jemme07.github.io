@@ -54,7 +54,7 @@ T_ARRAY = np.logspace(-2.0, np.log10(40.0), 100)
 # Bokeh presentation
 PLOT_SIZE = 360
 PLOT_GAP = 18
-PLOT_MIN_WIDTH = 260
+PLOT_MIN_WIDTH = 320
 POINT_COLOR = "darkturquoise"
 MODEL_COLOR = "#4a90e2"
 LAMBDA_LINE_COLOR = "darkorchid"
