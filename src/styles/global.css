@@ -387,6 +387,7 @@ button:focus-visible {
 }
 
 .plotly-embed-shell {
+  --plotly-panel-height: 430px;
   margin: 1.25rem 0 1.5rem;
   background: radial-gradient(120% 130% at 0% 0%, #10182a 0%, #080d16 72%);
   border: 1px solid #223045;
@@ -399,6 +400,7 @@ button:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  align-items: start;
 }
 
 .plotly-card,
@@ -411,11 +413,13 @@ button:focus-visible {
 }
 
 .plotly-card {
-  min-height: 360px;
+  min-height: var(--plotly-panel-height);
+  height: var(--plotly-panel-height);
   overflow: hidden;
 }
 
 .plotly-controls {
+  min-height: var(--plotly-panel-height);
   padding: 0.9rem;
   display: grid;
   gap: 0.45rem;

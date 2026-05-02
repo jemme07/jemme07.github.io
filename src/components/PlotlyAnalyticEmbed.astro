@@ -81,6 +81,12 @@ const ids = {
       const COLOR_OBS = '#ff4fd8';
       const COLOR_OBS_ALT = '#ffd166';
       const COLOR_LAMBDA = '#c77dff';
+      const PLOT_HEIGHT = 450;
+
+      const embedShell = document.querySelector('.plotly-embed-shell');
+      if (embedShell) {
+        embedShell.style.setProperty('--plotly-panel-height', `${PLOT_HEIGHT}px`);
+      }
 
       const MASS_GRID = [];
       for (let lg = 6.0; lg < 16.5; lg += DLOGM) MASS_GRID.push(Math.pow(10, lg));
@@ -186,8 +192,15 @@ const ids = {
       function logLayout(title, xLabel, yLabel, xRange, yRange) {
         return {
           template: 'plotly_dark',
-          title: { text: title, font: { size: 16 } },
-          margin: { t: 56, r: 14, b: 54, l: 60 },
+          title: {
+            text: title,
+            font: { size: 16 },
+            x: 0.08,
+            xanchor: 'left',
+            y: 0.975,
+            yanchor: 'top',
+          },
+          margin: { t: 86, r: 18, b: 58, l: 76 },
           paper_bgcolor: COLOR_BG,
           plot_bgcolor: COLOR_PANEL,
           font: { color: COLOR_TEXT },
@@ -198,17 +211,20 @@ const ids = {
             linecolor: '#35506f',
             zerolinecolor: COLOR_GRID,
             range: [Math.log10(xRange[0]), Math.log10(xRange[1])],
+            automargin: true,
+            title: { text: xLabel, standoff: 12 },
             tickformat: '.0e',
             exponentformat: 'e',
             showexponent: 'all',
           },
           yaxis: {
             type: 'log',
-            title: yLabel,
             gridcolor: COLOR_GRID,
             linecolor: '#35506f',
             zerolinecolor: COLOR_GRID,
             range: [Math.log10(yRange[0]), Math.log10(yRange[1])],
+            automargin: true,
+            title: { text: yLabel, standoff: 12 },
             tickformat: '.0e',
             exponentformat: 'e',
             showexponent: 'all',
@@ -216,13 +232,14 @@ const ids = {
           showlegend: true,
           legend: {
             orientation: 'h',
-            y: 1.12,
-            x: 0.0,
+            y: 1.03,
+            x: 0.02,
             bgcolor: 'rgba(11, 15, 26, 0.62)',
             bordercolor: '#243145',
             borderwidth: 1,
             font: { color: COLOR_TEXT },
           },
+          height: PLOT_HEIGHT,
         };
       }
 
@@ -326,7 +343,7 @@ const ids = {
             'Halo mass (solar masses)',
             'Stellar-to-halo mass ratio',
             [1e10, 2e16],
-            [1e-4, 1e0]
+            [1e-4, 3e-1]
           ),
           { responsive: true, displaylogo: false }
         );
