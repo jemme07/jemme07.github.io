@@ -253,7 +253,9 @@ const ids = {
           legend: {
             orientation: 'h',
             y: 1.03,
-            x: 0.02,
+            x: 0.98,
+            xanchor: 'right',
+            title: { text: 'Model and data' },
             bgcolor: 'rgba(11, 15, 26, 0.62)',
             bordercolor: '#243145',
             borderwidth: 1,
@@ -360,6 +362,7 @@ const ids = {
       }
 
       function render(observed) {
+        const plotConfig = { responsive: true, displaylogo: false };
         const values = getValues();
         updateOutputValues(values);
 
@@ -404,12 +407,12 @@ const ids = {
           withGlow(MASS_GRID, shmr, COLOR_MODEL, 'Analytic model'),
           logLayout(
             'How efficiently do halos convert gas into stars?',
-            'Halo mass (solar masses)',
-            'Stellar-to-halo mass ratio',
+            'Halo mass, M<sub>h</sub> [M☉]',
+            'Stellar-to-halo ratio, M<sub>★</sub>/M<sub>h</sub>',
             [1e10, 2e16],
             [1e-4, 3e-1]
           ),
-          { responsive: true, displaylogo: false }
+          plotConfig
         );
 
         Plotly.react(
@@ -417,12 +420,12 @@ const ids = {
           withGlow(MASS_GRID, hmf, COLOR_MODEL, 'Analytic model'),
           logLayout(
             'How many dark matter halos exist at each mass?',
-            'Halo mass (solar masses)',
-            'Halo number density (per Mpc^3 per log mass)',
+            'Halo mass, M<sub>h</sub> [M☉]',
+            'Halo number density, Φ<sub>h</sub> [Mpc<sup>-3</sup> dex<sup>-1</sup>]',
             [1e10, 2e16],
             [1e-8, 1e0]
           ),
-          { responsive: true, displaylogo: false }
+          plotConfig
         );
 
         Plotly.react(
@@ -447,12 +450,12 @@ const ids = {
           ],
           logLayout(
             'How many galaxies exist at each stellar mass?',
-            'Stellar mass (solar masses)',
-            'Galaxy number density (per Mpc^3 per log mass)',
+            'Stellar mass, M<sub>★</sub> [M☉]',
+            'Galaxy number density, Φ<sub>★</sub> [Mpc<sup>-3</sup> dex<sup>-1</sup>]',
             [1e7, 2e13],
             [1e-7, 1e0]
           ),
-          { responsive: true, displaylogo: false }
+          plotConfig
         );
 
         Plotly.react(
@@ -463,12 +466,12 @@ const ids = {
           ],
           logLayout(
             'How quickly are galaxies growing?',
-            'Stellar mass (solar masses)',
-            'Specific star-formation rate (per Gyr)',
+            'Stellar mass, M<sub>★</sub> [M☉]',
+            'Specific star-formation rate , sSFR [Gyr<sup>-1</sup>]',
             [1e8, 2e12],
             [1e-2, 1e1]
           ),
-          { responsive: true, displaylogo: false }
+          plotConfig
         );
 
         Plotly.react(
@@ -487,12 +490,12 @@ const ids = {
           ],
           logLayout(
             'How fast does the Universe form stars over time?',
-            'Age of the Universe (Gyr)',
-            'Cosmic star-formation density (solar masses / year / Mpc^3)',
+            'Age of the Universe, t [Gyr]',
+            'Cosmic star-formation density, ρ<sub>SFR</sub> [M☉ yr<sup>-1</sup> Mpc<sup>-3</sup>]',
             [0.6, 40.0],
             [1e-3, 1e1]
           ),
-          { responsive: true, displaylogo: false }
+          plotConfig
         );
       }
 
