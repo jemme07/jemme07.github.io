@@ -70,7 +70,7 @@ const ids = {
       const M0 = 1e12;
       const S_NORMALIZATION = 3.98;
       const S0 = S_NORMALIZATION / Math.pow(M0, -GAMMA);
-      const RHO_MATTER = 1.79e10;
+      const RHO_MATTER = 3.91e10;
       const TM = 26.0399;
       const TLAMBDA = 17.3317;
 
@@ -105,17 +105,22 @@ const ids = {
 
       function hypergeomSpecial(x, b) {
         if (x === 0) return 1;
-        const n = 60;
-        const h = 1 / n;
+        const n = 600;
+        const uMax = 28;
+        const h = uMax / n;
         let sum = 0;
+
         for (let i = 0; i <= n; i += 1) {
-          const t = i * h;
-          const tSafe = t === 0 ? 1e-8 : t;
-          const integrand = Math.pow(tSafe, b - 1) / (1 + x * tSafe);
+          const u = i * h;
+          const e = Math.exp(-u);
+          const integrand = Math.exp(-b * u) / (1 + x * e);
           const weight = i === 0 || i === n ? 1 : i % 2 === 0 ? 2 : 4;
           sum += weight * integrand;
         }
-        return b * (h / 3) * sum;
+
+        // Tail correction for the truncated integral in log-space.
+        const tail = Math.exp(-b * uMax) / b;
+        return b * ((h / 3) * sum + tail);
       }
 
       function starFormationEfficiency(epsN, mass, alpha, beta, mCrit) {
@@ -170,14 +175,24 @@ const ids = {
         return (rhoSfr * Math.log(10) * inSituFraction(mass, mCrit)) / (1 - 0.42);
       }
 
-      function logLayout(title, xLabel, yLabel) {
+      function logLayout(title, xLabel, yLabel, xRange, yRange) {
         return {
           title: { text: title, font: { size: 16 } },
           margin: { t: 56, r: 14, b: 54, l: 60 },
           paper_bgcolor: '#ffffff',
           plot_bgcolor: '#ffffff',
-          xaxis: { type: 'log', title: xLabel, gridcolor: '#e2e8f0' },
-          yaxis: { type: 'log', title: yLabel, gridcolor: '#e2e8f0' },
+          xaxis: {
+            type: 'log',
+            title: xLabel,
+            gridcolor: '#e2e8f0',
+            range: [Math.log10(xRange[0]), Math.log10(xRange[1])],
+          },
+          yaxis: {
+            type: 'log',
+            title: yLabel,
+            gridcolor: '#e2e8f0',
+            range: [Math.log10(yRange[0]), Math.log10(yRange[1])],
+          },
           showlegend: true,
           legend: { orientation: 'h', y: 1.12, x: 0.0 },
         };
@@ -278,14 +293,26 @@ const ids = {
         Plotly.react(
           ids.shmr,
           [{ ...commonTrace, x: MASS_GRID, y: shmr }],
-          logLayout('How efficiently do halos convert gas into stars?', 'Halo mass (solar masses)', 'Stellar-to-halo mass ratio'),
+          logLayout(
+            'How efficiently do halos convert gas into stars?',
+            'Halo mass (solar masses)',
+            'Stellar-to-halo mass ratio',
+            [1e10, 2e16],
+            [1e-4, 1e0]
+          ),
           { responsive: true, displaylogo: false }
         );
 
         Plotly.react(
           ids.hmf,
           [{ ...commonTrace, x: MASS_GRID, y: hmf }],
-          logLayout('How many dark matter halos exist at each mass?', 'Halo mass (solar masses)', 'Halo number density (per Mpc^3 per log mass)'),
+          logLayout(
+            'How many dark matter halos exist at each mass?',
+            'Halo mass (solar masses)',
+            'Halo number density (per Mpc^3 per log mass)',
+            [1e10, 2e16],
+            [1e-8, 1e0]
+          ),
           { responsive: true, displaylogo: false }
         );
 
@@ -300,7 +327,13 @@ const ids = {
               marker: { size: 6, color: 'darkturquoise', opacity: 0.5, symbol: 'square' },
             },
           ],
-          logLayout('How many galaxies exist at each stellar mass?', 'Stellar mass (solar masses)', 'Galaxy number density (per Mpc^3 per log mass)'),
+          logLayout(
+            'How many galaxies exist at each stellar mass?',
+            'Stellar mass (solar masses)',
+            'Galaxy number density (per Mpc^3 per log mass)',
+            [1e7, 2e13],
+            [1e-7, 1e0]
+          ),
           { responsive: true, displaylogo: false }
         );
 
@@ -310,7 +343,13 @@ const ids = {
             { ...commonTrace, x: stellarMass, y: ssfr },
             { ...withErrorBars(observed.gilbank), name: 'Observed: Gilbank et al. (2010)' },
           ],
-          logLayout('How quickly are galaxies growing?', 'Stellar mass (solar masses)', 'Specific star-formation rate (per Gyr)'),
+          logLayout(
+            'How quickly are galaxies growing?',
+            'Stellar mass (solar masses)',
+            'Specific star-formation rate (per Gyr)',
+            [1e8, 2e12],
+            [1e-2, 1e1]
+          ),
           { responsive: true, displaylogo: false }
         );
 
@@ -331,7 +370,13 @@ const ids = {
             },
             { ...withErrorBars(observed.csfr), name: 'Observed cosmic SFR' },
           ],
-          logLayout('How fast does the Universe form stars over time?', 'Age of the Universe (Gyr)', 'Cosmic star-formation density (solar masses / year / Mpc^3)'),
+          logLayout(
+            'How fast does the Universe form stars over time?',
+            'Age of the Universe (Gyr)',
+            'Cosmic star-formation density (solar masses / year / Mpc^3)',
+            [0.6, 40.0],
+            [1e-3, 1e1]
+          ),
           { responsive: true, displaylogo: false }
         );
       }
