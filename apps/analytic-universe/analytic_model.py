@@ -52,7 +52,7 @@ MASS_GRID = np.power(10.0, LOGM_GRID)
 T_ARRAY = np.logspace(-2.0, np.log10(40.0), 100)
 
 # Bokeh presentation
-PLOT_SIZE = 280
+PLOT_SIZE = 360
 PLOT_GAP = 18
 PLOT_GRID_WIDTH = PLOT_SIZE * 2 + PLOT_GAP
 PLOT_GRID_HEIGHT = PLOT_SIZE * 3 + PLOT_GAP * 2
@@ -481,7 +481,7 @@ source_lambda_line = ColumnDataSource(data={"x": lambda_line0, "y": np.asarray([
 # Figures
 # -----------------------------
 
-plot_hmf = make_square_log_figure("How many dark matter halos exist at each mass?", (1e10, 2e16), (1e-8, 1e0))
+plot_hmf = make_square_log_figure("How many dark matter halos\nexist at each mass?", (1e10, 2e16), (1e-8, 1e0))
 plot_hmf.line("x", "y", source=source_hmf, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
 style_plot_for_readability(
     plot_hmf,
@@ -489,7 +489,7 @@ style_plot_for_readability(
     y_label="Halo number density (per Mpc^3 per log mass)",
 )
 
-plot_shmr = make_square_log_figure("How efficiently do halos convert gas into stars?", (1e10, 2e16), (1e-4, 1e0))
+plot_shmr = make_square_log_figure("How efficiently do halos\nconvert gas into stars?", (1e10, 2e16), (1e-4, 1e0))
 plot_shmr.line("x", "y", source=source_shmr, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
 style_plot_for_readability(
     plot_shmr,
@@ -497,7 +497,7 @@ style_plot_for_readability(
     y_label="Stellar-to-halo mass ratio",
 )
 
-plot_smf = make_square_log_figure("How many galaxies exist at each stellar mass?", (1e7, 2e13), (1e-7, 1e0))
+plot_smf = make_square_log_figure("How many galaxies exist\nat each stellar mass?", (1e7, 2e13), (1e-7, 1e0))
 plot_smf.line("x", "y", source=source_smf, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
 style_plot_for_readability(
     plot_smf,
@@ -548,7 +548,7 @@ plot_smf.scatter(
 )
 add_errorbars(plot_smf, baldry_x, baldry_y, baldry_err_min, baldry_err_plus)
 
-plot_ssfr = make_square_log_figure("How quickly are galaxies growing?", (1e8, 2e12), (1e-2, 1e1))
+plot_ssfr = make_square_log_figure("How quickly are\ngalaxies growing?", (1e8, 2e12), (1e-2, 1e1))
 plot_ssfr.line("x", "y", source=source_ssfr, line_width=2, line_alpha=0.9, color=MODEL_COLOR, legend_label="Analytic model")
 style_plot_for_readability(
     plot_ssfr,
@@ -565,7 +565,7 @@ gilbank_err_plus = gilbank["err_plus"].to_numpy(dtype=float)
 plot_ssfr.scatter(gilbank_x, gilbank_y, color=POINT_COLOR, size=4, fill_alpha=0.25, legend_label="Observed: Gilbank et al. (2010)")
 add_errorbars(plot_ssfr, gilbank_x, gilbank_y, gilbank_err_min, gilbank_err_plus)
 
-plot_rho_sfr = make_square_log_figure("How fast does the Universe form stars over time?", (0.6, 40.0), (1e-3, 1e1))
+plot_rho_sfr = make_square_log_figure("How fast does the Universe\nform stars over time?", (0.6, 40.0), (1e-3, 1e1))
 plot_rho_sfr.line([13.8, 13.8], [1e-3, 1e2], line_width=2, line_alpha=0.6, color="lightslategray", line_dash=[4, 4])
 plot_rho_sfr.line(
     "x",
