@@ -79,7 +79,7 @@ const ids = {
       const COLOR_OBS = '#ff4fd8';
       const COLOR_OBS_ALT = '#ffd166';
       const COLOR_LAMBDA = '#c77dff';
-      const PLOT_HEIGHT = 450;
+      const PLOT_HEIGHT = 440;
       const GLOW_LAYERS = 10;
       const GLOW_LINEWIDTH_STEP = 1.05;
       const GLOW_ALPHA = 0.03;
@@ -226,12 +226,12 @@ const ids = {
           title: {
             text: title,
             font: { size: 16 },
-            x: 0.08,
+            x: 0.1,
             xanchor: 'left',
-            y: 0.975,
+            y: .95,
             yanchor: 'top',
           },
-          margin: { t: 86, r: 18, b: 58, l: 76 },
+          margin: { t: 135, r: 18, b: 58, l: 76 },
           paper_bgcolor: COLOR_BG,
           plot_bgcolor: COLOR_PANEL,
           font: { color: COLOR_TEXT },
@@ -261,10 +261,10 @@ const ids = {
           showlegend: true,
           legend: {
             orientation: 'h',
-            y: 1.03,
-            x: 0.98,
+            y: 1.3,
+            x: 1,
             xanchor: 'right',
-            title: { text: 'Model and data' },
+            // title: { text: 'Model and data' },
             bgcolor: 'rgba(11, 15, 26, 0.62)',
             bordercolor: '#243145',
             borderwidth: 1,
@@ -415,7 +415,7 @@ const ids = {
           ids.shmr,
           withGlow(MASS_GRID, shmr, COLOR_MODEL, 'Analytic model'),
           logLayout(
-            'How efficiently do halos convert gas into stars?',
+            'How efficiently do halos<br>convert gas into stars?',
             'Halo mass, M<sub>h</sub> [M☉]',
             'Stellar-to-halo ratio, M<sub>★</sub>/M<sub>h</sub>',
             [1e10, 2e16],
@@ -428,7 +428,7 @@ const ids = {
           ids.hmf,
           withGlow(MASS_GRID, hmf, COLOR_MODEL, 'Analytic model'),
           logLayout(
-            'How many dark matter halos exist at each mass?',
+            'How many dark matter halos<br>exist at each mass?',
             'Halo mass, M<sub>h</sub> [M☉]',
             'Halo number density, Φ<sub>h</sub> [Mpc<sup>-3</sup> dex<sup>-1</sup>]',
             [1e10, 2e16],
@@ -458,7 +458,7 @@ const ids = {
             },
           ],
           logLayout(
-            'How many galaxies exist at each stellar mass?',
+            'How many galaxies<br>exist at each stellar mass?',
             'Stellar mass, M<sub>★</sub> [M☉]',
             'Galaxy number density, Φ<sub>★</sub> [Mpc<sup>-3</sup> dex<sup>-1</sup>]',
             [1e7, 2e13],
@@ -487,18 +487,10 @@ const ids = {
           ids.csfr,
           [
             ...withGlow(T_ARRAY, rhoSfr.map((v) => Math.max(v, 1e-6)), COLOR_MODEL, 'Analytic model'),
-            ...withGlow(
-              [values.tlambda * 2, values.tlambda * 2],
-              [1e-3, 1e2],
-              COLOR_LAMBDA,
-              'Lambda-dominated era marker',
-              2,
-              'dash'
-            ),
             { ...withErrorBars(observed.csfr), name: 'Observed cosmic SFR' },
           ],
           logLayout(
-            'How fast does the Universe form stars over time?',
+            'How fast does the Universe<br>form stars over time?',
             'Age of the Universe, t [Gyr]',
             'Cosmic star-formation density, ρ<sub>SFR</sub> [M☉ yr<sup>-1</sup> Mpc<sup>-3</sup>]',
             [0.6, 40.0],
