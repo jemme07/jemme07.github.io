@@ -68,7 +68,7 @@ body {
 .site-shell {
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(18rem, 25vw) 1fr;
+  grid-template-columns: minmax(18rem, 20vw) 1fr;
 }
 
 .left-rail {
