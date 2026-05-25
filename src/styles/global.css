@@ -378,7 +378,7 @@ button:focus-visible {
 }
 
 .prose-wide {
-  max-width: min(96vw, 1200px);
+  max-width: min(96vw, 1600px);
 }
 
 .prose-wide p,
