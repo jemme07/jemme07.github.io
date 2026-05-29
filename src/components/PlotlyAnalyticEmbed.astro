@@ -78,7 +78,6 @@ const ids = {
       const COLOR_MODEL = '#00f6ff';
       const COLOR_OBS = '#ff4fd8';
       const COLOR_OBS_ALT = '#ffd166';
-      const COLOR_LAMBDA = '#c77dff';
       const PLOT_HEIGHT = 440;
       const GLOW_LAYERS = 10;
       const GLOW_LINEWIDTH_STEP = 1.05;
@@ -150,13 +149,6 @@ const ids = {
         const hyp = hypergeomSpecial(x, b);
         const aTerm = 2 * epsN * BARYON_FRACTION * Math.pow(mass / mCrit, alpha);
         return (aTerm * hyp) / (1 + alpha);
-      }
-
-      function efficiencyDerivative(mass, alpha, beta, mCrit) {
-        const bTerm = 1 + Math.pow(mass / mCrit, alpha + beta);
-        const b = (1 + alpha) / (alpha + beta);
-        const cTerm = hypergeomSpecial(Math.pow(mass / mCrit, alpha + beta), b);
-        return (1 + alpha) / (bTerm * Math.max(cTerm, 1e-8));
       }
 
       function numericalDerivative(values, xGrid) {
