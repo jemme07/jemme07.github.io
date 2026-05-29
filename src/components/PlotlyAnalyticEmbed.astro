@@ -370,6 +370,28 @@ const ids = {
         };
       }
 
+      function patchModebarAnchors() {
+        const chartIds = Object.values(ids);
+
+        for (const chartId of chartIds) {
+          const host = document.getElementById(chartId);
+          if (!host) continue;
+
+          const anchors = host.querySelectorAll('.modebar a, a.modebar-btn');
+          for (const anchor of anchors) {
+            if (!anchor.getAttribute('href')) {
+              anchor.setAttribute('href', window.location.pathname || '/');
+              anchor.addEventListener('click', (event) => event.preventDefault());
+            }
+
+            if (!anchor.getAttribute('aria-label')) {
+              const title = anchor.getAttribute('data-title');
+              if (title) anchor.setAttribute('aria-label', title);
+            }
+          }
+        }
+      }
+
       function render(observed) {
         const plotConfig = { responsive: true, displaylogo: false };
         const values = getValues();
@@ -502,6 +524,10 @@ const ids = {
           ),
           plotConfig
         );
+
+        window.requestAnimationFrame(() => {
+          patchModebarAnchors();
+        });
       }
 
       function ensurePlotlyLoaded() {
