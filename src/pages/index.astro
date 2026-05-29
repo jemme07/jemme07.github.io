@@ -4,45 +4,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
 	title="Home"
-	description="Astrophysics research and applied data science across cosmology, simulations, and complex systems."
+	description="Computational astrophysics, simulations, interactive cosmology tools, and applied data science."
 >
-	<h1>Research, simulations, and applied data work</h1>
-	<p class="page-intro">
-		I work across cosmology, hydrodynamical simulations, and large-scale structure, with a parallel
-		interest in practical modelling work in motorsport and other complex systems.
-	</p>
-	<p class="page-intro">
-		This site combines research themes, concise explainers, applied data notes, and short reflections.
-	</p>
-
-	<section class="highlights" aria-label="Site overview">
-		<p><strong>Core themes:</strong> cosmology, simulations, and interpretable data methods.</p>
-		<p><strong>Approach:</strong> concise explanation, explicit assumptions, and practical uncertainty handling.</p>
-		<p><strong>Sections:</strong> research updates, explainers, applied F1/data work, and reflective notes.</p>
+	<section class="home-hero" aria-label="Homepage hero">
+		<div class="home-hero-bg"></div>
+		<div class="home-hero-content">
+			<p class="home-kicker">Computational astrophysics and scientific storytelling</p>
+			<h1>Simulations, modelling, and interactive intuition for cosmology</h1>
+			<p>
+				I work on baryonic feedback, galaxy formation, and large-scale structure using high-resolution
+				simulations, physically motivated modelling, and interactive visualisation.
+			</p>
+			<p>
+				This site brings together research, simulation work, F1 data science, and outreach grounded in the
+				same principle: make complex systems understandable without oversimplifying the physics.
+			</p>
+		</div>
 	</section>
 
-	<section>
-		<h2>What You Will Find Here</h2>
-		<div class="cards">
-			<article class="card">
-				<h3>Research</h3>
-				<p>
-					Current work in cosmology, simulation-based inference, baryonic feedback, and large-scale
-					structure.
-				</p>
-			</article>
-			<article class="card">
-				<h3>Explainers</h3>
-				<p>
-					Concise technical explainers designed to make assumptions and uncertainty visible.
-				</p>
-			</article>
-			<article class="card">
-				<h3>Notes</h3>
-				<p>
-					Brief reflections on scientific practice, communication, and decision-making under constraint.
-				</p>
-			</article>
-		</div>
+	<section class="feature-grid" aria-label="Core sections">
+		<article class="card">
+			<h2>Research</h2>
+			<p>
+				Theme-led work on baryonic feedback, precision cosmology, simulation-based inference, and scientific
+				software.
+			</p>
+			<p><a href="/research">Explore research</a></p>
+		</article>
+		<article class="card">
+			<h2>Simulations</h2>
+			<p>
+				FLAMINGO-scale computational cosmology, visual analysis of the cosmic web, and simulation-driven
+				physical insight.
+			</p>
+			<p><a href="/simulations">View simulations</a></p>
+		</article>
+		<article class="card">
+			<h2>Data Science</h2>
+			<p>
+				Applied modelling and decision support in Formula 1, with uncertainty-aware methods and interpretable
+				analysis.
+			</p>
+			<p><a href="/data-science">See data science</a></p>
+		</article>
+	</section>
+
+	<section class="highlights" aria-label="Interactive and outreach highlights">
+		<p>
+			<strong>Interactive flagship:</strong> the analytic galaxy formation model is now integrated into the
+			Research section for direct parameter-level exploration.
+		</p>
+		<p>
+			<strong>Outreach focus:</strong> from Galaxy Makers to immersive visualisations, outreach is a central
+			part of how I communicate simulation science.
+		</p>
+		<p><a href="/outreach">Explore outreach work</a></p>
 	</section>
 </BaseLayout>

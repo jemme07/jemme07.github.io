@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlotlyAnalyticEmbed from '../../components/PlotlyAnalyticEmbed.astro';
+---
+
+<BaseLayout
+  title="Analytic Model"
+  description="Interactive analytic galaxy-formation model based on Salcido, Bower and Theuns (2020)."
+>
+  <article class="prose prose-wide">
+    <h1>The Universe on a Piece of Paper</h1>
+    <p class="page-intro">
+      This interactive model is based on the paper
+      <a href="https://arxiv.org/abs/1908.00552" target="_blank" rel="noreferrer">
+        How feedback shapes galaxies: an analytic model
+      </a>
+      .
+      It is designed to build physical intuition by directly manipulating model parameters and watching how
+      galaxy observables respond.
+    </p>
+    <p>
+      The goal is not to replace full hydrodynamical simulations. It is to expose key dependencies in a
+      compact framework that can be explored in real time.
+    </p>
+
+    <h2>Interactive model</h2>
+    <PlotlyAnalyticEmbed />
+  </article>
+</BaseLayout>

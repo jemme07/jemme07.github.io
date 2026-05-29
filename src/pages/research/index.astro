@@ -1,39 +1,61 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import { researchThemes, selectedProjects } from '../../data/research';
 import { siteMeta } from '../../data/site';
 ---
 
 <BaseLayout title="Research" description="Research in cosmology, hydrodynamical simulations, and large-scale structure.">
   <h1>Research</h1>
   <p class="page-intro">
-    My research sits at the intersection of cosmology, hydrodynamical simulations, and inference under
-    realistic uncertainty. A recurring question is how astrophysical baryonic processes alter the
-    observables used for cosmological constraints.
+    My research focuses on how baryonic physics, galaxy formation, and cosmology interact across scales,
+    from sub-galactic processes to large-scale structure observables used for precision inference.
   </p>
   <p class="page-intro">
-    I focus on building methods that stay interpretable while remaining robust to modelling assumptions,
-    simulation choices, and survey systematics.
+    Rather than treating publications as a chronological list, I organise this work by scientific problem,
+    with concise context, key outputs, and interactive tools where useful.
   </p>
 
-  <h2>Key Themes</h2>
-  <ul>
-    {researchThemes.map((theme) => (
-      <li>{theme}</li>
-    ))}
-  </ul>
+  <section class="cards" aria-label="Research themes">
+    <article class="card">
+      <h2>Baryonic feedback and cosmology</h2>
+      <p>
+        Cosmological observables are not purely gravitational. Gas cooling, star formation, and feedback
+        from stars and black holes shift matter statistics in ways that can bias cosmological conclusions
+        if left unmodelled.
+      </p>
+      <p>
+        This theme focuses on physically motivated correction strategies, robust inference pipelines, and
+        explicit uncertainty handling.
+      </p>
+      <p><a href="/research/spk">Explore SP(k)</a></p>
+    </article>
 
-  <h2>Selected Projects</h2>
-  <div class="cards">
-    {selectedProjects.map((project) => (
-      <ProjectCard name={project.name} summary={project.summary} />
-    ))}
-  </div>
+    <article class="card">
+      <h2>Galaxy formation and analytic modelling</h2>
+      <p>
+        A compact analytic framework can recover broad, testable galaxy trends without a full simulation
+        pipeline, making physical dependencies easier to interpret.
+      </p>
+      <p>
+        The interactive model lets you change physical assumptions and directly inspect the impact on
+        stellar mass functions, specific star formation, and cosmic star-formation history.
+      </p>
+      <p><a href="/research/analytic-model">Open the analytic model</a></p>
+    </article>
 
-  <h2>Profiles</h2>
+    <article class="card">
+      <h2>Large simulations and large-scale structure</h2>
+      <p>
+        High-volume hydrodynamical suites are used as computational experiments: stress-testing analysis
+        pipelines, quantifying modelling sensitivity, and constraining where baryons matter most.
+      </p>
+      <p><a href="/simulations">View simulations and visualisation work</a></p>
+    </article>
+  </section>
+
+  <h2>Publications and Profiles</h2>
   <p>
-    Full publication lists and citation records are available on
+    Selected outputs are highlighted in each theme above. Full publication lists and citation records are
+    available on
     <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a>
     and
     <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>.

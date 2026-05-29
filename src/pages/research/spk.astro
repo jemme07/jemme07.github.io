@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="SP(k)"
+  description="SP(k): simulation-based modelling of baryonic feedback effects on the matter power spectrum."
+>
+  <h1>SP(k)</h1>
+  <p class="page-intro">
+    SP(k) is a simulation-based framework for modelling baryonic feedback effects on the matter power
+    spectrum, designed for practical use in precision cosmology workflows.
+  </p>
+
+  <h2>Why this matters</h2>
+  <p>
+    Baryonic physics can shift power-spectrum amplitudes at scales directly used in cosmological inference.
+    Ignoring these effects can bias constraints. SP(k) provides a physically grounded correction layer that is
+    useful in end-to-end analysis pipelines.
+  </p>
+
+  <h2>Software and integrations</h2>
+  <ul>
+    <li><a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK repository</a></li>
+    <li><a href="https://github.com/jemme07/CAMB" target="_blank" rel="noreferrer">CAMB integration fork</a></li>
+    <li><a href="https://github.com/jemme07/CCL" target="_blank" rel="noreferrer">CCL integration fork</a></li>
+    <li><a href="https://github.com/jemme07/cosmosis-standard-library" target="_blank" rel="noreferrer">CosmoSIS standard-library fork</a></li>
+    <li>Cobaya compatibility through CAMB integrations</li>
+  </ul>
+  <p>
+    These integrations are currently in development forks and may later be merged upstream.
+  </p>
+</BaseLayout>

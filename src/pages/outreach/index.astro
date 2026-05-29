@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const outreachAreas = [
+  'Galaxy Makers and simulation-driven public engagement',
+  'Public talks and lectures for broad technical audiences',
+  'School workshops and educational activities',
+  'Immersive visualisation and VR fly-through experiences',
+  'Policy-facing communication, including parliament engagement',
+  'Media work and public-facing science communication',
+];
+---
+
+<BaseLayout
+  title="Outreach"
+  description="Outreach and scientific storytelling connecting frontier cosmology simulations to public understanding."
+>
+  <h1>Outreach</h1>
+  <p class="page-intro">
+    Outreach is not separate from the research. The same simulations used for precision cosmology can also
+    be used to teach, communicate, and build intuition.
+  </p>
+
+  <section class="highlights" aria-label="Galaxy Makers highlight">
+    <p>
+      <strong>Galaxy Makers</strong> is a flagship outreach project built around interactive, simulation-led
+      exploration of the Universe.
+    </p>
+    <p>
+      <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Visit Galaxy Makers</a>
+    </p>
+  </section>
+
+  <h2>Current outreach areas</h2>
+  <ul>
+    {outreachAreas.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+</BaseLayout>

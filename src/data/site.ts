@@ -1,8 +1,8 @@
 export const siteMeta = {
   name: 'Jaime Salcido',
-  title: 'Data scientist | Theoretical Cosmologist | Astrophysicist',
+  title: 'Computational Astrophysicist · Senior Data Scientist (F1)',
   description:
-    'Personal academic website focused on cosmology, hydrodynamical simulations, large-scale structure, and applied data science.',
+    'Research and interactive work in cosmology, large simulations, scientific visualisation, and applied data science.',
   email: 'hello@example.com',
   scholarUrl: 'https://scholar.google.com/citations?user=YIPgsjcAAAAJ&hl=en',
   linkedinUrl: 'https://www.linkedin.com/in/jaime-salcido/',

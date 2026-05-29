@@ -16,13 +16,17 @@
     "(prefers-reduced-motion: reduce)",
   );
 
-  const getParticlesEnabled = () =>
-    localStorage.getItem("particles-enabled") !== "false";
+  const getParticlesEnabled = () => {
+    const stored = localStorage.getItem("particles-enabled");
+    if (stored === "true") return true;
+    if (stored === "false") return false;
+    return !reducedMotionQuery.matches;
+  };
 
   const particlesConfig = {
     particles: {
       number: {
-        value: 80,
+        value: 120,
         density: {
           enable: true,
           value_area: 800,
@@ -106,7 +110,7 @@
     window.particlesJS("particles-js", particlesConfig);
   };
 
-  const shouldShow = () => !reducedMotionQuery.matches && getParticlesEnabled();
+  const shouldShow = () => getParticlesEnabled();
 
   const start = () => {
     if (!shouldShow()) {

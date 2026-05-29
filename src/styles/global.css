@@ -342,6 +342,59 @@ button:focus-visible {
   margin: 0 0 1.8rem;
 }
 
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #223045;
+  border-radius: 1rem;
+  min-height: clamp(23rem, 56vh, 33rem);
+  margin-bottom: 1.6rem;
+}
+
+.home-hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 16, 30, 0.2), rgba(7, 16, 30, 0.7)),
+    linear-gradient(120deg, rgba(10, 26, 44, 0.12), rgba(10, 26, 44, 0.52)),
+    url('/images/cosmo-hero.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.95rem;
+  align-content: center;
+  min-height: clamp(23rem, 56vh, 33rem);
+  padding: clamp(1.2rem, 3vw, 2.8rem);
+  color: #eff6ff;
+}
+
+.home-hero-content h1,
+.home-hero-content p {
+  max-width: 66ch;
+  color: inherit;
+}
+
+.home-kicker {
+  margin: 0;
+  color: #9ed9ff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin-bottom: 1.6rem;
+}
+
 .highlights p {
   margin: 0;
 }

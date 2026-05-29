@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const domains = [
+  {
+    name: 'Modelling under changing race conditions',
+    summary:
+      'Track evolution, tyre state, setup interactions, and weather all shift rapidly. The core task is building models that remain stable when conditions drift.',
+  },
+  {
+    name: 'Telemetry signal extraction',
+    summary:
+      'High-noise telemetry streams require physically informed features and disciplined filtering so models stay interpretable under operational pressure.',
+  },
+  {
+    name: 'Uncertainty-aware decision support',
+    summary:
+      'Decisions are made on timescales where confidence bounds matter as much as point estimates. Methods focus on robust intervals, scenario testing, and risk windows.',
+  },
+];
+---
+
+<BaseLayout
+  title="Data Science"
+  description="Applied data science in Formula 1, focused on modelling, telemetry, and uncertainty-aware decision support."
+>
+  <h1>Data Science</h1>
+  <p class="page-intro">
+    I currently work as a Senior Data Scientist in Formula 1. The same discipline used in cosmology applies
+    here: explicit assumptions, physically grounded modelling, and careful uncertainty handling.
+  </p>
+  <p class="page-intro">
+    This work is practical and time-critical. The objective is not only predictive accuracy, but reliable
+    technical judgement under changing conditions.
+  </p>
+
+  <div class="cards">
+    {domains.map((domain) => (
+      <ProjectCard name={domain.name} summary={domain.summary} />
+    ))}
+  </div>
+
+  <h2>Methodological continuity</h2>
+  <p>
+    Across both astrophysics and motorsport, the central question is similar: how do we infer stable
+    structure from incomplete, noisy, and evolving systems? The tooling changes. The scientific habits do
+    not.
+  </p>
+</BaseLayout>

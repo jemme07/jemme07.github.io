@@ -4,10 +4,9 @@ export type NavItem = {
 };
 
 export const navigation: NavItem[] = [
-  { href: '/', label: 'Home' },
   { href: '/research', label: 'Research' },
-  { href: '/explainers', label: 'Explainers' },
-  { href: '/f1', label: 'F1 / Data Science' },
-  { href: '/notes', label: 'Notes' },
+  { href: '/simulations', label: 'Simulations' },
+  { href: '/data-science', label: 'Data Science' },
+  { href: '/outreach', label: 'Outreach' },
   { href: '/about', label: 'About' },
 ];
