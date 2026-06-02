@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Interactive analytic model illustration</title>
+  <desc id="desc">A compact model diagram linking parameters, halos, galaxies, and observables.</desc>
+  <rect width="640" height="420" fill="#17202b"/>
+  <defs>
+    <linearGradient id="panel" x1="98" x2="544" y1="74" y2="336" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22354a"/>
+      <stop offset="1" stop-color="#101620"/>
+    </linearGradient>
+  </defs>
+  <rect x="74" y="54" width="492" height="312" rx="12" fill="url(#panel)" stroke="#607d99"/>
+  <g fill="none" stroke="#8ac0eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+    <path d="M178 166h105l70 64h112"/>
+    <path d="M178 254h102l73-24"/>
+    <path d="M283 166l-3 88"/>
+  </g>
+  <g font-family="Avenir Next, Segoe UI, Helvetica, sans-serif" font-weight="700" font-size="18">
+    <rect x="110" y="128" width="116" height="76" rx="8" fill="#f4aa70"/>
+    <text x="137" y="173" fill="#17202b">inputs</text>
+    <rect x="236" y="128" width="116" height="76" rx="8" fill="#8ac0eb"/>
+    <text x="262" y="173" fill="#17202b">halos</text>
+    <rect x="236" y="216" width="116" height="76" rx="8" fill="#d8e8f2"/>
+    <text x="252" y="261" fill="#17202b">galaxies</text>
+    <rect x="408" y="192" width="116" height="76" rx="8" fill="#c8d67a"/>
+    <text x="429" y="237" fill="#17202b">trends</text>
+  </g>
+  <g fill="#eef2f7" opacity=".88">
+    <circle cx="139" cy="322" r="4"/>
+    <circle cx="168" cy="315" r="4"/>
+    <circle cx="197" cy="302" r="4"/>
+    <circle cx="226" cy="284" r="4"/>
+    <circle cx="255" cy="265" r="4"/>
+    <circle cx="284" cy="251" r="4"/>
+    <circle cx="313" cy="241" r="4"/>
+    <circle cx="342" cy="233" r="4"/>
+    <circle cx="371" cy="229" r="4"/>
+    <circle cx="400" cy="226" r="4"/>
+  </g>
+  <path d="M132 326 C210 300 252 250 328 238 S407 226 489 221" fill="none" stroke="#f4aa70" stroke-width="3" stroke-linecap="round"/>
+</svg>

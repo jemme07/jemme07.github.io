@@ -4,60 +4,97 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
 	title="Home"
-	description="Computational astrophysics, simulations, interactive cosmology tools, and applied data science."
+	description="Computational astrophysics, large-scale structure cosmology, galaxy formation, and scientific storytelling."
 >
-	<section class="home-hero" aria-label="Homepage hero">
-		<div class="home-hero-bg"></div>
-		<div class="home-hero-content">
-			<p class="home-kicker">Computational astrophysics and scientific storytelling</p>
-			<h1>Simulations, modelling, and interactive intuition for cosmology</h1>
-			<p>
-				I work on baryonic feedback, galaxy formation, and large-scale structure using high-resolution
-				simulations, physically motivated modelling, and interactive visualisation.
-			</p>
-			<p>
-				This site brings together research, simulation work, F1 data science, and outreach grounded in the
-				same principle: make complex systems understandable without oversimplifying the physics.
-			</p>
-		</div>
-	</section>
+	<div class="home-flow">
+		<section class="home-intro" aria-label="Homepage introduction">
+			<p class="section-kicker">Computational astrophysics and precision cosmology</p>
+			<h1>Connecting galaxy formation physics to survey-era cosmology</h1>
+			<div class="home-intro-text">
+				<p>
+					I specialise in cosmological hydrodynamical simulations for large-scale structure cosmology and
+					galaxy formation, with a focus on how baryonic physics reshapes the observables used by modern
+					surveys.
+				</p>
+				<p>
+					The thread through my work is practical precision: build simulations, emulators, and analytic models
+					that keep the astrophysics visible while making cosmological inference more reliable.
+				</p>
+			</div>
+		</section>
 
-	<section class="feature-grid" aria-label="Core sections">
-		<article class="card">
-			<h2>Research</h2>
-			<p>
-				Theme-led work on baryonic feedback, precision cosmology, simulation-based inference, and scientific
-				software.
-			</p>
-			<p><a href="/research">Explore research</a></p>
-		</article>
-		<article class="card">
-			<h2>Simulations</h2>
-			<p>
-				FLAMINGO-scale computational cosmology, visual analysis of the cosmic web, and simulation-driven
-				physical insight.
-			</p>
-			<p><a href="/simulations">View simulations</a></p>
-		</article>
-		<article class="card">
-			<h2>Data Science</h2>
-			<p>
-				Applied modelling and decision support in Formula 1, with uncertainty-aware methods and interpretable
-				analysis.
-			</p>
-			<p><a href="/data-science">See data science</a></p>
-		</article>
-	</section>
+		<section class="home-research" aria-label="Research areas">
+			<div class="home-section-heading">
+				<p class="section-kicker">Research areas</p>
+				<h2>Three connected ways into the same problem</h2>
+				<p>
+					Cosmological surveys such as DES, DESI, Euclid, and LSST need models that separate fundamental
+					physics from the messy but essential physics of gas, stars, and black holes.
+				</p>
+			</div>
 
-	<section class="highlights" aria-label="Interactive and outreach highlights">
+			<article class="home-pillar">
+				<img src="/images/research-flamingo.svg" alt="" loading="lazy" />
+				<div class="home-pillar-copy">
+					<p class="home-pillar-number">01</p>
+					<h2>FLAMINGO and LSS simulations</h2>
+					<p>
+						As a core member and principal developer of FLAMINGO, I help build the large hydrodynamical
+						simulation suites needed to connect galaxy formation physics with precision cosmology.
+					</p>
+					<p><a href="/research#flamingo">Read about FLAMINGO</a></p>
+				</div>
+			</article>
+			<article class="home-pillar">
+				<img src="/images/research-spk.svg" alt="" loading="lazy" />
+				<div class="home-pillar-copy">
+					<p class="home-pillar-number">02</p>
+					<h2>ANTILLES and SP(k)</h2>
+					<p>
+						ANTILLES and SP(k) target the impact of baryonic feedback on the matter power spectrum, producing
+						fast predictions that can be used directly in cosmic shear pipelines.
+					</p>
+					<p><a href="/research#antilles-spk">Explore ANTILLES and SP(k)</a></p>
+				</div>
+			</article>
+			<article class="home-pillar">
+				<img src="/images/research-analytic-model.svg" alt="" loading="lazy" />
+				<div class="home-pillar-copy">
+					<p class="home-pillar-number">03</p>
+					<h2>Accessible modelling</h2>
+					<p>
+						Interactive tools such as The Universe on a Piece of Paper are part of how I make research ideas
+						testable, inspectable, and useful beyond a single paper.
+					</p>
+					<p><a href="/research#accessible-research">Open research tools</a></p>
+				</div>
+			</article>
+		</section>
+
+		<section class="home-panel" aria-label="Background and approach">
+			<p class="section-kicker">Path and practice</p>
+			<h2>Engineering habits, astrophysical questions</h2>
+			<p>
+				My route into astrophysics began in engineering and industrial R&amp;D in Mexico, where I worked on
+				medical and automotive technologies before moving into computational cosmology. That background still
+				shapes how I approach research: define the problem clearly, build robust tools, test assumptions, and
+				make the result usable by other people.
+			</p>
+			<p>
+				I am also committed to public engagement. Exhibitions and interactive visualisations for venues including
+				the Royal Society Summer Science Exhibition, Leiden University's observatory, the London Science Museum,
+				and STFC Daresbury Laboratory are part of the same mission: make frontier cosmology understandable
+				without flattening its complexity.
+			</p>
+		</section>
+	</div>
+
+	<section class="highlights" aria-label="Other work">
 		<p>
-			<strong>Interactive flagship:</strong> the analytic galaxy formation model is now integrated into the
-			Research section for direct parameter-level exploration.
+			<strong>Beyond cosmology:</strong> I also work on applied modelling and decision support in Formula 1,
+			where uncertainty-aware analysis and interpretable methods matter in a very different high-pressure
+			environment.
 		</p>
-		<p>
-			<strong>Outreach focus:</strong> from Galaxy Makers to immersive visualisations, outreach is a central
-			part of how I communicate simulation science.
-		</p>
-		<p><a href="/outreach">Explore outreach work</a></p>
+		<p><a href="/research">Explore research</a> · <a href="/data-science">See data science</a> · <a href="/outreach">Outreach</a></p>
 	</section>
 </BaseLayout>

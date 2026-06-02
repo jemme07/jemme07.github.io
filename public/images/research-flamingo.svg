@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Cosmic web simulation illustration</title>
+  <desc id="desc">A stylised simulation volume with filaments, halos, and depth cues.</desc>
+  <rect width="640" height="420" fill="#101927"/>
+  <defs>
+    <linearGradient id="volume" x1="88" x2="538" y1="70" y2="346" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183f64"/>
+      <stop offset="0.55" stop-color="#12263b"/>
+      <stop offset="1" stop-color="#271b2f"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#d9f2ff"/>
+      <stop offset="0.25" stop-color="#89c8eb"/>
+      <stop offset="1" stop-color="#89c8eb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M108 83 497 46 572 292 174 363Z" fill="url(#volume)" stroke="#8fb8d7" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M108 83 174 363M497 46 572 292M108 83 572 292M174 363 497 46" fill="none" stroke="#8fb8d7" stroke-opacity=".2"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M149 271 C213 192 273 242 336 168 S459 111 528 203" stroke="#89c8eb" stroke-width="5" stroke-opacity=".72"/>
+    <path d="M163 143 C226 177 269 96 333 139 S424 235 517 177" stroke="#d9a35f" stroke-width="4" stroke-opacity=".62"/>
+    <path d="M212 316 C274 245 329 302 392 230 S467 186 536 252" stroke="#b7d8e9" stroke-width="3" stroke-opacity=".42"/>
+    <path d="M187 222 C245 220 262 173 316 184 S367 207 421 161" stroke="#e8f3f8" stroke-width="2" stroke-opacity=".46"/>
+  </g>
+  <g>
+    <circle cx="149" cy="271" r="42" fill="url(#halo)"/>
+    <circle cx="336" cy="168" r="58" fill="url(#halo)"/>
+    <circle cx="528" cy="203" r="46" fill="url(#halo)"/>
+    <circle cx="333" cy="139" r="32" fill="#f1c47b" opacity=".72"/>
+    <circle cx="421" cy="161" r="24" fill="#e8f3f8" opacity=".66"/>
+  </g>
+  <g fill="#f7fbff" opacity=".82">
+    <circle cx="109" cy="143" r="2"/>
+    <circle cx="232" cy="86" r="2"/>
+    <circle cx="291" cy="310" r="2"/>
+    <circle cx="455" cy="85" r="2"/>
+    <circle cx="539" cy="319" r="2"/>
+    <circle cx="580" cy="117" r="2"/>
+  </g>
+</svg>

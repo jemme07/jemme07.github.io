@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Matter power spectrum suppression illustration</title>
+  <desc id="desc">A stylised chart showing baryonic suppression curves and uncertainty bands.</desc>
+  <rect width="640" height="420" fill="#f4f1e8"/>
+  <defs>
+    <linearGradient id="band" x1="96" x2="560" y1="94" y2="334" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8ac0eb" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#c9824c" stop-opacity=".38"/>
+    </linearGradient>
+  </defs>
+  <rect x="78" y="58" width="484" height="300" rx="10" fill="#fcfbf8" stroke="#d7d3c9"/>
+  <g stroke="#d7d3c9" stroke-width="1">
+    <path d="M128 58v300M198 58v300M268 58v300M338 58v300M408 58v300M478 58v300"/>
+    <path d="M78 108h484M78 158h484M78 208h484M78 258h484M78 308h484"/>
+  </g>
+  <path d="M95 142 C161 146 212 155 269 177 S366 240 438 258 S518 272 546 276 L546 318 C498 310 458 300 418 288 S321 242 264 209 S164 174 95 170Z" fill="url(#band)"/>
+  <path d="M95 143 C160 147 217 154 269 176 S363 235 433 254 S511 270 546 276" fill="none" stroke="#1f4f7a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M95 170 C164 174 213 182 264 209 S348 266 418 288 S498 310 546 318" fill="none" stroke="#b65a20" stroke-width="4" stroke-linecap="round"/>
+  <path d="M95 126 C154 122 216 122 277 126 S406 138 546 146" fill="none" stroke="#1d232b" stroke-width="2" stroke-dasharray="8 9" opacity=".55"/>
+  <g font-family="Avenir Next, Segoe UI, Helvetica, sans-serif" fill="#4b5665" font-size="18">
+    <text x="95" y="388">large scales</text>
+    <text x="431" y="388">small scales</text>
+    <text x="34" y="78" transform="rotate(-90 34 78)">power</text>
+  </g>
+  <g>
+    <circle cx="433" cy="254" r="7" fill="#1f4f7a"/>
+    <circle cx="418" cy="288" r="7" fill="#b65a20"/>
+    <circle cx="277" cy="126" r="5" fill="#1d232b" opacity=".65"/>
+  </g>
+</svg>
