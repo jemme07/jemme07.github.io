@@ -9,12 +9,12 @@ tags:
   - python
 ---
 
-This is the idea of a universe on a piece of paper: start from a compact set of empirical relations,
-write down the equations, and recover a surprising amount of galaxy phenomenology without a full
-numerical simulation pipeline.
+The core concept of an analytic galaxy-formation model is to start from a compact set of empirical 
+relations, formulate the governing equations, and recover a significant portion of galaxy phenomenology 
+without relying on computationally expensive numerical simulations.
 
-The interactive panel below exposes that model directly. By changing a few parameters, you can see how
-halo growth, stellar assembly, and cosmic star-formation trends respond in real time.
+The interactive panel below exposes this model directly. By adjusting physical parameters, users can 
+observe how halo growth, stellar assembly, and cosmic star-formation history respond in real time.
 
 ### What you are seeing
 
@@ -24,8 +24,8 @@ halo growth, stellar assembly, and cosmic star-formation trends respond in real 
 - Specific star formation rate trends
 - Cosmic star-formation rate density history
 
-The point is not brute-force complexity. It is that a carefully chosen analytic framework can already
-capture broad, testable structure in the galaxy population.
+Rather than pursuing brute-force complexity, this framework demonstrates that a carefully formulated 
+analytic model can capture the primary physical scaling relations observed in the galaxy population.
 
 ### Source publication
 

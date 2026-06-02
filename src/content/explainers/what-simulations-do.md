@@ -8,11 +8,13 @@ tags:
   - inference
 ---
 
-Simulations are structured experiments, not direct mirrors of reality. They encode assumptions about
-physics, numerics, and initial conditions, then propagate those assumptions forward.
+Cosmological simulations are numerical experiments rather than direct representations of reality. They encode 
+specific physical models, numerical approximations, and initial conditions, propagating them forward to 
+generate mock observables.
 
-Used well, they help test analysis strategies, calibrate models, and map sensitivity to uncertain inputs.
-Used poorly, they can create false confidence when one setup is treated as ground truth.
+When utilized correctly, simulations are powerful tools for testing analysis pipelines, calibrating emulators, 
+and mapping sensitivity to uncertain inputs. However, relying on a single simulation configuration as absolute 
+ground truth can lead to underestimated systematic errors.
 
-A useful rule is simple: simulations can support comparison and stress-testing, but they do not remove
-model uncertainty by themselves.
+Ultimately, simulations are essential for model comparison and stress-testing, but they do not eliminate 
+model uncertainty on their own.

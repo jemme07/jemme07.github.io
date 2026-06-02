@@ -8,12 +8,12 @@ tags:
   - simulations
 ---
 
-Cosmology often uses observables that are not purely gravitational. Gas cooling, star formation, and
-feedback from stars and black holes all leave measurable signatures in the same fields we use to infer
-fundamental parameters.
+Cosmological constraints increasingly rely on observables that are not purely gravitational. Gas dynamics, 
+star formation, and feedback from stars and supermassive black holes leave significant signatures in the 
+fields used to infer fundamental cosmological parameters.
 
-That means galaxy formation is not a side issue. If we model these effects poorly, we can mistake an
-astrophysical mismatch for a cosmological signal.
+Consequently, galaxy formation physics is critical to cosmological analyses. Poor modelling of these small-scale 
+processes can lead to systematic errors, where astrophysical feedback is mistaken for a cosmological signal.
 
-The practical task is to quantify where the modelling matters most, and to build inference pipelines that
-remain stable across credible baryonic scenarios.
+My work focuses on quantifying where baryonic modelling matters most and building robust inference pipelines 
+that remain stable across a wide range of feedback scenarios.

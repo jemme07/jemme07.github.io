@@ -5,7 +5,9 @@ published: 2026-03-03
 draft: false
 ---
 
-In both research and applied projects, speed is usually visible and precision is often invisible.
+In both academic research and industrial engineering, execution speed is highly visible, whereas modeling 
+precision is often hidden.
 
-I keep returning to the same balance: move quickly where assumptions are stable, and slow down where
-small modelling choices can change the interpretation.
+I aim for a balanced methodology: accelerating development when assumptions are stable, while dedicating 
+rigorous care to areas where sensitive modeling choices can significantly alter the physical interpretation 
+or decision outcome.

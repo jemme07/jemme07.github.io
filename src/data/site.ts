@@ -1,9 +1,9 @@
 export const siteMeta = {
   name: 'Jaime Salcido',
-  title: 'Computational Astrophysicist · Senior Data Scientist (F1)',
+  title: 'PhD in Computational Physics · AI/ML & Optimisation Specialist · Senior Data Scientist (F1)',
   description:
-    'Research and interactive work in cosmology, large simulations, scientific visualisation, and applied data science.',
-  email: 'hello@example.com',
+    'Professional website of Dr. Jaime Salcido. Specializing in computational physics, physics-informed machine learning, numerical optimization, and Formula 1 data science.',
+  email: 'jaime.salcido@gmail.com',
   scholarUrl: 'https://scholar.google.com/citations?user=YIPgsjcAAAAJ&hl=en',
   linkedinUrl: 'https://www.linkedin.com/in/jaime-salcido/',
   githubUrl: 'https://github.com/jemme07',
