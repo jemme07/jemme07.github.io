@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteMeta } from '../data/site';
+
+interface Paper {
+  authors: string;
+  year: number;
+  title: string;
+  journal?: string;
+  arxiv: string;
+  isFirstAuthor: boolean;
+}
+
+const papers: Paper[] = [
+  {
+    authors: 'Salcido, J., Yang, T., McCarthy, I. G., et al.',
+    year: 2026,
+    title: 'FLAMINGO: The thermal history of the Universe from tSZ effect cross-correlations and its dependencies on cosmology and baryon physics',
+    arxiv: '2605.11083',
+    isFirstAuthor: true,
+  },
+  {
+    authors: 'Helly, J. C., McGibbon, R. J., Schaye, J., Schaller, M., McDonald, W., Salcido, J., et al.',
+    year: 2026,
+    title: 'The FLAMINGO simulations data release',
+    arxiv: '2604.24324',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Xu, J., Eifler, T., Krause, E., Miranda, V., Salcido, J., McCarthy, I.',
+    year: 2025,
+    title: 'Constraining baryonic feedback and cosmology from DES Y3 and Planck PR4 6×2pt data. I. ΛCDM models',
+    arxiv: '2510.25596',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Costello, E. E., McCarthy, I. G., Salcido, J., et al.',
+    year: 2025,
+    title: 'FLAMINGO: Tracing the co-evolution of hot gas and black holes in galaxy groups and clusters',
+    arxiv: '2510.17980',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Bigwood, L., Yamamoto, M., Siegel, J., Amon, A., McCarthy, I. G., Salcido, J., et al.',
+    year: 2025,
+    title: "The kinetic Sunyaev–Zel'dovich effect as a benchmark for AGN feedback models in hydrodynamical simulations: insights from DESI + ACT",
+    arxiv: '2510.15822',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'McCarthy, I. G., Amon, A., Schaye, J., Schaan, E., Angulo, R. E., Salcido, J., et al.',
+    year: 2024,
+    title: 'FLAMINGO: combining kinetic SZ effect and galaxy–galaxy lensing measurements to gauge the impact of feedback on large-scale structure',
+    arxiv: '2410.19905',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Salcido, J. & McCarthy, I. G.',
+    year: 2024,
+    title: 'Implications of feedback solutions to the S₈ tension for the baryon fractions of galaxy groups and clusters',
+    arxiv: '2409.05716',
+    isFirstAuthor: true,
+  },
+  {
+    authors: 'Bigwood, L., Amon, A., Schneider, A., Salcido, J., McCarthy, I. G., et al.',
+    year: 2024,
+    title: "Weak lensing combined with the kinetic Sunyaev–Zel'dovich effect: A study of baryonic feedback",
+    arxiv: '2404.06098',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Elbers, W., Frenk, C. S., Jenkins, A., Li, B., Helly, J. C., Schaye, J., Salcido, J., et al.',
+    year: 2024,
+    title: 'FLAMINGO: the coupling between baryonic feedback and cosmology in light of the S₈ tension',
+    arxiv: '2403.12967',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Pandey, S., Salcido, J., To, C.-H., Hill, J. C., Anbajagane, D., Baxter, E. J., McCarthy, I. G.',
+    year: 2024,
+    title: 'GODMAX: Modeling gas thermodynamics and matter distribution using JAX',
+    journal: 'arXiv e-prints',
+    arxiv: '2401.18072',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Broxterman, J. C., Schaller, M., Schaye, J., Hoekstra, H., Kuijken, K., Salcido, J., et al.',
+    year: 2023,
+    title: 'FLAMINGO: Baryonic impact on weak gravitational lensing convergence peak counts',
+    arxiv: '2312.08450',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Braspenning, J., Schaye, J., Schaller, M., McCarthy, I. G., Salcido, J., et al.',
+    year: 2023,
+    title: 'The FLAMINGO Project: Galaxy clusters in comparison to X-ray observations',
+    arxiv: '2312.08277',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Towler, I., Kay, S. T., Schaye, J., Kugel, R., Schaller, M., Salcido, J., et al.',
+    year: 2023,
+    title: 'Inferring the dark matter splashback radius from cluster gas and observable profiles in the FLAMINGO simulations',
+    arxiv: '2312.05126',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Kwan, J., McCarthy, I. G. & Salcido, J.',
+    year: 2023,
+    title: 'Revisiting the effects of baryon physics on small-scale redshift space distortions',
+    arxiv: '2312.05009',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Upadhye, A., Kwan, J., McCarthy, I. G., Salcido, J., et al.',
+    year: 2023,
+    title: 'Cosmic-Enu: An emulator for the non-linear neutrino power spectrum',
+    journal: 'arXiv e-prints',
+    arxiv: '2311.11240',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'McCarthy, I. G., Salcido, J., Schaye, J., Kwan, J., et al.',
+    year: 2023,
+    title: 'FLAMINGO: revisiting the S₈ tension and the role of baryonic physics',
+    journal: 'MNRAS 526, 5494',
+    arxiv: '2309.07959',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Upadhye, A., Kwan, J., McCarthy, I. G., Salcido, J., et al.',
+    year: 2023,
+    title: 'Non-linear CMB lensing with neutrinos and baryons: FLAMINGO simulations vs. fast approximations',
+    journal: 'arXiv e-prints',
+    arxiv: '2308.09755',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Kugel, R., Schaye, J., Schaller, M., Helly, J. C., Salcido, J., et al.',
+    year: 2023,
+    title: 'FLAMINGO: Calibrating large cosmological hydrodynamical simulations with machine learning',
+    journal: 'MNRAS 526, 6103',
+    arxiv: '2306.05492',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Schaye, J., Kugel, R., Schaller, M., Helly, J. C., Salcido, J., et al.',
+    year: 2023,
+    title: 'The FLAMINGO project: cosmological hydrodynamical simulations for large-scale structure and galaxy cluster surveys',
+    journal: 'MNRAS 526, 4978',
+    arxiv: '2306.04024',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Salcido, J., McCarthy, I. G., Kwan, J., Upadhye, A. & Font, A. S.',
+    year: 2023,
+    title: 'SP(k) — A hydrodynamical simulation-based model for the impact of baryon physics on the non-linear matter power spectrum',
+    journal: 'MNRAS 523, 2247',
+    arxiv: '2305.09710',
+    isFirstAuthor: true,
+  },
+  {
+    authors: 'Acuto, A., McCarthy, I. G., Kwan, J., Salcido, J., Stafford, S. G. & Font, A. S.',
+    year: 2021,
+    title: 'The BAHAMAS project: Evaluating the accuracy of the halo model in predicting the non-linear matter power spectrum',
+    journal: 'MNRAS 508, 3519',
+    arxiv: '2109.11855',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Pfeifer, S., McCarthy, I. G., Stafford, S. G., Brown, S. T., Font, A. S., Kwan, J., Salcido, J. & Schaye, J.',
+    year: 2020,
+    title: 'The BAHAMAS project: Effects of dynamical dark energy on large-scale structure',
+    journal: 'MNRAS 498, 1576',
+    arxiv: '2004.07670',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Stafford, S. G., McCarthy, I. G., Crain, R. A., Salcido, J., Schaye, J., Font, A. S., Kwan, J. & Pfeifer, S.',
+    year: 2020,
+    title: 'The BAHAMAS project: Effects of a running scalar spectral index on large-scale structure',
+    journal: 'MNRAS 493, 676',
+    arxiv: '1907.09497',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Salcido, J., Bower, R. G. & Theuns, T.',
+    year: 2020,
+    title: 'How feedback shapes galaxies: an analytic model',
+    journal: 'MNRAS 491, 5083',
+    arxiv: '1908.00552',
+    isFirstAuthor: true,
+  },
+  {
+    authors: 'Barnes, L. A., Elahi, P. J., Salcido, J., Bower, R. G., Lewis, G. F., Theuns, T., Schaller, M., Crain, R. A. & Schaye, J.',
+    year: 2018,
+    title: 'Galaxy Formation Efficiency and the Multiverse Explanation of the Cosmological Constant with EAGLE Simulations',
+    journal: 'MNRAS 477, 3727',
+    arxiv: '1801.08781',
+    isFirstAuthor: false,
+  },
+  {
+    authors: 'Salcido, J., Bower, R. G., Barnes, L. A., Lewis, G. F., Elahi, P. J., Theuns, T., Schaller, M., Crain, R. A. & Schaye, J.',
+    year: 2018,
+    title: 'The impact of dark energy on galaxy formation. What does the future of our Universe hold?',
+    journal: 'MNRAS 477, 3744',
+    arxiv: '1710.06861',
+    isFirstAuthor: true,
+  },
+  {
+    authors: 'Salcido, J., Bower, R. G., Theuns, T., McAlpine, S., Schaller, M., Crain, R. A., Schaye, J. & Regan, J.',
+    year: 2016,
+    title: 'Music from the heavens — Gravitational waves from supermassive black hole mergers in the EAGLE simulations',
+    journal: 'MNRAS 463, 870',
+    arxiv: '1601.06156',
+    isFirstAuthor: true,
+  },
+];
+
+// Group by year descending
+const byYear = papers.reduce<Record<number, Paper[]>>((acc, p) => {
+  if (!acc[p.year]) acc[p.year] = [];
+  acc[p.year].push(p);
+  return acc;
+}, {});
+const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="Publications"
+  description="Full publication list of Dr Jaime Salcido — computational astrophysics, cosmological simulations, and machine learning for large-scale structure."
+>
+  <h1>Publications</h1>
+  <p class="page-intro">
+    27 peer-reviewed and submitted papers, 2,200+ citations. First-author papers are
+    <strong>highlighted</strong>. Full records on
+    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and
+    <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>.
+  </p>
+
+  {years.map((year) => (
+    <section class="pub-year-group" aria-label={`Publications from ${year}`}>
+      <h2 class="pub-year">{year}</h2>
+      <ol class="pub-list">
+        {byYear[year].map((p) => (
+          <li class={p.isFirstAuthor ? 'pub-item pub-first-author' : 'pub-item'}>
+            <div class="pub-meta">
+              <span class="pub-authors">{p.authors}</span>
+              {p.journal && <span class="pub-journal"> — {p.journal}</span>}
+            </div>
+            <div class="pub-title">
+              <a href={`https://arxiv.org/abs/${p.arxiv}`} target="_blank" rel="noreferrer">
+                {p.title}
+              </a>
+            </div>
+            <div class="pub-links">
+              <a class="pub-badge" href={`https://arxiv.org/abs/${p.arxiv}`} target="_blank" rel="noreferrer">
+                arXiv:{p.arxiv}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</BaseLayout>

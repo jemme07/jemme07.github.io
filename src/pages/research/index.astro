@@ -3,17 +3,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteMeta } from '../../data/site';
 ---
 
-<BaseLayout title="Research" description="Research in cosmology, hydrodynamical simulations, and large-scale structure.">
+<BaseLayout title="Research" description="Research in cosmology, hydrodynamical simulations, large-scale structure, and galaxy formation.">
   <h1>Research</h1>
   <p class="page-intro">
-    I specialize in cosmological hydrodynamical simulations, physics-informed machine learning, and statistical 
-    inference for large-scale structure cosmology and galaxy formation. My research explores how baryonic physics 
-    (such as feedback from stars and active galactic nuclei) and cosmological parameters interact across scales, 
-    from galaxy-scale feedback to cosmic shear observables.
+    My research sits at the intersection of computational cosmology and statistical inference.
+    I develop physics-based models and emulators to connect galaxy formation theory with the
+    observational outputs of large-scale structure surveys — weak lensing, CMB secondaries,
+    galaxy clustering — and quantify the role of baryonic physics in shaping those signals.
   </p>
   <p class="page-intro">
-    The objective is to develop robust, physics-grounded models and emulators that quantify uncertainty and 
-    integrate directly into the analysis pipelines of current and next-generation cosmological surveys.
+    The common thread is building tools that are physically motivated, computationally tractable,
+    and directly usable in inference pipelines. Much of this work is now part of the
+    <a href="/research/flamingo">FLAMINGO project</a>, the largest cosmological hydrodynamical
+    simulation suite I have worked on.
   </p>
 
   <section class="research-stack" aria-label="Research areas">
@@ -21,75 +23,92 @@ import { siteMeta } from '../../data/site';
       <p class="section-kicker">Flagship simulations</p>
       <h2>FLAMINGO and large-scale structure cosmology</h2>
       <p>
-        I am a core developer of the FLAMINGO project, a major suite of cosmological hydrodynamical simulations 
-        designed for precision large-scale structure studies. FLAMINGO combines large volumes with calibrated 
-        galaxy formation physics, enabling the simultaneous study of cosmological observables and the astrophysical 
-        processes that affect them.
+        I am a core developer of the FLAMINGO project — <em>Full-hydro Large-scale structure
+        simulations with All-sky Mapping for the Interpretation of Next Generation Observations</em>
+        — a major suite of cosmological hydrodynamical simulations designed for precision large-scale
+        structure studies. Run by the Virgo Consortium, FLAMINGO combines large volumes
+        (flagship box: 2.8 Gpc, up to 3&thinsp;×&thinsp;10<sup>11</sup> particles) with
+        galaxy formation physics calibrated via Gaussian process emulation against the
+        observed galaxy stellar mass function and cluster gas fractions.
       </p>
       <p>
-        The simulation suite includes large hydrodynamical runs, matching dark-matter-only counterparts, and 
-        systematic model variations that alter feedback strength. This framework allows us to isolate how 
-        radiative cooling, star formation, stellar feedback, and active galactic nuclei (AGN) affect cosmic 
-        clustering, gravitational lensing, halo structure, and the baryon content of groups and clusters.
+        The suite includes systematic model variations spanning a wide range of feedback strengths
+        and four cosmological variants, allowing direct study of how AGN feedback, star formation,
+        and cosmological parameters interact in the S₈ tension between CMB and weak lensing
+        measurements. My specific contributions include the thermal history of the Universe from
+        tSZ cross-correlations
+        (<a href="https://arxiv.org/abs/2605.11083" target="_blank" rel="noreferrer">Salcido et al. 2026</a>),
+        baryon fraction constraints from feedback models
+        (<a href="https://arxiv.org/abs/2409.05716" target="_blank" rel="noreferrer">Salcido &amp; McCarthy 2024</a>),
+        and the public data release
+        (<a href="https://arxiv.org/abs/2604.24324" target="_blank" rel="noreferrer">Helly et al. 2026</a>).
       </p>
       <p>
-        Prior to FLAMINGO, I used the BAHAMAS simulations to study degeneracies between baryonic processes 
-        and cosmological models (e.g., Pfeifer et al. 2020, Stafford et al. 2020). FLAMINGO builds upon this 
-        methodology to deliver survey-era precision.
+        Prior to FLAMINGO I used the BAHAMAS simulations to study degeneracies between baryonic
+        processes and cosmological models, including dynamical dark energy
+        (<a href="https://arxiv.org/abs/2004.07670" target="_blank" rel="noreferrer">Pfeifer et al. 2020</a>)
+        and a running spectral index
+        (<a href="https://arxiv.org/abs/1907.09497" target="_blank" rel="noreferrer">Stafford et al. 2020</a>).
+        FLAMINGO builds on this methodology at survey-era scale.
       </p>
+      <p><a href="/research/flamingo">Full FLAMINGO overview and paper list →</a></p>
     </article>
 
     <article id="antilles-spk" class="research-section">
       <p class="section-kicker">Baryonic corrections</p>
       <h2>ANTILLES and SP(k)</h2>
       <p>
-        I developed the ANTILLES simulations to investigate how astrophysical feedback choices suppress or 
-        enhance matter clustering, and to translate these simulation outputs into tools for cosmological inference.
+        I developed the ANTILLES simulations — a suite designed to map how astrophysical feedback
+        choices suppress or enhance matter clustering — and used them to build SP(k), a Gaussian
+        process emulator for the suppression of the matter power spectrum due to baryonic effects.
       </p>
       <p>
-        A key result of this work is SP(k), a Gaussian process emulator that predicts the suppression of the 
-        matter power spectrum due to baryonic effects. SP(k) is designed to integrate seamlessly into 
-        weak-lensing and cosmic-shear workflows, maintaining a direct physical connection to the underlying 
-        feedback models.
+        SP(k) (<a href="https://arxiv.org/abs/2305.09710" target="_blank" rel="noreferrer">Salcido et al. 2023, MNRAS 523, 2247</a>)
+        integrates directly into weak lensing and cosmic shear inference pipelines — CAMB, CCL,
+        CosmoSIS, Cobaya — maintaining a direct physical link to the underlying feedback model
+        rather than treating baryonic effects as a nuisance parameter. Applications include a
+        joint DES weak lensing + kSZ analysis
+        (<a href="https://arxiv.org/abs/2404.06098" target="_blank" rel="noreferrer">Bigwood et al. 2024</a>)
+        and DES Y3 + Planck PR4 6×2pt constraints
+        (<a href="https://arxiv.org/abs/2510.25596" target="_blank" rel="noreferrer">Xu et al. 2025</a>).
       </p>
-      <p>
-        Recent applications include a joint analysis of Dark Energy Survey (DES) cosmic shear and X-ray data 
-        (Bigwood et al. 2024), and studies examining how feedback solutions to the $S_8$ tension affect the 
-        baryon fractions of galaxy groups and clusters (with Ian McCarthy).
-      </p>
-      <p><a href="/research/spk">Explore SP(k) software and integrations</a></p>
+      <p><a href="/research/spk">SP(k) software and integrations →</a></p>
     </article>
 
     <article id="accessible-research" class="research-section">
-      <p class="section-kicker">Interactive research</p>
+      <p class="section-kicker">Interactive research tools</p>
       <h2>The Universe on a Piece of Paper</h2>
       <p>
-        While numerical simulations are essential, analytic models provide critical physical intuition. 
-        "The Universe on a Piece of Paper" is a compact analytic galaxy-formation model based on Salcido, 
-        Bower, and Theuns (2020). It employs a simplified set of physical assumptions to reproduce key 
-        galaxy scaling relations and isolate dominant physical dependencies.
+        Full numerical simulations are essential, but analytic models provide the physical intuition
+        needed to interpret them. "The Universe on a Piece of Paper" is a compact analytic
+        galaxy-formation model
+        (<a href="https://arxiv.org/abs/1908.00552" target="_blank" rel="noreferrer">Salcido, Bower &amp; Theuns 2020, MNRAS 491, 5083</a>)
+        built on a simplified set of physical assumptions that reproduces key galaxy scaling
+        relations and isolates dominant physical dependencies.
       </p>
       <p>
-        Interactive tools are a core component of this research, making model assumptions inspectable. 
-        They enable collaborators to explore parameter spaces in real time and build physical intuition 
-        that complements full numerical simulations.
+        The interactive version runs in the browser, exposing model parameters directly to the user.
+        It lets collaborators explore parameter spaces in real time and build physical intuition
+        alongside full simulations.
       </p>
-      <p><a href="/research/analytic-model">Open the interactive analytic model</a></p>
+      <p><a href="/research/analytic-model">Open the interactive model →</a></p>
     </article>
 
     <article class="research-section">
       <p class="section-kicker">Galaxy evolution</p>
       <h2>Gravitational waves from supermassive black holes</h2>
       <p>
-        My doctoral research focused on galaxy formation and evolution, with a particular emphasis on the 
-        co-evolution of supermassive black holes and their host galaxies. This work links active galactic 
-        nuclei (AGN) feedback and galaxy assembly to the population of massive black-hole binaries that 
-        generate low-frequency gravitational waves.
+        My doctoral research focused on the co-evolution of supermassive black holes and their
+        host galaxies in the EAGLE simulations. This work connects AGN feedback, galaxy assembly,
+        and the population of massive black-hole binaries that generate low-frequency gravitational
+        waves detectable by pulsar timing arrays such as LISA.
       </p>
       <p>
-        The primary scientific objective is to understand how galaxy growth, black-hole accretion, and 
-        cosmological environment shape the observable Universe across multiple messengers, including 
-        electromagnetic radiation, matter clustering, and gravitational waves.
+        The primary paper —
+        <a href="https://arxiv.org/abs/1601.06156" target="_blank" rel="noreferrer">Salcido et al. 2016, MNRAS 463, 870</a>
+        — provides predictions for the gravitational wave background from supermassive black hole
+        mergers using a cosmological hydrodynamical simulation, linking galaxy formation physics
+        to multi-messenger observables.
       </p>
     </article>
 
@@ -97,24 +116,25 @@ import { siteMeta } from '../../data/site';
       <p class="section-kicker">Foundations</p>
       <h2>The fine-tuning of the Universe</h2>
       <p>
-        I am also interested in structural and fine-tuning questions in cosmology and fundamental physics. 
-        This involves investigating how sensitive the formation of galaxies, stars, and cosmic structure is to 
-        variations in fundamental physical parameters, and distinguishing between selection effects (anthropic 
-        reasoning) and deeper physical principles.
+        I have also worked on structural and fine-tuning questions in cosmology: how sensitive is
+        galaxy and star formation to variations in fundamental physical parameters, and what can
+        we learn about the cosmological constant from simulations with varying dark energy?
       </p>
       <p>
-        This area connects directly to simulation work, as varying cosmological parameters in numerical 
-        simulations is a powerful method to explore the conditions necessary for structure formation and observability.
+        This includes EAGLE-based studies of galaxy formation efficiency under different values
+        of the cosmological constant
+        (<a href="https://arxiv.org/abs/1710.06861" target="_blank" rel="noreferrer">Salcido et al. 2018, MNRAS 477, 3744</a>;
+        <a href="https://arxiv.org/abs/1801.08781" target="_blank" rel="noreferrer">Barnes et al. 2018, MNRAS 477, 3727</a>),
+        connecting simulation outputs to anthropic reasoning and multiverse arguments.
       </p>
     </article>
   </section>
 
-  <h2>Publications and Profiles</h2>
+  <h2>Publications and profiles</h2>
   <p>
-    Selected outputs are highlighted in each theme above. Full publication lists and citation records are
-    available on
-    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a>
-    and
+    27 peer-reviewed and submitted papers, 2,200+ citations. Full publication list on the
+    <a href="/publications">Publications page</a>, or via
+    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and
     <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>.
   </p>
 </BaseLayout>

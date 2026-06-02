@@ -3,32 +3,89 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="SP(k)"
-  description="SP(k): simulation-based modelling of baryonic feedback effects on the matter power spectrum."
+  title="SP(k) — Baryonic Power Spectrum Corrections"
+  description="SP(k): a Gaussian process emulator for the baryonic suppression of the matter power spectrum, based on the ANTILLES simulations."
 >
-  <h1>SP(k)</h1>
-  <p class="page-intro">
-    SP(k) is a simulation-based framework for modeling baryonic feedback effects on the matter power
-    spectrum, designed for integration into precision cosmology workflows.
-  </p>
+  <article class="prose prose-wide">
+    <p class="section-kicker">Baryonic corrections</p>
+    <h1>ANTILLES and SP(k)</h1>
+    <p class="page-intro">
+      SP(k) is a simulation-based emulator for the suppression of the matter power spectrum due to
+      baryonic feedback. It is designed to slot directly into standard cosmological inference
+      pipelines, providing physically grounded corrections without treating baryons as a nuisance
+      parameter.
+    </p>
 
-  <h2>Why this matters</h2>
-  <p>
-    Astrophysical feedback processes (like stellar winds and AGN feedback) suppress the matter power spectrum 
-    at the scales probed by weak-lensing surveys. Ignoring these effects can bias cosmological parameter 
-    constraints. SP(k) provides a physically grounded, computationally efficient correction layer that runs 
-    within standard cosmological inference pipelines.
-  </p>
+    <h2>The problem</h2>
+    <p>
+      Weak gravitational lensing and cosmic shear surveys measure the projected matter distribution
+      across cosmic scales. On small and intermediate scales, astrophysical processes — AGN feedback,
+      stellar winds, gas cooling — redistribute matter in ways that suppress or enhance the matter
+      power spectrum by up to 30% compared to dark-matter-only predictions. Ignoring or
+      mischaracterising these effects biases cosmological parameter constraints, particularly for
+      σ₈ and S₈.
+    </p>
 
-  <h2>Software and integrations</h2>
-  <ul>
-    <li><a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK repository</a></li>
-    <li><a href="https://github.com/jemme07/CAMB" target="_blank" rel="noreferrer">CAMB integration fork</a></li>
-    <li><a href="https://github.com/jemme07/CCL" target="_blank" rel="noreferrer">CCL integration fork</a></li>
-    <li><a href="https://github.com/jemme07/cosmosis-standard-library" target="_blank" rel="noreferrer">CosmoSIS standard-library fork</a></li>
-    <li>Cobaya compatibility through CAMB integrations</li>
-  </ul>
-  <p>
-    These integrations are currently in development forks and may later be merged upstream.
-  </p>
+    <h2>The ANTILLES simulations</h2>
+    <p>
+      To build a physically motivated correction, I designed and ran the ANTILLES simulation suite —
+      a set of cosmological hydrodynamical simulations spanning a wide range of feedback strengths and
+      astrophysical model choices. Each simulation produces a different suppression profile in the
+      matter power spectrum, mapping out how the signal responds to changes in AGN and stellar feedback
+      parameters.
+    </p>
+
+    <h2>SP(k)</h2>
+    <p>
+      Using the ANTILLES outputs, I trained SP(k): a Gaussian process emulator that predicts the
+      baryonic suppression ratio S(k) = P(k)<sub>hydro</sub> / P(k)<sub>DMO</sub> as a function of
+      wavenumber k and feedback strength. It is fast enough to run inside an MCMC sampler and
+      maintains a direct physical link to the underlying model, so the inferred feedback parameters
+      carry physical meaning.
+    </p>
+    <p>
+      SP(k) was published in
+      <a href="https://arxiv.org/abs/2305.09710" target="_blank" rel="noreferrer">
+        Salcido et al. 2023, MNRAS 523, 2247
+      </a>.
+      Applications include a joint DES weak lensing and kSZ analysis
+      (<a href="https://arxiv.org/abs/2404.06098" target="_blank" rel="noreferrer">Bigwood et al. 2024</a>)
+      and DES Y3 + Planck PR4 6×2pt constraints
+      (<a href="https://arxiv.org/abs/2510.25596" target="_blank" rel="noreferrer">Xu et al. 2025</a>).
+    </p>
+
+    <h2>Software and integrations</h2>
+    <p>
+      SP(k) is available as a Python package and has been integrated into the main cosmological
+      analysis frameworks used by the community:
+    </p>
+    <ul>
+      <li>
+        <a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK</a>
+        — standalone Python package
+      </li>
+      <li>
+        <a href="https://github.com/jemme07/CAMB" target="_blank" rel="noreferrer">CAMB integration fork</a>
+        — adds SP(k) corrections to the Boltzmann code used by most CMB and lensing pipelines
+      </li>
+      <li>
+        <a href="https://github.com/jemme07/CCL" target="_blank" rel="noreferrer">CCL integration fork</a>
+        — integration into LSST DESC's Core Cosmology Library
+      </li>
+      <li>
+        <a href="https://github.com/jemme07/cosmosis-standard-library" target="_blank" rel="noreferrer">CosmoSIS standard-library fork</a>
+        — available as a module in the CosmoSIS inference framework
+      </li>
+      <li>
+        Cobaya compatibility — accessible through the CAMB integration
+      </li>
+    </ul>
+    <p>
+      These integrations are currently in development forks and may be merged upstream.
+      The CAMB and CCL integrations cover the most common use cases for cosmic shear and
+      3×2pt analyses.
+    </p>
+
+    <p><a href="/research">← Back to Research</a></p>
+  </article>
 </BaseLayout>
