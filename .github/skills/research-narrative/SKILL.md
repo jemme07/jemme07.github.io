@@ -57,11 +57,15 @@ Produce HTML suitable for an `<article class="research-section">` block matching
 <article class="research-section">
   <p class="section-kicker">[Short theme label]</p>
   <h2>[Descriptive-scientific heading matching existing site style]</h2>
-  <p>[Opening: the motivating question or puzzle]</p>
-  <p>[Middle: approach, tools, what we did and found]</p>
-  <p>[Closing: significance, implications, connections]</p>
+  <p>[Opening: the motivating question or puzzle — set the scene, explain WHY this matters]</p>
+  <p>[Context/approach: what tools or methods were used, and the key insight of the approach]</p>
+  <p>[Results: what was discovered — explain the physics, not just the conclusion. Help the reader understand the mechanism]</p>
+  <p>[Extension/depth: further developments, additional dimensions of the work, or how the story evolved]</p>
+  <p>[Significance: what this means for the field, open questions, or forward-looking connections]</p>
 </article>
 ```
+
+Use 4–6 paragraphs as needed. Do NOT compress complex science into terse summaries — give the reader enough context to understand WHY a result is interesting, not just WHAT the result is.
 
 **Tone and Style:**
 - Professional and authoritative
@@ -83,6 +87,8 @@ Produce HTML suitable for an `<article class="research-section">` block matching
 - Formulaic academic phrasing ("In this work, we present...")
 - Bullet-point lists of results
 - Exhaustive methodological detail
+- Over-compressed summaries that lose the interesting physics (e.g. "we modelled X and found Y" with no explanation of why Y is surprising or how the mechanism works)
+- Treating results as self-evidently interesting — always explain to the reader why they should care
 
 **Do:**
 - Lead with the scientific question, not the publication
@@ -92,7 +98,11 @@ Produce HTML suitable for an `<article class="research-section">` block matching
   - arXiv fallback: `<a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noreferrer">Author et al. YYYY</a>`
   - Resolve DOI/eprint from the BibTeX file fields: `doi`, `eprint`. Do NOT fabricate links.
 - End with forward-looking significance or connection to broader work
-- Aim for 3 paragraphs, roughly 200–250 words total
+- Aim for 4–6 paragraphs, roughly 300–500 words total
+- Each paragraph should carry a distinct idea — do not cram multiple findings into one sentence
+- When describing a result, explain the physical intuition behind it (e.g. don't just say "galaxy formation is insensitive to Λ" — explain WHY: the star formation peak occurs before dark energy matters)
+- Make the science accessible to a scientifically literate reader who may not be a specialist in this subfield
+- Use concrete numbers and physical scales where they aid understanding (e.g. "3.5 billion years after the Big Bang", "a tenfold increase")
 
 ### Step 4: Insert into the Website
 

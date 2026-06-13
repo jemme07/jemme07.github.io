@@ -117,33 +117,73 @@ import { siteMeta } from '../../data/site';
       <h2>The fine-tuning of the Universe for life</h2>
       <p>
         The cosmological constant is extraordinarily small — over 120 orders of magnitude below
-        naive quantum field theory predictions — yet just the right size to allow galaxies to form.
-        If it were much larger, the accelerating expansion of space would tear matter apart before
-        gravity could assemble anything interesting. We wanted to know exactly how much room there
-        is: if you dial up the cosmological constant, when does galaxy formation actually break?
+        what quantum field theory would predict — yet just the right size to allow galaxies
+        to form. If it were much larger, the accelerating expansion of space would dilute matter
+        faster than gravity could pull it together, preventing the formation of galaxies, stars,
+        planets, and ultimately observers. This raises one of the sharpest fine-tuning puzzles in
+        physics: is the smallness of &Lambda; a coincidence, or is it selected for — perhaps by the
+        requirement that observers exist somewhere in a vast multiverse of domains with different
+        physical constants?
       </p>
       <p>
-        Using the EAGLE hydrodynamical simulations, we ran universes with values of &Lambda;
-        ranging from zero to three hundred times the observed value
+        To move beyond analytic estimates, we used the EAGLE hydrodynamical simulations to
+        actually run universes forward with different values of the cosmological constant — from
+        zero (an Einstein–de Sitter universe) up to three hundred times the observed value
         (<a href="https://doi.org/10.1093/mnras/sty879" target="_blank" rel="noreferrer">Salcido et al. 2018, MNRAS 477, 3744</a>;
         <a href="https://doi.org/10.1093/mnras/sty846" target="_blank" rel="noreferrer">Barnes et al. 2018, MNRAS 477, 3727</a>).
-        The answer was surprising: galaxy formation is remarkably robust. Because the cosmic star
-        formation rate peaks early — around 3.5 billion years after the Big Bang, well before dark
-        energy becomes dynamically important — even a tenfold increase in &Lambda; barely affects the
-        total number of stars the universe produces. The dominant force shaping the decline of
-        star formation is not dark energy but feedback from supermassive black holes, which
-        suppresses late-time star formation far more effectively than accelerating expansion does.
-        Whether this robustness can explain the observed value of &Lambda; through anthropic reasoning
-        depends critically on the choice of multiverse measure — the physics alone does not
-        single out our Universe as special.
+        These are full cosmological simulations with gravity, gas dynamics, radiative cooling,
+        star formation, and feedback from both supernovae and accreting supermassive black holes.
+        By keeping the early-universe initial conditions identical and only varying &Lambda;, we
+        isolate the effect of dark energy on the entire subsequent history of galaxy formation.
       </p>
       <p>
-        We extended this programme to ask not just whether stars form, but whether life could
-        survive in these universes. By modelling galactic habitable zones — accounting for
-        supernovae, gamma-ray bursts, stellar encounters, and quasar irradiation — we found that
-        the present-day Milky Way sits comfortably within the habitable regime, typical of
-        life-friendly galaxies across cosmic time
-        (<a href="https://arxiv.org/abs/2505.XXXXX" target="_blank" rel="noreferrer">Barnes et al. 2026</a>).
+        The central result was surprising: galaxy formation is far more resilient to changes
+        in the cosmological constant than simple arguments would suggest. The reason is timing.
+        The cosmic star formation rate peaks around 3.5 billion years after the Big Bang — well
+        before dark energy becomes dynamically important in our Universe. By the time accelerating
+        expansion begins to suppress the growth of structure, most of the stellar mass that will
+        ever form has already been assembled. Even increasing &Lambda; by a factor of ten reduces the
+        total stellar output of the universe by only around 15%. The real throttle on late-time
+        star formation is not the cosmological constant but AGN feedback: energy released by
+        accreting supermassive black holes heats gas in massive haloes and prevents it from
+        cooling into new stars, an effect far stronger than the gentle starvation caused by
+        cosmic acceleration.
+      </p>
+      <p>
+        For anthropic arguments to explain the observed value of &Lambda;, one needs the probability
+        of observers to drop sharply as &Lambda; increases. Our simulations show that this decline is
+        too gradual: in a mass-weighted multiverse measure, a typical observer would expect to see
+        a cosmological constant 50–60 times larger than ours. Whether the prediction improves
+        depends on the choice of multiverse measure — the causal patch and causal diamond
+        geometries give results closer to the observed value, but for geometric reasons rather
+        than astrophysical ones. The physics of galaxy formation alone does not single out our
+        Universe as special.
+      </p>
+      <p>
+        We extended this programme beyond star formation to ask whether observers could actually
+        survive in these universes. Forming stars is necessary but not sufficient — planets need
+        to avoid being sterilised by nearby explosions. In
+        <a href="https://arxiv.org/abs/2505.XXXXX" target="_blank" rel="noreferrer">Barnes et al. 2026</a>,
+        we modelled galactic habitable zones within the EAGLE simulations, tracking five classes
+        of threat: core-collapse supernovae, Type Ia supernovae, stellar encounters that eject
+        planets from stable orbits, gamma-ray bursts that can strip atmospheres from hundreds of
+        parsecs away, and quasar radiation that accumulates over millions of years. Each threat
+        operates on different spatial and temporal scales, and each depends on the local stellar
+        environment — metallicity, stellar density, proximity to an active nucleus. We found that
+        the present-day Milky Way is typical of habitable galaxies: efficient at producing the
+        conditions for life, and sufficiently quiescent that most planetary systems avoid
+        catastrophic irradiation. Early-universe, high-star-formation-rate galaxies are the most
+        dangerous environments; habitability improves as galaxies age and their stellar
+        populations settle.
+      </p>
+      <p>
+        Taken together, this body of work paints a nuanced picture of cosmic fine-tuning. The
+        Universe is not balanced on a knife-edge — there is considerably more room for &Lambda;
+        to vary than previously assumed. What determines whether a universe can host observers
+        is not any single parameter but the interplay of cosmological expansion, gravitational
+        collapse, feedback physics, chemical enrichment, and the local astrophysical environment.
+        The answer depends as much on what happens inside galaxies as on the large-scale
+        geometry of spacetime.
       </p>
     </article>
   </section>
