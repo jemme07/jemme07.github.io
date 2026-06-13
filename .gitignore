@@ -3,7 +3,7 @@ dist/
 # generated types
 .astro/
 
-dev/
+dev/CV*
 
 # dependencies
 node_modules/
