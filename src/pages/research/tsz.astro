@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Thermal History of the Universe"
+  description="Constraining cosmology and baryonic feedback from the cosmic thermal history using tSZ cross-correlations and the FLAMINGO simulations."
+>
+  <article class="prose prose-wide">
+    <p class="section-kicker">Thermal energy of the Universe</p>
+    <h1>The cosmic thermal history from tSZ cross-correlations</h1>
+    <p class="page-intro">
+      Cross-correlating thermal Sunyaev–Zel'dovich maps with galaxy surveys traces the
+      Universe's thermal energy budget as a function of redshift — providing a route to
+      jointly constrain cosmological parameters and baryonic feedback that is qualitatively
+      different from cosmic shear.
+    </p>
+
+    <article class="research-section">
+      <p class="section-kicker">The observable</p>
+      <h2>Reading out the thermal history</h2>
+      <p>
+        As baryons fall into dark matter haloes, gravitational compression and astrophysical
+        feedback heat the gas, building up a vast reservoir of ionised plasma whose thermal
+        energy traces both the growth of cosmic structure and the strength of feedback from
+        supernovae and accreting black holes. The thermal Sunyaev–Zel'dovich (tSZ) effect —
+        inverse Compton scattering of CMB photons off hot electrons — offers a direct window
+        onto this energy budget. By cross-correlating tSZ intensity maps from <em>Planck</em>
+        with galaxy samples from SDSS, BOSS, eBOSS, DES, and DESI, one can measure the
+        bias-weighted mean electron pressure, ⟨b<sub>h</sub>P<sub>e</sub>⟩, as a function
+        of redshift — effectively reading out the Universe's thermal history in tomographic
+        slices.
+      </p>
+    </article>
+
+    <article class="research-section">
+      <p class="section-kicker">Cosmology and feedback</p>
+      <h2>A steep dependence on S₈ — and a clean low-redshift window</h2>
+      <p>
+        We used the full
+        <a href="https://doi.org/10.1093/mnras/stad2419" target="_blank" rel="noreferrer">FLAMINGO</a>
+        suite — 18 simulation variants spanning different cosmologies and
+        <a href="https://doi.org/10.1093/mnras/stad2540" target="_blank" rel="noreferrer">ML-calibrated</a>
+        feedback strengths — to understand how this observable depends on both cosmological
+        parameters and baryonic physics
+        (<a href="https://arxiv.org/abs/2605.11083" target="_blank" rel="noreferrer">Salcido et al. 2026</a>).
+        The bias-weighted pressure turns out to scale steeply with S₈, approximately as
+        S₈<sup>3</sup> over the redshift range 0.1 ≤ z ≤ 1. More remarkably, at low
+        redshift (z ≤ 0.3) the signal is almost entirely cosmological: the total spread
+        across FLAMINGO's full range of feedback variations is less than 4 per cent, well
+        below both the observational uncertainties and the 20 per cent shift between the
+        Planck and low-S₈ cosmologies. Low-redshift tSZ cross-correlations therefore
+        constrain S₈ nearly independently of how uncertain the feedback physics is.
+      </p>
+    </article>
+
+    <article class="research-section">
+      <p class="section-kicker">Feedback boosts the signal</p>
+      <h2>Why the tSZ effect responds to feedback differently from cosmic shear</h2>
+      <p>
+        At higher redshifts, something qualitatively different happens. Stronger AGN feedback
+        <em>boosts</em> the large-scale pressure signal rather than suppressing it — the
+        opposite of what happens in cosmic shear, where stronger feedback reduces the
+        small-scale matter power spectrum. The mechanism is physical: feedback ejects hot gas
+        from halo cores, but that gas does not disappear — it is redistributed to the halo
+        outskirts and the surrounding intergalactic medium, increasing the pressure on the
+        large, two-halo scales where ⟨b<sub>h</sub>P<sub>e</sub>⟩ is measured. We confirmed
+        this directly by examining the integrated tSZ signal around haloes: within
+        r<sub>500c</sub>, stronger feedback suppresses the signal as expected, but within
+        5 r<sub>500c</sub>, the trend reverses at high redshift as the ejected gas dominates.
+      </p>
+    </article>
+
+    <article class="research-section">
+      <p class="section-kicker">Joint constraints</p>
+      <h2>Breaking the S₈–baryon fraction degeneracy</h2>
+      <p>
+        This complementarity between redshift regimes is the key result. The low-redshift data
+        pin down S₈ with little sensitivity to feedback, while the high-redshift data are
+        sensitive to both parameters but with a different degeneracy direction. Combining the
+        two breaks the S₈–baryon fraction degeneracy. A joint MCMC fit to existing
+        cross-correlation measurements yields S₈ = 0.72 ± 0.03 and a normalised group-mass
+        baryon fraction of ~10 per cent of the cosmic mean — favouring both a low amplitude
+        of matter fluctuations and strong ejective feedback
+        (<a href="https://doi.org/10.1093/mnras/stad3107" target="_blank" rel="noreferrer">McCarthy et al. 2023</a>).
+        This is consistent with independent analyses of the tSZ power spectrum and kinetic SZ
+        stacking, reinforcing the picture that the S₈ tension reflects a real preference for
+        lower clustering amplitude and more aggressive baryon redistribution than standard
+        Planck-cosmology models predict.
+      </p>
+    </article>
+
+    <article class="research-section">
+      <p class="section-kicker">Forward-looking</p>
+      <h2>A parameterisation for inference pipelines</h2>
+      <p>
+        The compact parameterisation we developed — expressing ⟨b<sub>h</sub>P<sub>e</sub>⟩
+        as a joint function of S₈ and the group-scale baryon fraction — reproduces all
+        FLAMINGO variants to ~2 per cent accuracy and can be plugged directly into inference
+        pipelines for forthcoming surveys. As DESI, <em>Euclid</em>, the Simons Observatory,
+        and CMB-S4 deliver tSZ cross-correlation measurements at higher redshifts and
+        improved precision, the thermal history will become an increasingly powerful and
+        independent route to disentangling cosmology from astrophysics.
+      </p>
+    </article>
+
+    <p><a href="/research">← Back to Research</a></p>
+  </article>
+</BaseLayout>

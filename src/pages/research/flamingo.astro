@@ -17,60 +17,78 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       and based at Leiden University.
     </p>
 
-    <h2>Motivation</h2>
-    <p>
-      Observational cosmology is increasingly limited not by data, but by the accuracy of
-      theoretical predictions. Most models compared with large-scale structure observations
-      are based on dark matter only (DMO) simulations, sometimes with approximate baryonic
-      corrections bolted on. But baryonic effects — gas cooling, star formation, stellar
-      winds, and AGN feedback — become critically important at the scales probed by modern
-      weak lensing and Sunyaev–Zel'dovich surveys, and can be far more complex than simple
-      correction factors allow.
-    </p>
-    <p>
-      FLAMINGO addresses this directly: hydrodynamical simulations at cosmological volumes,
-      with galaxy formation physics calibrated to real observational data using machine learning,
-      and systematic model variations that span the plausible range of feedback strengths.
-    </p>
+    <article class="research-section">
+      <p class="section-kicker">Large-scale structure</p>
+      <h2>Baryons, feedback, and the matter power spectrum</h2>
+      <p>
+        Next-generation surveys like <em>Euclid</em> and the Rubin Observatory's LSST will
+        measure the clustering of matter to percent-level precision, but the theoretical
+        models they rely on are almost always built from dark-matter-only simulations. That
+        is a problem. On scales below about 10 Mpc, baryonic matter does not trace the dark
+        matter: galactic winds driven by supernovae and accreting supermassive black holes
+        redistribute gas out to large distances, smoothing the matter distribution relative to
+        the dark-matter-only prediction. Ignoring this redistribution can suppress the matter
+        power spectrum by up to 20 per cent on relevant scales — enough to catastrophically
+        bias inferred cosmological parameters
+        (<a href="https://doi.org/10.1093/mnras/stad2419" target="_blank" rel="noreferrer">Schaye et al. 2023, MNRAS 526, 4978</a>).
+        Modelling these baryonic effects self-consistently, at the volumes needed for survey
+        cosmology, is the central motivation for the FLAMINGO project.
+      </p>
+      <p>
+        FLAMINGO's flagship simulation follows 300 billion particles in a 2.8 Gpc box — the
+        largest cosmological hydrodynamical simulation ever run to the present day. But sheer
+        scale is only part of the story. A critical innovation lies in how the uncertain
+        subgrid physics is calibrated. Rather than tuning feedback parameters by hand,
+        we trained Gaussian process emulators on Latin hypercubes of 32 smaller-volume
+        simulations, then used MCMC sampling to find the parameter values that best reproduce
+        the observed galaxy stellar mass function and the gas fractions of galaxy clusters,
+        while simultaneously fitting for observational biases such as hydrostatic mass bias
+        in X-ray cluster masses and Eddington bias in stellar masses
+        (<a href="https://doi.org/10.1093/mnras/stad2540" target="_blank" rel="noreferrer">Kugel et al. 2023, MNRAS 526, 6103</a>).
+        This calibration was performed independently at each of three resolutions, spanning a
+        factor of 64 in particle mass, ensuring that every resolution level reproduces the
+        same observational data over its resolved mass range.
+      </p>
+      <p>
+        The emulator framework does more than find a single best-fitting model. By shifting
+        the calibration data by multiples of the observational uncertainty, we can define model
+        variations in terms of the data they are calibrated to — not in terms of opaque subgrid
+        parameters. FLAMINGO includes eight such feedback variations, plus two models using
+        kinetic jet-like AGN feedback instead of the fiducial thermal implementation, and four
+        cosmology variations including different neutrino masses and a low-S₈ "lensing cosmology."
+        This design lets us bracket the plausible range of baryonic effects and study how they
+        interact with cosmological parameters, particularly in the context of the S₈ tension
+        between CMB and weak lensing measurements
+        (<a href="https://doi.org/10.1093/mnras/stad3107" target="_blank" rel="noreferrer">McCarthy et al. 2023, MNRAS 526, 5494</a>).
+      </p>
+      <p>
+        A key physical insight from the suite is that the gas fractions of clusters are a
+        remarkably good predictor of how much feedback suppresses the matter power spectrum on
+        large scales. Models that reproduce the same cluster gas fractions produce nearly
+        identical power spectrum suppression, even when the underlying feedback implementation
+        is completely different — thermal heating versus collimated jets. The residual dependence
+        on feedback implementation is small in absolute terms and confined to the distance out
+        to which gas is displaced from haloes. This confirms the strategy of calibrating to
+        cluster gas fractions and provides a physically motivated prior for baryonic corrections
+        in cosmological inference pipelines.
+      </p>
+      <p>
+        The full FLAMINGO data set — 22 hydrodynamical and 16 dark-matter-only simulations,
+        totalling more than 2.3 petabytes — is now publicly available
+        (<a href="https://arxiv.org/abs/2604.24324" target="_blank" rel="noreferrer">Helly et al. 2026</a>).
+        The release includes snapshots, halo and galaxy catalogues, merger trees, full-sky
+        HEALPix lightcone maps for the thermal and kinetic Sunyaev–Zel'dovich effects,
+        X-ray emission, CMB lensing, and matter power spectra. A web service allows users to
+        selectively download individual datasets or spatial sub-regions without transferring
+        entire snapshots. The project has already generated approximately 70 refereed papers
+        on topics spanning galaxy clusters, high-redshift galaxies, and precision cosmology.
+      </p>
+    </article>
 
-    <h2>Key features</h2>
-    <ul>
-      <li>
-        <strong>Scale:</strong> Flagship simulations at 2.8 Gpc and 1 Gpc box sizes, with up to
-        3&thinsp;×&thinsp;10<sup>11</sup> particles — among the largest hydrodynamical runs
-        ever performed.
-      </li>
-      <li>
-        <strong>Three resolution levels</strong> (m8, m9, m10) enabling resolution convergence tests
-        across volumes relevant for current and next-generation surveys (Euclid, LSST, CMB-S4).
-      </li>
-      <li>
-        <strong>ML-calibrated subgrid physics:</strong> Feedback parameters are calibrated to the
-        z&thinsp;=&thinsp;0 galaxy stellar mass function and low-z cluster gas fractions using
-        Gaussian process emulation (Kugel et al. 2023).
-      </li>
-      <li>
-        <strong>Massive neutrinos</strong> modelled with the δf method to suppress shot noise,
-        with separate 3-fluid initial conditions for CDM, baryons, and neutrinos.
-      </li>
-      <li>
-        <strong>Model variations:</strong> 12 L1_m9 runs varying calibration data and cosmology
-        (including different σ₈ values), enabling direct study of the S₈ tension.
-      </li>
-      <li>
-        <strong>Full-sky lightcones</strong> and HEALPix maps for up to 8 observer locations,
-        enabling mock observations of CMB lensing, tSZ, and kSZ signals.
-      </li>
-      <li>
-        Run with the <a href="https://arxiv.org/abs/2305.13380" target="_blank" rel="noreferrer">SWIFT</a>
-        code and SPHENIX smoothed particle hydrodynamics.
-      </li>
-    </ul>
-
-    <h2>My contributions</h2>
+    <h2>What I work on</h2>
     <p>
-      My work within FLAMINGO spans simulation development, analysis pipelines, and scientific
-      exploitation across several key areas:
+      Within FLAMINGO I contribute to simulation development, analysis pipelines, and
+      several science projects:
     </p>
     <ul>
       <li>
