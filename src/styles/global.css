@@ -312,7 +312,7 @@ h3 {
 
 p,
 li {
-  max-width: 74ch;
+  max-width: none;
   color: var(--text);
 }
 
@@ -327,7 +327,7 @@ button:focus-visible {
 }
 
 .page-intro {
-  max-width: 76ch;
+  max-width: none;
   color: var(--muted);
   margin-bottom: 1.15rem;
 }
@@ -341,15 +341,48 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-.highlights {
+.section-nav {
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.home-nav-grid {
   display: grid;
-  gap: 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
-  border-radius: 0.5rem;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--bg-elevated) 92%, #fff), color-mix(in srgb, var(--bg-elevated) 86%, #dcefe8));
-  padding: clamp(1.05rem, 2vw, 1.45rem);
-  margin: 0 0 1.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.home-nav-link {
+  display: block;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  text-decoration: none;
+  background: var(--bg-elevated);
+  transition: border-color 0.15s;
+}
+
+.home-nav-link:hover {
+  border-color: var(--accent);
+}
+
+.home-nav-link strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+.home-nav-link span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 
 .feature-grid {
@@ -487,10 +520,6 @@ button:focus-visible {
   letter-spacing: 0.08em;
 }
 
-.highlights p {
-  margin: 0;
-}
-
 .cards,
 .entry-list {
   display: grid;
@@ -530,7 +559,7 @@ button:focus-visible {
 }
 
 .prose {
-  max-width: 76ch;
+  max-width: none;
 }
 
 .prose p {
@@ -543,7 +572,7 @@ button:focus-visible {
 
 .prose-wide p,
 .prose-wide li {
-  max-width: 76ch;
+  max-width: none;
 }
 
 .plotly-embed-shell {
@@ -770,7 +799,7 @@ button:focus-visible {
   font-size: 0.98rem;
   line-height: 1.45;
   margin-bottom: 0.45rem;
-  max-width: 80ch;
+  max-width: none;
 }
 
 .pub-title a {

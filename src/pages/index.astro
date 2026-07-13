@@ -46,6 +46,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			</div>
 
 			<article class="home-pillar">
+				<img src="/images/research-tsz.svg" alt="" loading="lazy" />
+				<div class="home-pillar-copy">
+					<p class="home-pillar-number">Latest</p>
+					<h2>The cosmic thermal history from tSZ cross-correlations</h2>
+					<p>
+						Cross-correlating Planck tSZ maps with galaxy surveys to measure the thermal
+						energy of ionised gas as a function of redshift — a steep, sensitive probe of
+						S₈ and AGN feedback strength.
+					</p>
+					<p><a href="/research/tsz">Read the tSZ analysis →</a></p>
+				</div>
+			</article>
+			<article class="home-pillar">
 				<img src="/images/research-flamingo.svg" alt="" loading="lazy" />
 				<div class="home-pillar-copy">
 					<p class="home-pillar-number">01</p>
@@ -83,6 +96,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 					<p><a href="/research/analytic-model">Open the interactive model →</a></p>
 				</div>
 			</article>
+
+			<p class="section-nav">
+				<a href="/research">All research areas and papers →</a>
+			</p>
 		</section>
 
 		<section class="home-panel" aria-label="Formula 1 work">
@@ -123,12 +140,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		</section>
 	</div>
 
-	<section class="highlights" aria-label="Other work">
-		<p>
-			<strong>Across domains:</strong> Advanced mathematical and computational modelling for
-			complex physical systems — from the evolution of cosmic structure to performance
-			optimisation in motorsport.
-		</p>
-		<p><a href="/research">Explore research</a> · <a href="/publications">Publications</a> · <a href="/outreach">Outreach</a></p>
+	<section class="home-nav-grid" aria-label="Site navigation">
+		<a href="/research" class="home-nav-link">
+			<strong>Research</strong>
+			<span>All research areas, papers, and detailed write-ups</span>
+		</a>
+		<a href="/publications" class="home-nav-link">
+			<strong>Publications</strong>
+			<span>30+ peer-reviewed papers, full list with links</span>
+		</a>
+		<a href="/outreach" class="home-nav-link">
+			<strong>Outreach</strong>
+			<span>Public engagement, exhibitions, and science communication</span>
+		</a>
+		<a href="/about" class="home-nav-link">
+			<strong>About</strong>
+			<span>Background, contact, and profiles</span>
+		</a>
 	</section>
 </BaseLayout>
