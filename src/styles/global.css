@@ -296,7 +296,7 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
   margin-bottom: 1rem;
 }
 
@@ -360,7 +360,7 @@ button:focus-visible {
 }
 
 .home-flow {
-  max-width: min(100%, 68rem);
+  max-width: 100%;
 }
 
 .home-intro {
@@ -371,7 +371,7 @@ button:focus-visible {
 }
 
 .home-intro h1 {
-  max-width: 14ch;
+  max-width: none;
   margin-bottom: 0;
   font-size: clamp(2.25rem, 5.2vw, 4.4rem);
   line-height: 1.04;
@@ -380,11 +380,12 @@ button:focus-visible {
 .home-intro-text {
   display: grid;
   gap: 0.85rem;
-  max-width: 74ch;
+  max-width: none;
 }
 
 .home-intro-text p {
   margin: 0;
+  max-width: none;
   color: color-mix(in srgb, var(--text) 88%, var(--muted));
   font-size: clamp(1.02rem, 1.4vw, 1.18rem);
 }
@@ -398,18 +399,19 @@ button:focus-visible {
 .home-section-heading {
   display: grid;
   gap: 0.45rem;
-  max-width: 72ch;
+  max-width: none;
   margin-bottom: 0.15rem;
 }
 
 .home-section-heading h2 {
-  max-width: 22ch;
+  max-width: none;
   margin: 0;
   font-size: clamp(1.55rem, 2.8vw, 2.25rem);
 }
 
 .home-section-heading p {
   margin: 0.15rem 0 0;
+  max-width: none;
   color: var(--muted);
 }
 
@@ -431,7 +433,7 @@ button:focus-visible {
 
 .home-pillar {
   display: grid;
-  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  grid-template-columns: minmax(11rem, 15rem) 1fr;
   gap: clamp(1rem, 2.5vw, 1.8rem);
   align-items: center;
   padding: clamp(1rem, 2.5vw, 1.45rem) 0;
@@ -453,6 +455,10 @@ button:focus-visible {
 
 .home-pillar-copy {
   min-width: 0;
+}
+
+.home-pillar-copy p {
+  max-width: none;
 }
 
 .home-pillar h2 {

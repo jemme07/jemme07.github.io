@@ -6,14 +6,14 @@ import { siteMeta } from '../../data/site';
 <BaseLayout title="Research" description="Research in cosmology, hydrodynamical simulations, large-scale structure, and galaxy formation.">
   <h1>Research</h1>
   <p class="page-intro">
-    My research sits at the intersection of computational cosmology and statistical inference.
+    My research focuses on computational cosmology and statistical inference.
     I develop physics-based models and emulators to connect galaxy formation theory with the
     observational outputs of large-scale structure surveys — weak lensing, CMB secondaries,
     galaxy clustering — and quantify the role of baryonic physics in shaping those signals.
   </p>
   <p class="page-intro">
-    The common thread is building tools that are physically motivated, computationally tractable,
-    and directly usable in inference pipelines. Much of this work is now part of the
+    In practice, this means building physically motivated models that are fast enough to use
+    in inference pipelines. Much of this work is now part of the
     <a href="/research/flamingo">FLAMINGO project</a>, the largest cosmological hydrodynamical
     simulation suite I have worked on.
   </p>
@@ -80,21 +80,27 @@ import { siteMeta } from '../../data/site';
       <p class="section-kicker">Baryonic corrections</p>
       <h2>ANTILLES and SP(k)</h2>
       <p>
-        I developed the ANTILLES simulations — a suite designed to map how astrophysical feedback
-        choices suppress or enhance matter clustering — and used them to build SP(k), a Gaussian
-        process emulator for the suppression of the matter power spectrum due to baryonic effects.
+        Baryonic feedback can suppress the matter power spectrum by up to 30 per cent — enough
+        to dominate the error budget of current and next-generation weak lensing surveys. I built
+        the ANTILLES suite (400 hydrodynamical simulations spanning a wide feedback landscape)
+        and trained SP(k), a physically motivated empirical model that predicts the suppression as a function
+        of scale, redshift, and an observable physical quantity: the baryon fraction of group-mass
+        haloes
+        (<a href="https://doi.org/10.1093/mnras/stad1474" target="_blank" rel="noreferrer">Salcido et al. 2023, MNRAS 523, 2247</a>).
       </p>
       <p>
-        SP(k) (<a href="https://arxiv.org/abs/2305.09710" target="_blank" rel="noreferrer">Salcido et al. 2023, MNRAS 523, 2247</a>)
-        integrates directly into weak lensing and cosmic shear inference pipelines — CAMB, CCL,
-        CosmoSIS, Cobaya — maintaining a direct physical link to the underlying feedback model
-        rather than treating baryonic effects as a nuisance parameter. Applications include a
-        joint DES weak lensing + kSZ analysis
-        (<a href="https://arxiv.org/abs/2404.06098" target="_blank" rel="noreferrer">Bigwood et al. 2024</a>)
-        and DES Y3 + Planck PR4 6×2pt constraints
-        (<a href="https://arxiv.org/abs/2510.25596" target="_blank" rel="noreferrer">Xu et al. 2025</a>).
+        SP(k) and the ANTILLES framework have been employed across multiple survey analyses,
+        including DES Y3 weak lensing + ACT kSZ
+        (<a href="https://doi.org/10.1093/mnras/stae2100" target="_blank" rel="noreferrer">Bigwood et al. 2024</a>),
+        DES + Planck 6×2pt constraints
+        (<a href="https://arxiv.org/abs/2510.25596" target="_blank" rel="noreferrer">Xu et al. 2025</a>),
+        and LSST cosmic shear forecasting
+        (<a href="https://arxiv.org/abs/2602.21863" target="_blank" rel="noreferrer">Robertson et al. 2026</a>).
+        By inverting the model, we also showed that baryonic feedback alone cannot resolve the
+        S₈ tension without requiring unrealistically low baryon fractions in galaxy groups
+        (<a href="https://doi.org/10.1093/mnras/staf1055" target="_blank" rel="noreferrer">Salcido &amp; McCarthy 2025</a>).
       </p>
-      <p><a href="/research/spk">SP(k) software and integrations →</a></p>
+      <p><a href="/research/spk">Full SP(k) overview and applications →</a></p>
     </article>
 
     <article id="accessible-research" class="research-section">
