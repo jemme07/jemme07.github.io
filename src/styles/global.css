@@ -416,18 +416,19 @@ button:focus-visible {
 }
 
 .home-panel {
-  max-width: 84ch;
+  max-width: none;
   padding: clamp(1.5rem, 3.5vw, 2.6rem) 0;
   border-top: 1px solid var(--line);
 }
 
 .home-panel h2 {
   margin-top: 0;
-  max-width: 18ch;
+  max-width: none;
   font-size: clamp(1.55rem, 2.6vw, 2.15rem);
 }
 
 .home-panel p {
+  max-width: none;
   color: color-mix(in srgb, var(--text) 86%, var(--muted));
 }
 
