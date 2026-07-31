@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteMeta } from '../data/site';
 ---
 
 <BaseLayout
@@ -118,6 +119,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				baselines, and close collaboration with Vehicle Performance, Aerodynamics, and Design
 				Office teams to translate statistical inferences into engineering decisions.
 			</p>
+			<p class="section-nav">
+				<a href="/f1">More on Formula 1 and applied data science →</a>
+			</p>
 		</section>
 
 		<section class="home-panel" aria-label="Background">
@@ -138,9 +142,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				London Science Museum, Leiden Observatory, and STFC Daresbury Laboratory.
 			</p>
 		</section>
+
+		<section class="home-panel" aria-label="Contact and collaboration">
+			<p class="section-kicker">Contact</p>
+			<h2>Available for collaboration, speaking, and applied research conversations</h2>
+			<p>
+				If you would like to discuss research collaborations, technical consulting, invited talks,
+				or data-science work at the intersection of physics and engineering, the best route is email.
+			</p>
+			<p class="link-cluster">
+				<a href={`mailto:${siteMeta.email}`}>Email</a>
+				<span aria-hidden="true">·</span>
+				<a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+				<span aria-hidden="true">·</span>
+				<a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a>
+			</p>
+		</section>
 	</div>
 
 	<section class="home-nav-grid" aria-label="Site navigation">
+		<a href="/f1" class="home-nav-link">
+			<strong>F1 / Data Science</strong>
+			<span>Applied ML, optimisation, and race-critical engineering workflows</span>
+		</a>
 		<a href="/research" class="home-nav-link">
 			<strong>Research</strong>
 			<span>All research areas, papers, and detailed write-ups</span>

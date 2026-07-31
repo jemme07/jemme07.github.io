@@ -3,6 +3,7 @@ export const siteMeta = {
   title: 'PhD in Computational Physics · AI/ML & Optimisation Specialist · Senior Data Scientist (F1)',
   description:
     'Professional website of Dr. Jaime Salcido. Specializing in computational physics, physics-informed machine learning, numerical optimization, and Formula 1 data science.',
+  socialImage: '/images/cosmo-hero.jpg',
   email: 'jaime.salcido@gmail.com',
   scholarUrl: 'https://scholar.google.com/citations?user=YIPgsjcAAAAJ&hl=en',
   linkedinUrl: 'https://www.linkedin.com/in/jaime-salcido/',

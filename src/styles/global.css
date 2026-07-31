@@ -348,6 +348,16 @@ button:focus-visible {
   font-weight: 700;
 }
 
+.link-cluster {
+  display: flex;
+  gap: 0.45rem 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
 .home-nav-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -549,6 +559,36 @@ button:focus-visible {
   margin: 1.8rem 0 2.1rem;
 }
 
+.section-index {
+  margin: 1.4rem 0 2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-elevated) 94%, white);
+}
+
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.topic-pills a {
+  text-decoration: none;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--line));
+  border-radius: 999px;
+  padding: 0.3rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.topic-pills a:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
 .research-section {
   border-top: 1px solid var(--line);
   padding-top: 1.35rem;
@@ -674,6 +714,7 @@ button:focus-visible {
   display: flex;
   gap: 0.45rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .particle-wrap {
@@ -697,13 +738,17 @@ button:focus-visible {
   .left-rail {
     position: relative;
     height: auto;
-    min-height: 46dvh;
+    min-height: min(30rem, 54dvh);
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
 
   .left-rail-content {
     padding: 1.2rem 1rem 1rem;
+  }
+
+  .profile-photo {
+    width: min(9.5rem, 42vw);
   }
 
   .rail-controls {

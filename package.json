@@ -14,7 +14,7 @@
     "analytic:data": "node scripts/build_plotly_data.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
+    "@astrojs/check": "^0.9.10",
     "@fontsource/michroma": "^5.2.8",
     "@fontsource/orbitron": "^5.2.8",
     "@fortawesome/fontawesome-free": "^7.2.0",

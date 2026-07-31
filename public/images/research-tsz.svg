@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Thermal Sunyaev-Zeldovich research illustration</title>
+  <desc id="desc">A stylised cosmic microwave background panel crossed by thermal pressure contours and galaxy tracers.</desc>
+  <rect width="640" height="420" fill="#0f1725"/>
+  <defs>
+    <radialGradient id="cmbGlow" cx="50%" cy="48%" r="62%">
+      <stop offset="0" stop-color="#244f74"/>
+      <stop offset="0.55" stop-color="#15293d"/>
+      <stop offset="1" stop-color="#0f1725"/>
+    </radialGradient>
+    <linearGradient id="band" x1="94" x2="540" y1="110" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00c6ff" stop-opacity="0.2"/>
+      <stop offset="0.5" stop-color="#f7b267" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ff5ea8" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#fff6d5"/>
+      <stop offset="0.35" stop-color="#f7b267" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f7b267" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="64" y="64" width="512" height="292" rx="18" fill="url(#cmbGlow)" stroke="#8fb8d7" stroke-opacity="0.28"/>
+  <path d="M95 300 C156 238 223 330 283 243 S400 152 468 197 538 162 547 133" fill="none" stroke="#89c8eb" stroke-width="4" stroke-opacity="0.8" stroke-linecap="round"/>
+  <path d="M92 251 C153 202 213 224 268 201 S394 222 451 171 527 154 548 182" fill="none" stroke="#ffd166" stroke-width="5" stroke-opacity="0.75" stroke-linecap="round"/>
+  <path d="M96 171 C171 199 234 114 311 148 S420 268 485 232 527 232 545 287" fill="none" stroke="#ff6fae" stroke-width="3" stroke-opacity="0.56" stroke-linecap="round"/>
+  <path d="M102 129 C176 146 231 120 288 153 S412 204 466 185 521 179 546 204" fill="none" stroke="#d8ecff" stroke-width="2" stroke-opacity="0.46" stroke-linecap="round"/>
+
+  <ellipse cx="320" cy="233" rx="226" ry="88" fill="url(#band)"/>
+
+  <g>
+    <circle cx="170" cy="245" r="40" fill="url(#halo)"/>
+    <circle cx="324" cy="206" r="62" fill="url(#halo)"/>
+    <circle cx="474" cy="184" r="34" fill="url(#halo)"/>
+  </g>
+
+  <g fill="#f8fbff" opacity="0.86">
+    <circle cx="132" cy="129" r="2.4"/>
+    <circle cx="199" cy="97" r="2.1"/>
+    <circle cx="271" cy="107" r="1.8"/>
+    <circle cx="365" cy="122" r="2.2"/>
+    <circle cx="431" cy="98" r="1.9"/>
+    <circle cx="515" cy="124" r="2.3"/>
+    <circle cx="496" cy="278" r="2.2"/>
+    <circle cx="238" cy="304" r="1.9"/>
+  </g>
+
+  <g fill="none" stroke="#8fb8d7" stroke-opacity="0.22">
+    <path d="M130 95 170 245 325 207 474 184 520 124"/>
+    <path d="M170 245 239 304 325 207 407 260 474 184"/>
+    <path d="M239 304 494 278 520 124"/>
+  </g>
+</svg>

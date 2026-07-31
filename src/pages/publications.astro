@@ -224,6 +224,7 @@ const byYear = papers.reduce<Record<number, Paper[]>>((acc, p) => {
   return acc;
 }, {});
 const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
+const featuredPapers = papers.filter((paper) => paper.isFirstAuthor).slice(0, 4);
 ---
 
 <BaseLayout
@@ -237,6 +238,25 @@ const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
     <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and
     <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>.
   </p>
+
+  <section aria-label="Selected first-author papers">
+    <h2>Selected first-author papers</h2>
+    <div class="cards">
+      {featuredPapers.map((paper) => (
+        <article class="card">
+          <p class="entry-date">{paper.year}</p>
+          <h3>{paper.title}</h3>
+          <p>{paper.authors}</p>
+          <p class="pub-meta">{paper.journal ?? 'arXiv e-print'}</p>
+          <p>
+            <a href={`https://arxiv.org/abs/${paper.arxiv}`} target="_blank" rel="noreferrer">
+              Read on arXiv →
+            </a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
 
   {years.map((year) => (
     <section class="pub-year-group" aria-label={`Publications from ${year}`}>

@@ -1,11 +1,75 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteMeta } from '../../data/site';
 ---
 
-<BaseLayout title="F1 / Data Science" description="Formula 1 data science is summarised on the homepage.">
-  <h1>F1 / Data Science</h1>
+<BaseLayout
+  title="F1 and Data Science"
+  description="Formula 1 data science, physics-informed machine learning, numerical optimisation, and engineering decision support."
+>
+  <h1>Formula 1 and applied data science</h1>
   <p class="page-intro">
-    This route is kept for compatibility. My Formula 1 data science work is summarised at a high level on the
-    <a href="/">homepage</a>.
+    At Racing Bulls I develop and deploy predictive models for race-critical applications,
+    combining machine learning, numerical optimisation, and statistical inference with the
+    practical constraints of engineering workflows in Formula 1.
   </p>
+
+  <div class="cards" aria-label="Formula 1 data science areas">
+    <article class="card">
+      <h2>Physics-informed ML</h2>
+      <p>
+        I work on predictive models that combine domain knowledge with statistical learning,
+        helping engineering teams move beyond black-box forecasts toward tools that remain
+        interpretable under operational pressure.
+      </p>
+    </article>
+    <article class="card">
+      <h2>Anomaly detection and quality control</h2>
+      <p>
+        My work includes automated decisioning pipelines for regulatory compliance, component
+        quality control, and anomaly detection on high-frequency sensor and test data.
+      </p>
+    </article>
+    <article class="card">
+      <h2>Optimisation in engineering loops</h2>
+      <p>
+        I build modelling workflows that plug into real engineering processes, from feature
+        engineering and evaluation to deployment and maintenance inside time-critical environments.
+      </p>
+    </article>
+  </div>
+
+  <section class="prose">
+    <h2>Current focus</h2>
+    <p>
+      My day-to-day work spans predictive modelling across sensor, wind-tunnel, and time-series
+      data, with a particular emphasis on methods that are robust enough to support decision-making
+      under uncertainty. That includes rigorous evaluation against controlled baselines, careful
+      handling of distribution shift, and direct collaboration with engineering stakeholders who need
+      results they can trust quickly.
+    </p>
+
+    <h2>How I work</h2>
+    <p>
+      A recurring theme across my career has been translating mathematically heavy work into usable
+      systems. In Formula 1 that means owning the full lifecycle: framing the problem with domain
+      experts, building the data pipeline, training and validating models, and turning outputs into
+      tooling that fits established design and performance workflows.
+    </p>
+
+    <h2>Relevant background</h2>
+    <p>
+      Before moving into motorsport, I spent years building large-scale scientific software,
+      surrogate models, and optimisation pipelines for computational astrophysics. That background
+      is useful in F1 because the core problems are similar: sparse expensive experiments, noisy data,
+      physical constraints, and a constant need to balance model fidelity against decision speed.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For collaborations, speaking, or applied data-science discussions, reach me via
+      <a href={`mailto:${siteMeta.email}`}> email</a> or connect on
+      <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer"> LinkedIn</a>.
+    </p>
+  </section>
 </BaseLayout>

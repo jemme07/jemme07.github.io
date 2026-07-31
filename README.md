@@ -130,4 +130,5 @@ This repository includes a Pages deployment workflow in `.github/workflows/deplo
 - Set `SITE_URL` in repository variables/secrets if you want a canonical URL.
 - `astro.config.mjs` derives a project-site base path from `GITHUB_REPOSITORY` during CI.
 
-After pushing to `main`, GitHub Actions will build and deploy automatically.
+While the site is still in draft, deployment is manual only.
+Use the `Deploy Astro site to GitHub Pages` workflow from the Actions tab when you want to publish a preview.

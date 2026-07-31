@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteMeta } from '../../data/site';
 ---
 
 <BaseLayout title="About" description="Background and experience of Dr Jaime Salcido — computational physics, mathematical modelling, Formula 1 data science, and astrophysics research.">
@@ -81,6 +82,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </ul>
     <p>
       More details on the <a href="/outreach">Outreach page</a>.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      The best way to reach me is by <a href={`mailto:${siteMeta.email}`}>email</a>.
+      You can also connect via
+      <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer"> LinkedIn</a>,
+      browse publications on
+      <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer"> Google Scholar</a>,
+      or follow code and technical projects on
+      <a href={siteMeta.githubUrl} target="_blank" rel="noreferrer"> GitHub</a>.
     </p>
 
     <h2>Music</h2>
