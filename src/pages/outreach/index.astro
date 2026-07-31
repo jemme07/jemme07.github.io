@@ -1,40 +1,182 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteMeta } from '../../data/site';
 
-const outreachAreas = [
-  'Galaxy Makers: Simulation-driven public engagement and interactive web tools',
-  'Public lectures and presentations for diverse technical and general audiences',
-  'Interactive school workshops and educational activities in physics and astronomy',
-  'Immersive visualizations and virtual reality (VR) fly-through experiences of the cosmic web',
-  'Policy-facing science communication, including engagements with the UK Parliament',
-  'Media engagement and public-facing science communication',
+const exhibitionVenues = [
+  {
+    name: 'Royal Society Summer Science Exhibition',
+    detail: 'Exhibition development and public-facing simulation storytelling for one of the UK’s highest-profile science engagement forums.',
+  },
+  {
+    name: 'London Science Museum',
+    detail: 'Interactive cosmology content designed for broad public audiences in a museum setting.',
+  },
+  {
+    name: 'STFC Daresbury Laboratory Open Week',
+    detail: 'Hands-on demonstrations connecting supercomputing, simulations, and astrophysical discovery.',
+  },
+  {
+    name: 'New Scientist Live',
+    detail: 'Large-scale public engagement around galaxy formation, cosmic structure, and the role of computation in modern astronomy.',
+  },
+  {
+    name: 'Leiden Old Observatory and festival installations',
+    detail: 'Exhibition and event-based formats spanning heritage venues and public-facing science festivals, including Crawick Multiverse and Lumiere-linked activities.',
+  },
+  {
+    name: 'Policy and civic venues',
+    detail: 'Science communication in institutional settings, including engagement at the House of Commons.',
+  },
+];
+
+const engagementModes = [
+  'Public lectures for both specialist and general audiences',
+  'Interactive school workshops in physics, astronomy, and cosmology',
+  'Online workshops and web-based explainers linked to simulation research',
+  'Media-facing communication, including interview and video formats',
+  'Open public discussions such as AMAs and live event conversations',
 ];
 ---
 
 <BaseLayout
   title="Outreach"
-  description="Outreach and scientific storytelling connecting frontier cosmology simulations to public understanding."
+  description="Public engagement work connecting cosmological simulations, galaxy formation, and foundational astrophysics to broad audiences through exhibitions, talks, and interactive experiences."
 >
-  <h1>Outreach</h1>
-  <p class="page-intro">
-    Science communication and public engagement are integral to my scientific work. The same hydrodynamical 
-    simulations used for precision cosmology can be leveraged to teach, communicate, and build physical intuition.
-  </p>
-
-  <section class="highlights" aria-label="Galaxy Makers highlight">
-    <p>
-      <strong>Galaxy Makers</strong> is a flagship outreach project built around interactive, simulation-led
-      exploration of the Universe.
+  <article class="prose prose-wide">
+    <p class="section-kicker">Public engagement</p>
+    <h1>Outreach</h1>
+    <p class="page-intro">
+      Science communication is not separate from my research practice. The same simulations used to study
+      galaxy formation, black-hole growth, and cosmological structure can also be used to build intuition,
+      make abstract physics tangible, and give non-specialist audiences a concrete sense of how modern
+      astrophysics is actually done.
     </p>
-    <p>
-      <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Visit Galaxy Makers</a>
+    <p class="page-intro">
+      I have taken on leadership and development roles in public engagement projects spanning exhibitions,
+      museum installations, schools activity, public talks, policy-facing events, and online explainers.
+      A recurring theme across this work is to treat simulation not just as a visual asset, but as the core
+      scientific object: something audiences can interrogate, manipulate, and reason about for themselves.
     </p>
-  </section>
 
-  <h2>Current outreach areas</h2>
-  <ul>
-    {outreachAreas.map((item) => (
-      <li>{item}</li>
-    ))}
-  </ul>
+    <section class="section-index" aria-label="Outreach index">
+      <p class="section-kicker">On this page</p>
+      <div class="topic-pills">
+        <a href="#galaxy-makers">Galaxy Makers</a>
+        <a href="#exhibitions">Exhibitions and installations</a>
+        <a href="#talks-media">Talks and media</a>
+        <a href="#schools-community">Schools and community</a>
+        <a href="#future-directions">Future directions</a>
+      </div>
+    </section>
+
+    <article id="galaxy-makers" class="research-section">
+      <p class="section-kicker">Flagship project</p>
+      <h2>Galaxy Makers</h2>
+      <p>
+        <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Galaxy Makers</a>
+        is the clearest example of the kind of outreach I value most: ambitious, interactive, and tightly
+        coupled to real research. Built around cosmological simulations and galaxy-formation physics, the
+        project invites participants to move beyond passive viewing and instead engage directly with the
+        logic of computational astrophysics.
+      </p>
+      <p>
+        The exhibit combines several complementary modes of engagement: a galaxy-building activity that turns
+        the components of galaxies into something physically legible; a virtual-reality tour through the
+        <em>EAGLE</em> simulation that places visitors inside a model universe evolving across cosmic time;
+        and a “create a universe” interface in which participants vary physical assumptions and see how those
+        changes propagate into the resulting galaxy population. That structure matters. It shows not just what
+        astronomers know, but how we test ideas, reject bad assumptions, and use simulations as laboratories
+        for problems that cannot be reproduced experimentally.
+      </p>
+      <p>
+        This is the model I return to across other outreach work: use the strongest available science,
+        preserve the causal structure of the problem, and make the audience active participants in the act of
+        explanation rather than spectators of a finished result.
+      </p>
+      <p><a href="https://www.galaxymakers.org/about.php" target="_blank" rel="noreferrer">More about the Galaxy Makers exhibition →</a></p>
+    </article>
+
+    <article id="exhibitions" class="research-section">
+      <p class="section-kicker">Public-facing programmes</p>
+      <h2>Exhibitions and installations</h2>
+      <p>
+        My outreach work has included developing exhibitions and public-engagement experiences for major
+        science venues and large public events. These formats are demanding in a useful way: they require
+        scientific precision, visual clarity, and an experience design that works for audiences with very
+        different backgrounds, ages, and amounts of time.
+      </p>
+      <div class="entry-list" role="list">
+        {exhibitionVenues.map((venue) => (
+          <article class="entry-card" role="listitem">
+            <h3>{venue.name}</h3>
+            <p>{venue.detail}</p>
+          </article>
+        ))}
+      </div>
+    </article>
+
+    <article id="talks-media" class="research-section">
+      <p class="section-kicker">Communication formats</p>
+      <h2>Talks, media, and broader public engagement</h2>
+      <p>
+        Alongside exhibition work, I regularly contribute to formats that rely more directly on narrative and
+        discussion: public talks, live presentations, online workshops, interviews, and other media-facing
+        appearances. These settings call for a different skill set from museum or installation work. The aim is
+        less to build a self-guided environment and more to compress difficult ideas into a form that remains
+        accurate under time pressure while still inviting curiosity and questions.
+      </p>
+      <p>
+        That has included engagement across broad-audience science media, open online discussions such as AMAs,
+        and institutional settings where the goal is to connect frontier astrophysics with wider public and civic
+        conversations. I treat these as extensions of the same underlying problem: how to communicate uncertainty,
+        scale, modelling assumptions, and physical mechanism without flattening the science into slogans.
+      </p>
+      <ul>
+        {engagementModes.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </article>
+
+    <article id="schools-community" class="research-section">
+      <p class="section-kicker">Education and access</p>
+      <h2>Schools and community-facing work</h2>
+      <p>
+        School workshops and community events remain an important part of this programme. They create space for a
+        slower, more dialogic kind of engagement in which students and families can ask basic but fundamental
+        questions: what a galaxy is, why dark matter matters, how simulations differ from observations, and why
+        supercomputers are now central to astrophysics. These sessions are often where the value of clarity is
+        tested most directly. If the core structure of the science is not understandable there, it usually means
+        the explanation still needs work.
+      </p>
+      <p>
+        I want this part of the work to be genuinely educational rather than merely inspirational. The goal is
+        not only to convey excitement, but to give audiences a more durable conceptual framework for thinking
+        about evidence, models, uncertainty, and the physical scales involved in cosmology.
+      </p>
+    </article>
+
+    <article id="future-directions" class="research-section">
+      <p class="section-kicker">Developing themes</p>
+      <h2>Future directions: from galaxy formation to cosmic fine-tuning</h2>
+      <p>
+        I am also interested in extending this outreach work toward more foundational questions, especially the
+        fine-tuning of the Universe for life, the role of dark energy in shaping cosmic structure, and how ideas
+        about habitability and the multiverse can be communicated responsibly to public audiences. These themes are
+        compelling because they connect front-line simulation work to questions people already ask spontaneously:
+        why the Universe has the structure it does, whether it could have been different, and what conditions are
+        required for observers like us to exist at all.
+      </p>
+      <p>
+        That is an area I see as a developing direction rather than a completed outreach programme. The challenge
+        is to present those questions with enough conceptual ambition to be interesting, while keeping the
+        underlying science and its uncertainties fully intact.
+      </p>
+
+      <p>
+        If you would like to discuss an exhibition, workshop, talk, or public-engagement collaboration, the best
+        way to reach me is by <a href={`mailto:${siteMeta.email}`}>email</a>.
+      </p>
+    </article>
+  </article>
 </BaseLayout>
