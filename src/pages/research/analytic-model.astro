@@ -4,25 +4,114 @@ import PlotlyAnalyticEmbed from '../../components/PlotlyAnalyticEmbed.astro';
 ---
 
 <BaseLayout
-  title="Analytic Model"
-  description="Interactive analytic galaxy-formation model based on Salcido, Bower and Theuns (2020)."
+  title="The Universe on a Piece of Paper"
+  description="Analytic galaxy-formation model and interactive plots exploring halo growth, feedback, stellar masses, and the cosmic star-formation history."
 >
   <article class="prose prose-wide">
+    <p class="section-kicker">Interactive research tools</p>
     <h1>The Universe on a Piece of Paper</h1>
     <p class="page-intro">
-      This interactive tool implements the galaxy-formation model described in: 
-      <a href="https://arxiv.org/abs/1908.00552" target="_blank" rel="noreferrer">
-        How feedback shapes galaxies: an analytic model
-      </a> (Salcido, Bower &amp; Theuns 2020). 
-      It is designed to build physical intuition by allowing users to manipulate key physical parameters and 
-      observe the response of galaxy scaling relations.
-    </p>
-    <p>
-      The objective is to complement full cosmological simulations by exposing dominant physical dependencies 
-      in a computationally lightweight framework that runs in real time.
+      Galaxy formation is usually studied with simulations whose complexity makes it difficult to see
+      which physical ingredient is controlling which observable. Here we take the opposite route:
+      an analytic model that keeps the cosmology explicit, compresses the baryonic physics into a
+      small number of efficiency parameters, and asks how far that simplification can go
+      (<a href="https://doi.org/10.1093/mnras/stz3156" target="_blank" rel="noreferrer">
+        Salcido, Bower &amp; Theuns 2020, MNRAS 491, 5083
+      </a>).
     </p>
 
-    <h2>Interactive model</h2>
+    <section class="research-section" aria-labelledby="analytic-model-heading">
+      <p class="section-kicker">Accessible modelling</p>
+      <h2 id="analytic-model-heading">Reducing galaxy formation to its controlling structure</h2>
+      <p>
+        The starting point is the observation that two parts of the problem are conceptually
+        distinct. Halo growth is largely set by cosmology and the dark-matter power spectrum,
+        while the stellar content of galaxies is controlled by how efficiently those haloes turn
+        infalling baryons into stars. We wrote the model to isolate that split cleanly: the
+        cosmological background determines the abundance and growth of haloes, and the astrophysics
+        enters through an effective star-formation efficiency.
+      </p>
+      <p>
+        In the simplest version, that efficiency is a double power law in halo mass, peaking near
+        Milky-Way-scale haloes at roughly 10<sup>12</sup> M<sub>☉</sub>. Below that scale,
+        stellar feedback removes gas efficiently and suppresses star formation. Above it, cooling
+        becomes less effective and black-hole feedback increasingly regulates the gas supply. That
+        single transition already encodes the two regimes that dominate much of galaxy formation:
+        a stellar-feedback-regulated stage at low masses and a black-hole-regulated stage at high
+        masses.
+      </p>
+      <p>
+        What makes the model useful is that this stripped-down picture still reproduces several of
+        the main observables simultaneously. It gives the broad form of the stellar-to-halo mass
+        relation, the galaxy stellar mass function, the specific star-formation rates of galaxies,
+        and the shape of the cosmic star-formation-rate density. It also explains the origin of the
+        knee in the stellar mass function: the high-mass cut-off is not an arbitrary fitting feature,
+        but the visible signature of star formation shutting down once massive haloes cross into the
+        black-hole-feedback regime.
+      </p>
+      <p>
+        The model is also revealing when it fails. A time-independent efficiency tied only to halo
+        mass reproduces the evolution of the galaxy stellar mass function surprisingly well out to
+        about redshift z ≈ 4, but then underpredicts the abundance of the earliest galaxies. That
+        points to the missing ingredient: the relevant threshold is not just halo mass, but the depth
+        of the potential well as it evolves with time.
+      </p>
+      <p>
+        We therefore extended the framework by letting the efficiency depend on virial temperature
+        rather than halo mass alone, still within the same analytic structure. That variant gives a
+        more physical description of the transition where stellar outflows stop escaping, gas builds
+        up in the halo, and rapid black-hole growth begins. It improves the high-redshift galaxy
+        counts, while also showing that the intermediate-redshift evolution is then too fast. The
+        value of the model lies precisely there: not in replacing simulations, but in exposing which
+        part of the physics is carrying the explanatory weight, and where a richer description is
+        genuinely needed.
+      </p>
+    </section>
+
+    <section class="research-section" aria-labelledby="interactive-model-heading">
+      <p class="section-kicker">Interactive plots</p>
+      <h2 id="interactive-model-heading">From physical assumptions to coupled observables</h2>
+      <p>
+        The browser implementation below uses the same logic as the analytic model. The free
+        parameters control the normalisation and slopes of the efficiency law, the characteristic
+        transition scale, and the cosmological timing. From that single parameter set, the model
+        predicts five linked outputs: the efficiency curve itself, the halo mass function, the
+        stellar mass function, the specific star-formation rate, and the cosmic star-formation
+        history.
+      </p>
+      <p>
+        The important point is that these are not independent panels. When one parameter changes,
+        the consequences propagate through the whole system. Steeper suppression at low masses
+        changes the abundance of faint galaxies and reshapes the rise and fall of the cosmic star-
+        formation history. Stronger high-mass suppression changes where the stellar mass function
+        bends and how quickly massive galaxies stop growing. Shifting the transition scale moves the
+        point at which the model hands over from stellar-feedback regulation to black-hole regulation.
+      </p>
+    </section>
+
     <PlotlyAnalyticEmbed />
+
+    <section class="research-section" aria-labelledby="reading-plots-heading">
+      <p class="section-kicker">Interpretation</p>
+      <h2 id="reading-plots-heading">What the interactive version is for</h2>
+      <p>
+        This is not meant as a polished emulator or a replacement for full simulation work. Its role
+        is interpretive. By keeping the equations explicit, the model makes it possible to see why a
+        given observable responds the way it does, and which combinations of assumptions can or cannot
+        reproduce the structure seen in the data.
+      </p>
+      <p>
+        That is why the page sits alongside the rest of the research programme rather than outside it.
+        Full hydrodynamical simulations remain essential, but analytic models do something different:
+        they expose the governing logic. Used together, the two approaches make it easier to decide
+        whether a tension is telling us about cosmology, feedback, a broken physical assumption, or
+        simply the need for a more time-dependent description of galaxy growth.
+      </p>
+      <p>
+        In that sense, the model is a compact laboratory for galaxy formation. It reduces a large
+        theoretical system to the handful of levers that matter most, and makes the connection between
+        physical mechanism and observable consequence inspectable in real time.
+      </p>
+    </section>
   </article>
 </BaseLayout>
