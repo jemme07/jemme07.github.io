@@ -790,6 +790,30 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
+.f1-hero-figure {
+  margin: 1.5rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.f1-hero-figure img {
+  width: 100%;
+  aspect-ratio: 2053 / 775;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  background: #000;
+}
+
+.f1-hero-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .simulator-badge {
   display: inline-block;
   font-family: var(--font-sans);
