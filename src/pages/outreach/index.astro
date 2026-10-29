@@ -39,7 +39,6 @@ const engagementModes = [
 
 interface MediaStory {
   outlet: string;
-  badgeClass?: string;
   title: string;
   date: string;
   description: string;
@@ -50,7 +49,6 @@ interface MediaStory {
 const mediaStories: MediaStory[] = [
   {
     outlet: 'Forbes',
-    badgeClass: 'badge-forbes',
     title: "Aliens In The Multiverse? Here's Why Dark Energy Doesn't Tell You Anything",
     date: 'May 2018',
     description:
@@ -60,7 +58,6 @@ const mediaStories: MediaStory[] = [
   },
   {
     outlet: 'The Conversation',
-    badgeClass: 'badge-conversation',
     title: 'Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer',
     date: 'October 2026',
     description:
@@ -70,7 +67,6 @@ const mediaStories: MediaStory[] = [
   },
   {
     outlet: 'NBC News',
-    badgeClass: 'badge-nbc',
     title: 'Could alien life exist in parallel universes? New supercomputer studies take a look',
     date: 'May 2018',
     description:
@@ -80,7 +76,6 @@ const mediaStories: MediaStory[] = [
   },
   {
     outlet: 'Astronomy Magazine',
-    badgeClass: 'badge-astronomy',
     title: 'Watch the universe evolve in the deepest simulation ever',
     date: 'October 2023',
     description:
@@ -90,7 +85,6 @@ const mediaStories: MediaStory[] = [
   },
   {
     outlet: 'SciTechDaily',
-    badgeClass: 'badge-scitech',
     title: 'Scientists Simulated the Universe – And Discovered the Milky Way May Be One of the Best Places for Life',
     date: 'October 2026',
     description:
@@ -100,7 +94,6 @@ const mediaStories: MediaStory[] = [
   },
   {
     outlet: 'The Conversation',
-    badgeClass: 'badge-conversation',
     title: 'We discovered that life may be billions of times more common in the multiverse',
     date: 'June 2018',
     description:
@@ -196,23 +189,13 @@ const mediaStories: MediaStory[] = [
         </div>
       </div>
 
-      <div class="press-badges-row" aria-label="Featured publication outlets">
-        <span class="press-badge badge-forbes">Forbes</span>
-        <span class="press-badge badge-nbc">NBC News</span>
-        <span class="press-badge badge-conversation">The Conversation</span>
-        <span class="press-badge badge-astronomy">Astronomy Magazine</span>
-        <span class="press-badge badge-scitech">SciTechDaily</span>
-      </div>
-
       <div class="media-grid" role="list">
         {mediaStories.map((story) => (
           <article class="media-card" role="listitem">
             <img class="media-card-img" src={story.image} alt={story.title} loading="lazy" />
             <div class="media-card-body">
               <div class="media-card-header">
-                <span class={story.badgeClass ? `press-badge ${story.badgeClass}` : 'media-outlet'}>
-                  {story.outlet}
-                </span>
+                <span class="media-outlet">{story.outlet}</span>
                 <span class="media-date">{story.date}</span>
               </div>
               <h3 class="media-title">

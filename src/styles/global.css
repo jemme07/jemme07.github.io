@@ -616,61 +616,6 @@ button:focus-visible {
   font-weight: 600;
 }
 
-.press-badges-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  align-items: center;
-  margin: 0.9rem 0 1.4rem;
-}
-
-.press-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.28rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--text);
-  text-decoration: none;
-  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
-}
-
-.press-badge:hover {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--bg-elevated) 80%, var(--accent));
-  transform: translateY(-1px);
-}
-
-.press-badge.badge-forbes {
-  border-color: color-mix(in srgb, #c89d3c 60%, var(--line));
-  color: #c89d3c;
-}
-
-.press-badge.badge-nbc {
-  border-color: color-mix(in srgb, #0085ca 60%, var(--line));
-  color: #0085ca;
-}
-
-.press-badge.badge-conversation {
-  border-color: color-mix(in srgb, #d9381e 60%, var(--line));
-  color: #d9381e;
-}
-
-.press-badge.badge-astronomy {
-  border-color: color-mix(in srgb, #00b4d8 60%, var(--line));
-  color: #00b4d8;
-}
-
-.press-badge.badge-scitech {
-  border-color: color-mix(in srgb, #2ec4b6 60%, var(--line));
-  color: #2ec4b6;
-}
-
 .media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
