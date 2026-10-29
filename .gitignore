@@ -3,7 +3,8 @@ dist/
 # generated types
 .astro/
 
-dev/CV*
+# dev folder (local resources and scratch)
+dev/
 
 # dependencies
 node_modules/
