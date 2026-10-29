@@ -582,23 +582,131 @@ button:focus-visible {
   text-underline-offset: 0.18em;
 }
 
+.media-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 1.8rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.media-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.media-stat-number {
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--focus);
+}
+
+.media-stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.press-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 0.9rem 0 1.4rem;
+}
+
+.press-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.press-badge:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--bg-elevated) 80%, var(--accent));
+  transform: translateY(-1px);
+}
+
+.press-badge.badge-forbes {
+  border-color: color-mix(in srgb, #c89d3c 60%, var(--line));
+  color: #c89d3c;
+}
+
+.press-badge.badge-nbc {
+  border-color: color-mix(in srgb, #0085ca 60%, var(--line));
+  color: #0085ca;
+}
+
+.press-badge.badge-conversation {
+  border-color: color-mix(in srgb, #d9381e 60%, var(--line));
+  color: #d9381e;
+}
+
+.press-badge.badge-astronomy {
+  border-color: color-mix(in srgb, #00b4d8 60%, var(--line));
+  color: #00b4d8;
+}
+
+.press-badge.badge-scitech {
+  border-color: color-mix(in srgb, #2ec4b6 60%, var(--line));
+  color: #2ec4b6;
+}
+
 .media-grid {
   display: grid;
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.4rem;
   margin-top: 1.4rem;
 }
 
 .media-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.15rem 1.35rem;
   background: var(--bg-elevated);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .media-card:hover {
   border-color: var(--accent);
   box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.media-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+  background: #0d1522;
+}
+
+.media-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.25rem 1.25rem;
 }
 
 .media-card-header {
@@ -626,9 +734,9 @@ button:focus-visible {
 }
 
 .media-title {
-  margin: 0 0 0.45rem;
-  font-size: 1.12rem;
-  line-height: 1.4;
+  margin: 0 0 0.55rem;
+  font-size: 1.1rem;
+  line-height: 1.38;
 }
 
 .media-title a {
@@ -643,10 +751,11 @@ button:focus-visible {
 }
 
 .media-desc {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: color-mix(in srgb, var(--text) 88%, var(--muted));
   line-height: 1.55;
-  margin: 0 0 0.85rem;
+  margin: 0 0 1rem;
+  flex: 1;
 }
 
 .media-footer {

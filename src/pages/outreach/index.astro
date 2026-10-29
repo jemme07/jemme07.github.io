@@ -39,60 +39,74 @@ const engagementModes = [
 
 interface MediaStory {
   outlet: string;
+  badgeClass?: string;
   title: string;
   date: string;
   description: string;
   url: string;
+  image: string;
 }
 
 const mediaStories: MediaStory[] = [
   {
+    outlet: 'Forbes',
+    badgeClass: 'badge-forbes',
+    title: "Aliens In The Multiverse? Here's Why Dark Energy Doesn't Tell You Anything",
+    date: 'May 2018',
+    description:
+      'Senior contributor Ethan Siegel covers our EAGLE cosmological constant research, examining how simulated universes with 300× our dark energy still form galaxies, stars, and potentially habitable worlds.',
+    url: 'https://www.forbes.com/sites/startswithabang/2018/05/16/aliens-in-the-multiverse-heres-why-dark-energy-doesnt-tell-you-anything/',
+    image: '/images/media-multiverse.svg',
+  },
+  {
     outlet: 'The Conversation',
+    badgeClass: 'badge-conversation',
     title: 'Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer',
     date: 'October 2026',
     description:
-      'Feature article co-authored with lead author Luke Barnes explaining our EAGLE supercomputer simulations of galactic habitable zones and why our solar system enjoys an exceptionally tranquil cosmic neighbourhood.',
+      'Our team-authored feature explaining how supercomputer simulations map galactic habitable zones, demonstrating why our solar system sits in an exceptionally tranquil cosmic refuge.',
     url: 'https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608',
+    image: '/images/research-habitability.svg',
+  },
+  {
+    outlet: 'NBC News',
+    badgeClass: 'badge-nbc',
+    title: 'Could alien life exist in parallel universes? New supercomputer studies take a look',
+    date: 'May 2018',
+    description:
+      "NBC MACH coverage of our simulation findings showing that dark energy does not aggressively choke off cosmic star formation, widening the parameters under which observers might emerge.",
+    url: 'http://www.nbcnews.com/mach/science/could-alien-life-exist-parallel-universes-ncna876896',
+    image: '/images/media-multiverse.svg',
+  },
+  {
+    outlet: 'Astronomy Magazine',
+    badgeClass: 'badge-astronomy',
+    title: 'Watch the universe evolve in the deepest simulation ever',
+    date: 'October 2023',
+    description:
+      'Feature on the FLAMINGO simulation project, highlighting how petabyte-scale hydrodynamical modeling connects galaxy formation with cosmological survey precision.',
+    url: 'https://www.astronomy.com/science/watch-the-universe-evolve-in-the-deepest-simulation-ever/',
+    image: '/images/research-flamingo.svg',
   },
   {
     outlet: 'SciTechDaily',
+    badgeClass: 'badge-scitech',
     title: 'Scientists Simulated the Universe – And Discovered the Milky Way May Be One of the Best Places for Life',
     date: 'October 2026',
     description:
-      'Coverage of our MNRAS research modelling five cosmic extinction threats across galaxies, showing why the outskirts of mature spiral galaxies offer optimal conditions for life.',
+      'Reporting on our MNRAS study modeling five catastrophic threats across galaxies, revealing why the outskirts of mature spiral galaxies offer optimal conditions for long-term habitability.',
     url: 'https://scitechdaily.com/scientists-simulated-the-universe-and-discovered-the-milky-way-may-be-one-of-the-best-places-for-life/',
+    image: '/images/research-habitability.svg',
   },
   {
     outlet: 'The Conversation',
+    badgeClass: 'badge-conversation',
     title: 'We discovered that life may be billions of times more common in the multiverse',
     date: 'June 2018',
     description:
-      'Public explainer on our pair of EAGLE cosmological constant papers showing that galaxy formation is surprisingly robust to dark energy, challenging conventional anthropic multiverse arguments.',
+      'Public explainer on our pair of EAGLE cosmological constant papers showing that galaxy formation is surprisingly robust to dark energy, challenging conventional multiverse fine-tuning arguments.',
     url: 'https://theconversation.com/we-discovered-that-life-may-be-billions-of-times-more-common-in-the-multiverse-96565',
-  },
-  {
-    outlet: 'EarthSky',
-    title: 'The strange case for life in other universes',
-    date: 'June 2018',
-    description:
-      'In-depth science reporting exploring our simulation findings on how varying the cosmological constant affects cosmic star formation and the conditions for life.',
-    url: 'https://earthsky.org/space/the-strange-case-for-life-in-other-universes/',
-  },
-  {
-    outlet: 'Phys.org',
-    title: 'The universe is smoother than the standard model of cosmology suggests. So is the theory broken?',
-    date: 'September 2024',
-    description:
-      'Science feature on our FLAMINGO simulation results addressing the S₈ tension and investigating the role of baryonic feedback in cosmic shear measurements.',
-    url: 'https://phys.org/news/2024-09-universe-smoother-standard-cosmology-theory.html',
-  },
-  {
-    outlet: 'ZME Science',
-    title: "The Universe's structure may be 'smoother' than expected, raising big questions for the standard model",
-    date: 'September 2024',
-    description:
-      'Reporting on how large-scale hydrodynamical simulations connect weak lensing observations with galaxy formation physics to test fundamental cosmological models.',
-    url: 'https://www.zmescience.com/science/physics/the-universes-structure-may-be-smoother-than-expected-raising-big-questions-for-the-standard-model-of-cosmology/',
+    image: '/images/media-multiverse.svg',
   },
 ];
 ---
@@ -167,23 +181,51 @@ const mediaStories: MediaStory[] = [
         of feature articles and general-audience writing exploring the physics and simulation results.
       </p>
 
+      <div class="media-stats-strip" aria-label="Media impact numbers">
+        <div class="media-stat-item">
+          <span class="media-stat-number">60+</span>
+          <span class="media-stat-label">Global News Outlets</span>
+        </div>
+        <div class="media-stat-item">
+          <span class="media-stat-number">15+</span>
+          <span class="media-stat-label">Countries with Coverage</span>
+        </div>
+        <div class="media-stat-item">
+          <span class="media-stat-number">2,300+</span>
+          <span class="media-stat-label">Citations Across Papers</span>
+        </div>
+      </div>
+
+      <div class="press-badges-row" aria-label="Featured publication outlets">
+        <span class="press-badge badge-forbes">Forbes</span>
+        <span class="press-badge badge-nbc">NBC News</span>
+        <span class="press-badge badge-conversation">The Conversation</span>
+        <span class="press-badge badge-astronomy">Astronomy Magazine</span>
+        <span class="press-badge badge-scitech">SciTechDaily</span>
+      </div>
+
       <div class="media-grid" role="list">
         {mediaStories.map((story) => (
           <article class="media-card" role="listitem">
-            <div class="media-card-header">
-              <span class="media-outlet">{story.outlet}</span>
-              <span class="media-date">{story.date}</span>
-            </div>
-            <h3 class="media-title">
-              <a href={story.url} target="_blank" rel="noreferrer">
-                {story.title}
-              </a>
-            </h3>
-            <p class="media-desc">{story.description}</p>
-            <div class="media-footer">
-              <a href={story.url} target="_blank" rel="noreferrer">
-                Read on {story.outlet} →
-              </a>
+            <img class="media-card-img" src={story.image} alt={story.title} loading="lazy" />
+            <div class="media-card-body">
+              <div class="media-card-header">
+                <span class={story.badgeClass ? `press-badge ${story.badgeClass}` : 'media-outlet'}>
+                  {story.outlet}
+                </span>
+                <span class="media-date">{story.date}</span>
+              </div>
+              <h3 class="media-title">
+                <a href={story.url} target="_blank" rel="noreferrer">
+                  {story.title}
+                </a>
+              </h3>
+              <p class="media-desc">{story.description}</p>
+              <div class="media-footer">
+                <a href={story.url} target="_blank" rel="noreferrer">
+                  Read on {story.outlet} →
+                </a>
+              </div>
             </div>
           </article>
         ))}

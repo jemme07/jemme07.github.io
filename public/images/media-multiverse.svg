@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Multiverse and Dark Energy Simulation Illustration</title>
+  <desc id="desc">Stylized bubble universes and cosmic web filaments illustrating the EAGLE cosmological constant multiverse study.</desc>
+  <rect width="640" height="360" fill="#0b111e"/>
+
+  <defs>
+    <radialGradient id="u1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff7b00" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#9d0208" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0b111e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="u2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f6ff" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#03045e" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0b111e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="u3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b5179e" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#7209b7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0b111e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="filament" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f6ff" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#ff007f" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ffb703" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cosmic web background filaments -->
+  <g fill="none" stroke-linecap="round" stroke-opacity="0.4">
+    <path d="M 40,180 Q 180,60 320,170 T 600,120" stroke="url(#filament)" stroke-width="2"/>
+    <path d="M 120,320 Q 260,200 380,240 T 580,290" stroke="url(#filament)" stroke-width="1.8"/>
+    <path d="M 220,40 Q 300,180 320,320" stroke="#48cae4" stroke-width="1.2" stroke-opacity="0.3"/>
+    <path d="M 420,30 Q 360,190 460,330" stroke="#f72585" stroke-width="1.2" stroke-opacity="0.3"/>
+  </g>
+
+  <!-- Bubble Universes (Multiverse domains) -->
+  <circle cx="210" cy="160" r="110" fill="url(#u1)"/>
+  <circle cx="430" cy="180" r="125" fill="url(#u2)"/>
+  <circle cx="320" cy="230" r="95" fill="url(#u3)"/>
+
+  <!-- Bubble Universe Outlines -->
+  <circle cx="210" cy="160" r="110" fill="none" stroke="#ffb703" stroke-width="1.5" stroke-dasharray="4 6" stroke-opacity="0.6"/>
+  <circle cx="430" cy="180" r="125" fill="none" stroke="#00f6ff" stroke-width="1.5" stroke-dasharray="6 4" stroke-opacity="0.7"/>
+  <circle cx="320" cy="230" r="95" fill="none" stroke="#f72585" stroke-width="1.5" stroke-dasharray="3 5" stroke-opacity="0.5"/>
+
+  <!-- Field Stars -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="95" cy="80" r="1.5"/>
+    <circle cx="160" cy="45" r="1.8"/>
+    <circle cx="270" cy="75" r="1.2"/>
+    <circle cx="390" cy="55" r="2.2"/>
+    <circle cx="520" cy="70" r="1.6"/>
+    <circle cx="560" cy="210" r="1.4"/>
+    <circle cx="80" cy="270" r="2"/>
+    <circle cx="180" cy="310" r="1.5"/>
+    <circle cx="490" cy="315" r="1.9"/>
+  </g>
+
+  <!-- Headline Badge Overlay -->
+  <g transform="translate(30, 30)">
+    <rect width="210" height="28" rx="6" fill="#0d1522" fill-opacity="0.85" stroke="#334766" stroke-width="1"/>
+    <text x="12" y="18" fill="#ffd166" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5">EAGLE Multiverse Simulation</text>
+  </g>
+</svg>
