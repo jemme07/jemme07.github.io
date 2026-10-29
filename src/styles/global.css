@@ -797,9 +797,13 @@ button:focus-visible {
   gap: 0.5rem;
 }
 
+.f1-hero-figure.f1-top-banner {
+  margin: 0 0 2rem;
+}
+
 .f1-hero-figure img {
   width: 100%;
-  aspect-ratio: 2053 / 775;
+  aspect-ratio: 2053 / 870;
   object-fit: cover;
   border-radius: var(--radius);
   border: 1px solid var(--line);
