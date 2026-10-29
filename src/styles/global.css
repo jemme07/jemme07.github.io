@@ -732,6 +732,64 @@ button:focus-visible {
   box-shadow: var(--shadow-soft);
 }
 
+.exhibit-feature {
+  display: grid;
+  grid-template-columns: minmax(14rem, 24rem) 1fr;
+  gap: 1.6rem;
+  margin: 1.6rem 0 1.8rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .exhibit-feature {
+    grid-template-columns: 1fr;
+  }
+}
+
+.exhibit-photo-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.exhibit-photo-figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.exhibit-photo-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.exhibit-feature-copy h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+  color: var(--text-bright);
+}
+
+.exhibit-feature-copy p {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--text) 90%, var(--muted));
+}
+
+.exhibit-feature-copy p:last-child {
+  margin-bottom: 0;
+}
+
 .simulator-badge {
   display: inline-block;
   font-family: var(--font-sans);
