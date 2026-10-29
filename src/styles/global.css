@@ -652,23 +652,21 @@ button:focus-visible {
 .media-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.6rem;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
 }
 
-.media-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+.media-footer a {
+  font-weight: 700;
   color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 600;
+  text-decoration: none;
+}
+
+.media-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .card,

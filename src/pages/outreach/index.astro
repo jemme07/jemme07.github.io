@@ -43,8 +43,6 @@ interface MediaStory {
   date: string;
   description: string;
   url: string;
-  altmetricUrl?: string;
-  badge?: string;
 }
 
 const mediaStories: MediaStory[] = [
@@ -55,48 +53,46 @@ const mediaStories: MediaStory[] = [
     description:
       'Feature article co-authored with lead author Luke Barnes explaining our EAGLE supercomputer simulations of galactic habitable zones and why our solar system enjoys an exceptionally tranquil cosmic neighbourhood.',
     url: 'https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608',
-    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/205841830/news',
-    badge: 'Top 5% Altmetric attention · 17+ news outlets',
   },
   {
-    outlet: 'Forbes',
-    title: 'Supercomputers test the multiverse: could life exist if the laws of physics were different?',
-    date: 'May 2018',
+    outlet: 'SciTechDaily',
+    title: 'Scientists Simulated the Universe – And Discovered the Milky Way May Be One of the Best Places for Life',
+    date: 'October 2026',
     description:
-      'Global coverage of our pair of EAGLE cosmological constant papers showing that galaxy formation is surprisingly robust to dark energy, challenging naive anthropic multiverse arguments.',
-    url: 'https://oxfordjournals.altmetric.com/details/32348246/news',
-    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/32348246/news',
-    badge: 'Top 5% Altmetric attention · 48+ news outlets',
+      'Coverage of our MNRAS research modelling five cosmic extinction threats across galaxies, showing why the outskirts of mature spiral galaxies offer optimal conditions for life.',
+    url: 'https://scitechdaily.com/scientists-simulated-the-universe-and-discovered-the-milky-way-may-be-one-of-the-best-places-for-life/',
   },
   {
-    outlet: 'Wired UK',
-    title: 'Listening to the heavens: gravitational waves from supermassive black hole mergers',
-    date: 'November 2016',
+    outlet: 'The Conversation',
+    title: 'We discovered that life may be billions of times more common in the multiverse',
+    date: 'June 2018',
     description:
-      'Feature on our EAGLE simulation predictions for low-frequency gravitational waves from merging binary supermassive black holes detectable by LISA-class space interferometers.',
-    url: 'https://oxfordjournals.altmetric.com/details/5039645/news',
-    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/5039645/news',
-    badge: 'Top 5% Altmetric attention · 11+ news outlets',
+      'Public explainer on our pair of EAGLE cosmological constant papers showing that galaxy formation is surprisingly robust to dark energy, challenging conventional anthropic multiverse arguments.',
+    url: 'https://theconversation.com/we-discovered-that-life-may-be-billions-of-times-more-common-in-the-multiverse-96565',
   },
   {
-    outlet: 'Big Think & Phys.org',
-    title: 'FLAMINGO: Mapping the universe with the largest hydrodynamical simulations ever created',
-    date: 'October 2023',
+    outlet: 'EarthSky',
+    title: 'The strange case for life in other universes',
+    date: 'June 2018',
     description:
-      'International science reporting on the FLAMINGO project, connecting galaxy formation physics with cosmological survey precision to address the S₈ tension.',
-    url: 'https://oxfordjournals.altmetric.com/details/149725730/news',
-    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/149725730/news',
-    badge: 'Top 5% Altmetric attention · 59+ news outlets',
+      'In-depth science reporting exploring our simulation findings on how varying the cosmological constant affects cosmic star formation and the conditions for life.',
+    url: 'https://earthsky.org/space/the-strange-case-for-life-in-other-universes/',
   },
   {
-    outlet: 'NBC News & Slate',
-    title: 'The impact of dark energy on galaxy formation and the ultimate fate of the universe',
-    date: 'May 2018',
+    outlet: 'Phys.org',
+    title: 'The universe is smoother than the standard model of cosmology suggests. So is the theory broken?',
+    date: 'September 2024',
     description:
-      'Mainstream science reporting exploring our simulation findings on how late-time cosmic acceleration and black-hole feedback dictate the star-forming lifetime of galaxies.',
-    url: 'https://oxfordjournals.altmetric.com/details/27669824/news',
-    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/27669824/news',
-    badge: 'Top 5% Altmetric attention · 58+ news outlets',
+      'Science feature on our FLAMINGO simulation results addressing the S₈ tension and investigating the role of baryonic feedback in cosmic shear measurements.',
+    url: 'https://phys.org/news/2024-09-universe-smoother-standard-cosmology-theory.html',
+  },
+  {
+    outlet: 'ZME Science',
+    title: "The Universe's structure may be 'smoother' than expected, raising big questions for the standard model",
+    date: 'September 2024',
+    description:
+      'Reporting on how large-scale hydrodynamical simulations connect weak lensing observations with galaxy formation physics to test fundamental cosmological models.',
+    url: 'https://www.zmescience.com/science/physics/the-universes-structure-may-be-smoother-than-expected-raising-big-questions-for-the-standard-model-of-cosmology/',
   },
 ];
 ---
@@ -167,12 +163,8 @@ const mediaStories: MediaStory[] = [
         Translating computational physics to the broader public is an essential component of my work.
         Several research programmes — from habitability and fine-tuning in the multiverse to gravitational
         waves and survey-era cosmological simulations — have captured public imagination and received
-        sustained international coverage across major news outlets and science media.
-      </p>
-      <p>
-        These research papers rank consistently in the <strong>top 5% of all research outputs</strong> scored by
-        Altmetric, with feature coverage in <em>The Conversation</em>, <em>Forbes</em>, <em>Wired</em>,
-        <em>Gizmodo</em>, <em>NBC News</em>, <em>Big Think</em>, and <em>Phys.org</em>.
+        sustained international coverage across major news outlets and science media. Below is a selection
+        of feature articles and general-audience writing exploring the physics and simulation results.
       </p>
 
       <div class="media-grid" role="list">
@@ -189,9 +181,8 @@ const mediaStories: MediaStory[] = [
             </h3>
             <p class="media-desc">{story.description}</p>
             <div class="media-footer">
-              {story.badge && <span class="media-badge">{story.badge}</span>}
               <a href={story.url} target="_blank" rel="noreferrer">
-                Read feature →
+                Read on {story.outlet} →
               </a>
             </div>
           </article>
