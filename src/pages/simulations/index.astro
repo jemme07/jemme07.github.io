@@ -1,19 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteMeta } from '../../data/site';
 ---
 
 <BaseLayout
   title="Simulations"
-  description="Large cosmological simulations, visualisation workflows, and physical interpretation across scales."
+  description="Large cosmological simulations, photorealistic visualisation workflows, VR, and physical interpretation across scales."
 >
-  <h1>Simulations</h1>
+  <h1>Simulations and scientific visualisation</h1>
   <p class="page-intro">
-    Cosmological simulation projects are now integrated into the Research section, sitting alongside emulators,
-    analytic models, and interactive software tools as part of a unified scientific programme.
+    Cosmological simulations are the primary laboratory of theoretical astrophysics:
+    solving coupled gravity, hydrodynamics, radiative cooling, star formation, and black-hole
+    feedback on petabyte-scale supercomputing clusters.
   </p>
   <p class="page-intro">
-    The core simulation work encompasses FLAMINGO, ANTILLES, baryonic feedback constraints on the matter power spectrum,
-    and large-scale structure applications for current and upcoming cosmological surveys.
+    My simulation work encompasses major suites — including FLAMINGO, ANTILLES, and EAGLE —
+    alongside photorealistic rendering pipelines, VR experiences, and synthetic observations
+    tailored for modern observatories.
   </p>
 
   <div class="cards" aria-label="Simulation work now in research">
@@ -22,21 +25,72 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <p>
         Principal development of flagship cosmological hydrodynamical simulations designed for survey-era precision cosmology.
       </p>
-      <p><a href="/research#flamingo">Go to FLAMINGO research</a></p>
+      <p><a href="/research#flamingo">Go to FLAMINGO research →</a></p>
     </article>
     <article class="card">
       <h2>ANTILLES and SP(k)</h2>
       <p>
         Targeted hydrodynamical simulations and Gaussian process emulators for baryonic correction in cosmic shear and large-scale structure analyses.
       </p>
-      <p><a href="/research#antilles-spk">Go to ANTILLES and SP(k)</a></p>
+      <p><a href="/research#antilles-spk">Go to ANTILLES and SP(k) →</a></p>
     </article>
     <article class="card">
-      <h2>Interactive research</h2>
+      <h2>Photorealistic visualisation &amp; VR</h2>
       <p>
-        Interactive web-based software and visualization tools designed to make simulation models inspectable and accessible.
+        Post-processing simulation particles into synthetic observations (mimicking HST/JWST), virtual reality environments, and fulldome planetarium shows.
       </p>
-      <p><a href="/research#accessible-research">Go to interactive research</a></p>
+      <p><a href="/research#visualisation">Explore visualisations &amp; VR →</a></p>
     </article>
   </div>
+
+  <section class="research-section" style="margin-top: 2rem;">
+    <p class="section-kicker">Featured simulation movie</p>
+    <h2>Milky Way assembly in the ARTEMIS simulations</h2>
+    <p>
+      Assembly of a Milky Way-mass galaxy from the ARTEMIS suite, post-processed using stellar population synthesis and dust extinction
+      to produce synthetic Hubble Space Telescope (HST) 3-band optical imagery:
+    </p>
+
+    <div class="visualisation-showcase">
+      <div class="visualisation-media">
+        <video
+          src="/videos/artemis-galaxy-evolution.mp4"
+          poster="/videos/artemis-galaxy-evolution-poster.jpg"
+          controls
+          autoplay
+          loop
+          muted
+          playsinline
+          class="visualisation-video"
+        >
+          Your browser does not support the video tag.
+        </video>
+        <p class="visualisation-media-caption">
+          <strong>Galaxy assembly movie:</strong> Time-evolution of an ARTEMIS Milky Way-mass galaxy post-processed to mimic HST optical observations.
+        </p>
+      </div>
+      <div class="visualisation-media">
+        <img
+          src="/images/artemis-galaxy-z0.png"
+          alt="Photorealistic synthetic HST observation of a Milky Way-mass galaxy from the ARTEMIS simulations at z=0"
+          loading="lazy"
+          class="visualisation-img"
+        />
+        <p class="visualisation-media-caption">
+          <strong>Synthetic HST observation (<em>z</em> = 0):</strong> Edge-on and face-on view of the disc, central bar, dust lanes, and dwarf companions.
+        </p>
+      </div>
+    </div>
+
+    <div class="collaboration-callout-card">
+      <span class="simulator-badge">Visualisation Collaborations</span>
+      <h3>Open for VR and Planetarium Collaborations</h3>
+      <p>
+        I have a strong interest in virtual reality (VR) and fulldome planetarium visualisation,
+        developing simulation-led immersive experiences that bring cosmological datasets to life.
+        I am actively open to collaborations with planetariums, science centres, museums, and production studios.
+        <a href={`mailto:${siteMeta.email}`}>Get in touch to collaborate →</a>
+      </p>
+    </div>
+  </section>
 </BaseLayout>

@@ -31,6 +31,7 @@ import { siteMeta } from "../../data/site";
       <a href="#accessible-research">Interactive models</a>
       <a href="#black-hole-mergers">Black-hole mergers</a>
       <a href="#fine-tuning">Fine-tuning and habitability</a>
+      <a href="#visualisation">Visualisation &amp; VR</a>
     </div>
   </section>
 
@@ -363,6 +364,77 @@ import { siteMeta } from "../../data/site";
           <em>Could a Multiverse be hospitable to life?</em> on YouTube ↗
         </a>.
       </p>
+    </article>
+
+    <article id="visualisation" class="research-section">
+      <p class="section-kicker">Simulation outputs to synthetic observations</p>
+      <h2>Scientific visualisation: photorealistic rendering, VR &amp; planetariums</h2>
+      <p>
+        Cosmological simulations generate billions of particles encoding mass, thermodynamics, chemical
+        enrichment, and kinematics. Bridging the gap between raw numerical output and physical intuition
+        requires rigorous scientific visualisation — transforming simulation particles into synthetic,
+        photorealistic observations that mimic what modern space observatories would detect.
+      </p>
+      <p>
+        Below is a high-resolution cosmological zoom simulation of the assembly of a Milky Way-mass galaxy
+        from the <strong>ARTEMIS</strong> simulation suite. I post-processed the particle simulation output
+        using stellar population synthesis and dust extinction modeling to generate synthetic three-band
+        optical photometry, mimicking the imaging filters of the <strong>Hubble Space Telescope (HST)</strong>.
+        The animation traces the violent accretion of satellite dwarfs, tidal stripping, stellar halo streams,
+        and the secular emergence of a rotationally supported spiral disc settling into equilibrium by <em>z</em> = 0.
+      </p>
+
+      <div class="visualisation-showcase">
+        <div class="visualisation-media">
+          <video
+            src="/videos/artemis-galaxy-evolution.mp4"
+            poster="/videos/artemis-galaxy-evolution-poster.jpg"
+            controls
+            autoplay
+            loop
+            muted
+            playsinline
+            class="visualisation-video"
+          >
+            Your browser does not support the video tag.
+          </video>
+          <p class="visualisation-media-caption">
+            <strong>Galaxy assembly movie:</strong> Time-evolution of an ARTEMIS Milky Way-mass galaxy post-processed to mimic HST optical observations.
+          </p>
+        </div>
+        <div class="visualisation-media">
+          <img
+            src="/images/artemis-galaxy-z0.png"
+            alt="Photorealistic synthetic HST observation of a Milky Way-mass galaxy from the ARTEMIS simulations at z=0"
+            loading="lazy"
+            class="visualisation-img"
+          />
+          <p class="visualisation-media-caption">
+            <strong>Synthetic HST observation (<em>z</em> = 0):</strong> Edge-on and face-on view of the disc, central bar, dust lanes, and dwarf companions.
+          </p>
+        </div>
+      </div>
+
+      <div class="collaboration-callout-card">
+        <span class="simulator-badge">Immersive Media &amp; Visualisation</span>
+        <h3>VR, Planetarium Shows, and Production Collaborations</h3>
+        <p>
+          I have a strong passion for immersive scientific storytelling — including virtual reality (VR)
+          experiences and fulldome planetarium visualisations. I have developed VR tours through the
+          <em>EAGLE</em> simulation for major exhibitions (including the Royal Society Summer Science Exhibition
+          and Galaxy Makers), allowing audiences to explore cosmic web evolution in 3D.
+        </p>
+        <p>
+          I regularly work on ray-tracing, volumetric projection, and photorealistic pipeline development
+          for fulldome planetarium systems and interactive digital exhibits.
+        </p>
+        <p>
+          <strong>Open for collaborations:</strong> I am actively open to partnering with planetariums,
+          museums, science centres, documentary filmmakers, VFX studios, and academic groups on custom
+          scientific visualisations, immersive VR environments, and fulldome dome shows. If you have a project
+          or visual concept in mind, <a href={`mailto:${siteMeta.email}`}>let’s collaborate</a>.
+        </p>
+      </div>
     </article>
   </section>
 
