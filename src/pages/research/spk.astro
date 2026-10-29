@@ -119,28 +119,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <h2>Software and integrations</h2>
     <p>
-      SP(k) is available as a Python package and has been integrated into the main cosmological
-      analysis frameworks:
+      SP(k) is now integrated into standard cosmological analysis frameworks used across
+      weak lensing and CMB survey pipelines:
     </p>
     <ul>
       <li>
-        <a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK</a>
-        — standalone Python package
+        <strong><a href="https://camb.readthedocs.io/en/latest/spk.html" target="_blank" rel="noreferrer">CAMB (Code for Anisotropies in the Microwave Background)</a></strong>
+        — officially supported nonlinear baryonic feedback module in CAMB
+        (<a href="https://doi.org/10.1088/1475-7516/2026/10/013" target="_blank" rel="noreferrer">Lewis et al. 2026, JCAP</a>).
       </li>
       <li>
-        <a href="https://github.com/jemme07/CAMB" target="_blank" rel="noreferrer">CAMB integration fork</a>
-        — adds SP(k) corrections to the Boltzmann code used by most CMB and lensing pipelines
+        <strong><a href="https://cosmosis.readthedocs.io/en/latest/reference/standard_library/spk.html" target="_blank" rel="noreferrer">CosmoSIS Standard Library</a></strong>
+        — officially available as a standard-library module for parameter estimation and multi-probe inference.
       </li>
       <li>
-        <a href="https://github.com/jemme07/CCL" target="_blank" rel="noreferrer">CCL integration fork</a>
-        — integration into LSST DESC's Core Cosmology Library
+        <strong><a href="https://github.com/jemme07/CCL/tree/feature/spk-baryons" target="_blank" rel="noreferrer">CCL (Core Cosmology Library)</a></strong>
+        — baryonic power spectrum correction module for the LSST Dark Energy Science Collaboration (DESC) pipeline.
       </li>
       <li>
-        <a href="https://github.com/jemme07/cosmosis-standard-library" target="_blank" rel="noreferrer">CosmoSIS standard-library fork</a>
-        — available as a module in the CosmoSIS inference framework
+        <strong><a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK</a></strong>
+        — standalone Python package and API for custom analysis pipelines.
       </li>
       <li>
-        Cobaya compatibility — accessible through the CAMB integration
+        <strong>Cobaya</strong> — natively accessible for MCMC sampling via the CAMB Boltzmann solver integration.
       </li>
     </ul>
 
