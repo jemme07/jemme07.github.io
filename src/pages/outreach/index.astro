@@ -102,6 +102,45 @@ const mediaStories: MediaStory[] = [
     image: '/images/media-multiverse.svg',
   },
 ];
+
+interface FeaturedVideo {
+  title: string;
+  creator: string;
+  badge: string;
+  description: string;
+  url: string;
+  thumbnail: string;
+}
+
+const featuredVideos: FeaturedVideo[] = [
+  {
+    title: 'Simulating a Universe: The EAGLE Project at Durham University',
+    creator: 'Tom Scott',
+    badge: 'Popular Science · 2.5M+ Views',
+    description:
+      'Popular science presenter Tom Scott tours the COSMA and Hamilton supercomputer facility at Durham University, exploring how the EAGLE simulation models 13.8 billion years of cosmic evolution from the Big Bang to the present day.',
+    url: 'https://www.youtube.com/watch?v=RGNLyYGpv8Y',
+    thumbnail: '/images/yt-eagle-tom-scott.jpg',
+  },
+  {
+    title: 'Searching for the seeds of supermassive black holes',
+    creator: 'Durham University',
+    badge: 'Research Documentary',
+    description:
+      'Durham University documentary detailing our simulation research (Salcido et al. 2016) on supermassive black-hole assembly, showing how low-frequency gravitational-wave detectors like LISA can reveal the elusive seeds of primordial black holes.',
+    url: 'https://www.youtube.com/watch?v=1byJUJMy9cQ',
+    thumbnail: '/images/yt-black-holes-seeds.jpg',
+  },
+  {
+    title: 'Could a Multiverse be hospitable to life?',
+    creator: 'Durham University',
+    badge: 'Research Documentary',
+    description:
+      'Video feature breaking down our EAGLE simulation findings on the cosmological constant (Salcido et al. 2018), explaining why simulated universes with up to 300 times more dark energy can still form stars and hospitable conditions for life.',
+    url: 'https://www.youtube.com/watch?v=2Fp_VK-xuKE',
+    thumbnail: '/images/yt-multiverse-life.jpg',
+  },
+];
 ---
 
 <BaseLayout
@@ -129,6 +168,7 @@ const mediaStories: MediaStory[] = [
       <div class="topic-pills">
         <a href="#galaxy-makers">Galaxy Makers</a>
         <a href="#media">Public writing &amp; media</a>
+        <a href="#videos">Documentary videos</a>
         <a href="#exhibitions">Exhibitions and installations</a>
         <a href="#talks-media">Talks and workshops</a>
         <a href="#schools-community">Schools and community</a>
@@ -150,12 +190,33 @@ const mediaStories: MediaStory[] = [
         The exhibit combines several complementary modes of engagement: a galaxy-building activity that turns
         the components of galaxies into something physically legible; a virtual-reality tour through the
         <em>EAGLE</em> simulation that places visitors inside a model universe evolving across cosmic time;
-        and a “create a universe” interface in which participants vary physical assumptions and see how those
-        changes propagate into the resulting galaxy population. That structure matters. It shows not just what
-        astronomers know, but how we test ideas, reject bad assumptions, and use simulations as laboratories
-        for problems that cannot be reproduced experimentally.
+        and an interactive web simulator where you can create your own universe or galaxy by dialing in
+        fundamental astrophysical parameters.
       </p>
+
+      <div class="simulator-callout-card">
+        <span class="simulator-badge">Interactive Web Simulator</span>
+        <h3>Create your own universe or galaxy</h3>
+        <p>
+          Through the online Galaxy Makers simulator, visitors take direct control of real semi-analytic
+          galaxy-formation models (GALFORM). You dial in key cosmological and physical ingredients — tuning
+          supernova feedback, supermassive black-hole outflows, gas cooling rates, and dark energy — and observe
+          how the cosmos evolves in real time. Discover what combination of physical laws produces spiral discs,
+          massive ellipticals, or completely sterile, star-deprived universes.
+        </p>
+        <div class="simulator-actions">
+          <a href="https://www.galaxymakers.org/galform.php" target="_blank" rel="noreferrer" class="simulator-btn-primary">
+            Launch Simulator: Create a Universe (galform.php) →
+          </a>
+          <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer" class="simulator-btn-secondary">
+            Visit Galaxy Makers Project →
+          </a>
+        </div>
+      </div>
+
       <p>
+        That structure matters. It shows not just what astronomers know, but how we test ideas, reject bad
+        assumptions, and use simulations as laboratories for problems that cannot be reproduced experimentally.
         This is the model I return to across other outreach work: use the strongest available science,
         preserve the causal structure of the problem, and make the audience active participants in the act of
         explanation rather than spectators of a finished result.
@@ -207,6 +268,55 @@ const mediaStories: MediaStory[] = [
               <div class="media-footer">
                 <a href={story.url} target="_blank" rel="noreferrer">
                   Read on {story.outlet} →
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </article>
+
+    <article id="videos" class="research-section">
+      <p class="section-kicker">Video features &amp; documentaries</p>
+      <h2>Documentary features and research videos</h2>
+      <p>
+        Video formats offer an intuitive window into how computational astrophysics operates in practice:
+        from touring the supercomputer clusters that simulate billions of years of cosmic history to exploring
+        gravitational-wave signatures and cosmic habitability. Below are selected video features and
+        documentary explainers covering my research and collaborations.
+      </p>
+
+      <div class="video-grid" role="list">
+        {featuredVideos.map((video) => (
+          <article class="video-card" role="listitem">
+            <a
+              href={video.url}
+              target="_blank"
+              rel="noreferrer"
+              class="video-thumbnail-wrap"
+              aria-label={`Watch ${video.title} on YouTube`}
+            >
+              <img src={video.thumbnail} alt={video.title} loading="lazy" />
+              <span class="video-play-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </a>
+            <div class="video-card-body">
+              <div class="video-card-header">
+                <span class="video-creator">{video.creator}</span>
+                <span class="video-badge-tag">{video.badge}</span>
+              </div>
+              <h3 class="video-title">
+                <a href={video.url} target="_blank" rel="noreferrer">
+                  {video.title}
+                </a>
+              </h3>
+              <p class="video-desc">{video.description}</p>
+              <div class="video-footer">
+                <a href={video.url} target="_blank" rel="noreferrer">
+                  Watch on YouTube ↗
                 </a>
               </div>
             </div>
