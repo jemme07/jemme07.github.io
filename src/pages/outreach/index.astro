@@ -36,6 +36,69 @@ const engagementModes = [
   'Media-facing communication, including interview and video formats',
   'Open public discussions such as AMAs and live event conversations',
 ];
+
+interface MediaStory {
+  outlet: string;
+  title: string;
+  date: string;
+  description: string;
+  url: string;
+  altmetricUrl?: string;
+  badge?: string;
+}
+
+const mediaStories: MediaStory[] = [
+  {
+    outlet: 'The Conversation',
+    title: 'Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer',
+    date: 'October 2026',
+    description:
+      'Feature article co-authored with lead author Luke Barnes explaining our EAGLE supercomputer simulations of galactic habitable zones and why our solar system enjoys an exceptionally tranquil cosmic neighbourhood.',
+    url: 'https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608',
+    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/205841830/news',
+    badge: 'Top 5% Altmetric attention · 17+ news outlets',
+  },
+  {
+    outlet: 'Forbes',
+    title: 'Supercomputers test the multiverse: could life exist if the laws of physics were different?',
+    date: 'May 2018',
+    description:
+      'Global coverage of our pair of EAGLE cosmological constant papers showing that galaxy formation is surprisingly robust to dark energy, challenging naive anthropic multiverse arguments.',
+    url: 'https://oxfordjournals.altmetric.com/details/32348246/news',
+    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/32348246/news',
+    badge: 'Top 5% Altmetric attention · 48+ news outlets',
+  },
+  {
+    outlet: 'Wired UK',
+    title: 'Listening to the heavens: gravitational waves from supermassive black hole mergers',
+    date: 'November 2016',
+    description:
+      'Feature on our EAGLE simulation predictions for low-frequency gravitational waves from merging binary supermassive black holes detectable by LISA-class space interferometers.',
+    url: 'https://oxfordjournals.altmetric.com/details/5039645/news',
+    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/5039645/news',
+    badge: 'Top 5% Altmetric attention · 11+ news outlets',
+  },
+  {
+    outlet: 'Big Think & Phys.org',
+    title: 'FLAMINGO: Mapping the universe with the largest hydrodynamical simulations ever created',
+    date: 'October 2023',
+    description:
+      'International science reporting on the FLAMINGO project, connecting galaxy formation physics with cosmological survey precision to address the S₈ tension.',
+    url: 'https://oxfordjournals.altmetric.com/details/149725730/news',
+    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/149725730/news',
+    badge: 'Top 5% Altmetric attention · 59+ news outlets',
+  },
+  {
+    outlet: 'NBC News & Slate',
+    title: 'The impact of dark energy on galaxy formation and the ultimate fate of the universe',
+    date: 'May 2018',
+    description:
+      'Mainstream science reporting exploring our simulation findings on how late-time cosmic acceleration and black-hole feedback dictate the star-forming lifetime of galaxies.',
+    url: 'https://oxfordjournals.altmetric.com/details/27669824/news',
+    altmetricUrl: 'https://oxfordjournals.altmetric.com/details/27669824/news',
+    badge: 'Top 5% Altmetric attention · 58+ news outlets',
+  },
+];
 ---
 
 <BaseLayout
@@ -62,8 +125,9 @@ const engagementModes = [
       <p class="section-kicker">On this page</p>
       <div class="topic-pills">
         <a href="#galaxy-makers">Galaxy Makers</a>
+        <a href="#media">Public writing &amp; media</a>
         <a href="#exhibitions">Exhibitions and installations</a>
-        <a href="#talks-media">Talks and media</a>
+        <a href="#talks-media">Talks and workshops</a>
         <a href="#schools-community">Schools and community</a>
         <a href="#future-directions">Future directions</a>
       </div>
@@ -94,6 +158,45 @@ const engagementModes = [
         explanation rather than spectators of a finished result.
       </p>
       <p><a href="https://www.galaxymakers.org/about.php" target="_blank" rel="noreferrer">More about the Galaxy Makers exhibition →</a></p>
+    </article>
+
+    <article id="media" class="research-section">
+      <p class="section-kicker">Public writing and press</p>
+      <h2>Public science writing &amp; selected media coverage</h2>
+      <p>
+        Translating computational physics to the broader public is an essential component of my work.
+        Several research programmes — from habitability and fine-tuning in the multiverse to gravitational
+        waves and survey-era cosmological simulations — have captured public imagination and received
+        sustained international coverage across major news outlets and science media.
+      </p>
+      <p>
+        These research papers rank consistently in the <strong>top 5% of all research outputs</strong> scored by
+        Altmetric, with feature coverage in <em>The Conversation</em>, <em>Forbes</em>, <em>Wired</em>,
+        <em>Gizmodo</em>, <em>NBC News</em>, <em>Big Think</em>, and <em>Phys.org</em>.
+      </p>
+
+      <div class="media-grid" role="list">
+        {mediaStories.map((story) => (
+          <article class="media-card" role="listitem">
+            <div class="media-card-header">
+              <span class="media-outlet">{story.outlet}</span>
+              <span class="media-date">{story.date}</span>
+            </div>
+            <h3 class="media-title">
+              <a href={story.url} target="_blank" rel="noreferrer">
+                {story.title}
+              </a>
+            </h3>
+            <p class="media-desc">{story.description}</p>
+            <div class="media-footer">
+              {story.badge && <span class="media-badge">{story.badge}</span>}
+              <a href={story.url} target="_blank" rel="noreferrer">
+                Read feature →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
     </article>
 
     <article id="exhibitions" class="research-section">

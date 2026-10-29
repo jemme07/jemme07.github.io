@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Galactic Habitable Zone in the EAGLE Simulations</title>
+  <desc id="desc">A stylized spiral galaxy illustrating the annular galactic habitable zone between dangerous core radiation and sterile outer margins.</desc>
+  <rect width="640" height="420" fill="#0d1522"/>
+
+  <defs>
+    <!-- Core hazard glow -->
+    <radialGradient id="coreRadiation" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="18%" stop-color="#ffd166" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#ff5964" stop-opacity="0.75"/>
+      <stop offset="75%" stop-color="#9d2235" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0d1522" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Habitable annular zone glow -->
+    <radialGradient id="habitableGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f6ff" stop-opacity="0"/>
+      <stop offset="58%" stop-color="#00f6ff" stop-opacity="0.05"/>
+      <stop offset="70%" stop-color="#2ec4b6" stop-opacity="0.45"/>
+      <stop offset="82%" stop-color="#00f6ff" stop-opacity="0.25"/>
+      <stop offset="94%" stop-color="#2ec4b6" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0d1522" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Supernova burst gradient -->
+    <radialGradient id="snBurst" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#ff9f1c"/>
+      <stop offset="70%" stop-color="#e71d36" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#e71d36" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Planet orbit gradient -->
+    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f6ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#2ec4b6" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Distant ambient background stars -->
+  <g fill="#f5fbff" opacity="0.65">
+    <circle cx="82" cy="74" r="1.6"/>
+    <circle cx="148" cy="112" r="1.2"/>
+    <circle cx="192" cy="56" r="2.1"/>
+    <circle cx="284" cy="42" r="1.4"/>
+    <circle cx="360" cy="68" r="1.8"/>
+    <circle cx="452" cy="50" r="1.3"/>
+    <circle cx="538" cy="88" r="2.2"/>
+    <circle cx="586" cy="132" r="1.5"/>
+    <circle cx="68" cy="342" r="1.4"/>
+    <circle cx="120" cy="386" r="1.9"/>
+    <circle cx="224" cy="374" r="1.2"/>
+    <circle cx="396" cy="382" r="1.7"/>
+    <circle cx="512" cy="358" r="2.3"/>
+    <circle cx="578" cy="324" r="1.5"/>
+  </g>
+
+  <!-- Galaxy Disc Orientation Group (Tilted Disc) -->
+  <g transform="translate(320, 210) rotate(-14)">
+    <!-- Outer faint disc -->
+    <ellipse cx="0" cy="0" rx="270" ry="108" fill="#14213d" fill-opacity="0.32" stroke="#334766" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <!-- Habitable Zone Ring (Annular Belt) -->
+    <ellipse cx="0" cy="0" rx="210" ry="84" fill="url(#habitableGlow)"/>
+    <ellipse cx="0" cy="0" rx="216" ry="86" fill="none" stroke="#2ec4b6" stroke-width="1.8" stroke-dasharray="6 4" stroke-opacity="0.75"/>
+    <ellipse cx="0" cy="0" rx="156" ry="62" fill="none" stroke="#00f6ff" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+
+    <!-- Spiral Arm Tracks (Mathematical Logarithmic Arcs) -->
+    <g fill="none" stroke-linecap="round">
+      <!-- Arm 1 -->
+      <path d="M 0,0 C 40,-20 90,-45 150,-42 C 205,-38 245,-10 258,24" stroke="#79c4ff" stroke-width="2.6" stroke-opacity="0.6"/>
+      <path d="M 12,-4 C 55,-26 108,-50 166,-44 C 220,-36 254,-6 264,30" stroke="#f1f6ff" stroke-width="1.2" stroke-opacity="0.4"/>
+
+      <!-- Arm 2 (Counter) -->
+      <path d="M 0,0 C -40,20 -90,45 -150,42 C -205,38 -245,10 -258,-24" stroke="#79c4ff" stroke-width="2.6" stroke-opacity="0.6"/>
+      <path d="M -12,4 C -55,26 -108,50 -166,44 C -220,36 -254,6 -264,-30" stroke="#f1f6ff" stroke-width="1.2" stroke-opacity="0.4"/>
+    </g>
+
+    <!-- Dangerous Galactic Core (Supermassive BH + Quasar radiation zone) -->
+    <ellipse cx="0" cy="0" rx="88" ry="36" fill="url(#coreRadiation)"/>
+    <ellipse cx="0" cy="0" rx="32" ry="13" fill="#ffffff" fill-opacity="0.95"/>
+    <circle cx="0" cy="0" r="7" fill="#06090f"/>
+
+    <!-- Quasar / AGN Relativistic Bipolar Jets -->
+    <line x1="0" y1="-7" x2="0" y2="-120" stroke="#ff5964" stroke-width="2" stroke-opacity="0.7"/>
+    <polygon points="-8,-100 0,-130 8,-100 0,-90" fill="#ffffff" fill-opacity="0.8"/>
+    <line x1="0" y1="7" x2="0" y2="120" stroke="#ff5964" stroke-width="2" stroke-opacity="0.7"/>
+    <polygon points="-8,100 0,130 8,100 0,90" fill="#ffffff" fill-opacity="0.8"/>
+
+    <!-- Supernova Catastrophe Event in high-density inner region -->
+    <g transform="translate(-104, -28)">
+      <circle cx="0" cy="0" r="22" fill="url(#snBurst)"/>
+      <polygon points="0,-14 3,-3 14,0 3,3 0,14 -3,3 -14,0 -3,-3" fill="#ffffff"/>
+      <text x="18" y="-8" fill="#ff758f" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="0.5">SN / GRB Hazard</text>
+    </g>
+
+    <!-- Habitable System in the Safe Annular Zone (The Solar System analogue) -->
+    <g transform="translate(182, 14)">
+      <!-- Local stellar habitat marker -->
+      <circle cx="0" cy="0" r="16" fill="none" stroke="url(#orbitGrad)" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <circle cx="0" cy="0" r="4.5" fill="#ffd166"/>
+      <circle cx="11" cy="-4" r="2.2" fill="#00f6ff"/>
+      <text x="20" y="5" fill="#2ec4b6" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6">Habitable Zone</text>
+      <text x="20" y="19" fill="#8ac0eb" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" opacity="0.9">Milky Way analogue (z ≈ 0)</text>
+    </g>
+
+    <!-- Core Hazard Label -->
+    <text x="-80" y="68" fill="#ff9f1c" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" opacity="0.95">Sterilising Core Radiation</text>
+  </g>
+
+  <!-- Descriptive legend pill -->
+  <g transform="translate(40, 362)">
+    <rect width="250" height="32" rx="6" fill="#101828" stroke="#243145" stroke-width="1" fill-opacity="0.88"/>
+    <circle cx="16" cy="16" r="4.5" fill="#2ec4b6"/>
+    <text x="28" y="20" fill="#d3e9ff" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">EAGLE: Galactic Habitable Zones</text>
+  </g>
+</svg>

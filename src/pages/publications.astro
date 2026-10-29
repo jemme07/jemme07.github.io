@@ -8,10 +8,20 @@ interface Paper {
   title: string;
   journal?: string;
   arxiv: string;
+  doi?: string;
   isFirstAuthor: boolean;
 }
 
 const papers: Paper[] = [
+  {
+    authors: 'Barnes, L. A., Lewis, G. F., Salcido, J., Elahi, P. J., Filipović, M. D. & Bower, R. G.',
+    year: 2026,
+    title: 'Life in the cosmic neighbourhood: galactic habitable zones in the EAGLE simulations',
+    journal: 'Monthly Notices of the Royal Astronomical Society, Volume 552, Issue 3, Pages 3352–3366',
+    arxiv: '2610.07450',
+    doi: '10.1093/mnras/stag1750',
+    isFirstAuthor: false,
+  },
   {
     authors: 'Salcido, J., Yang, T., McCarthy, I. G., et al.',
     year: 2026,
@@ -277,6 +287,11 @@ const featuredPapers = papers.filter((paper) => paper.isFirstAuthor).slice(0, 4)
               <a class="pub-badge" href={`https://arxiv.org/abs/${p.arxiv}`} target="_blank" rel="noreferrer">
                 arXiv:{p.arxiv}
               </a>
+              {p.doi && (
+                <a class="pub-badge" href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer">
+                  DOI
+                </a>
+              )}
             </div>
           </li>
         ))}
