@@ -797,10 +797,6 @@ button:focus-visible {
   gap: 0.5rem;
 }
 
-.f1-hero-figure.f1-top-banner {
-  margin: 0 0 2rem;
-}
-
 .f1-hero-figure img {
   width: 100%;
   aspect-ratio: 2053 / 870;
@@ -816,6 +812,54 @@ button:focus-visible {
   font-size: 0.8rem;
   line-height: 1.45;
   color: var(--muted);
+}
+
+.f1-hero-figure.f1-top-banner {
+  position: relative;
+  margin: -2.7rem calc(-1 * clamp(1.2rem, 4vw, 3.8rem)) 2.2rem;
+  width: calc(100% + 2 * clamp(1.2rem, 4vw, 3.8rem));
+  max-width: none;
+  overflow: hidden;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 900px) {
+  .f1-hero-figure.f1-top-banner {
+    margin: -1.55rem -1rem 1.8rem;
+    width: calc(100% + 2rem);
+  }
+}
+
+.f1-hero-figure.f1-top-banner img {
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  display: block;
+}
+
+.f1-hero-figure.f1-top-banner figcaption {
+  position: absolute;
+  bottom: 0.85rem;
+  left: clamp(1.2rem, 4vw, 3.8rem);
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: rgba(240, 246, 252, 0.78);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .f1-hero-figure.f1-top-banner figcaption {
+    left: 1rem;
+    bottom: 0.6rem;
+    font-size: 0.68rem;
+  }
 }
 
 .simulator-badge {
