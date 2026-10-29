@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteMeta } from '../data/site';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteMeta } from "../data/site";
 ---
 
 <BaseLayout
@@ -9,27 +9,34 @@ import { siteMeta } from '../data/site';
 >
 	<div class="home-flow">
 		<section class="home-intro" aria-label="Homepage introduction">
-			<p class="section-kicker">Computational physics, modelling, and data science</p>
+			<p class="section-kicker">
+				Computational physics, modelling, and data science
+			</p>
 			<h1>Computational physicist and data scientist</h1>
 			<div class="home-intro-text">
 				<p>
-					I am a computational physicist and Senior Data Scientist with 18+ years of experience
-					developing ML models, statistical methods, and simulation frameworks across Formula 1,
-					academic research, and engineering R&D.
+					I am a computational physicist and Senior Data Scientist
+					with 18+ years of experience developing ML models,
+					statistical methods, and simulation frameworks across
+					Formula 1, academic research, and engineering R&D.
 				</p>
 				<p>
-					At Racing Bulls I work as a Senior Data Scientist, developing predictive models,
-					statistical methods, and machine-learning workflows for engineering applications in
-					Formula 1. Before F1,
-					I spent six years as a Research Lecturer at Liverpool John Moores University leading
-					research programmes that combined large-scale cosmological simulations, Gaussian process
-					emulators, advanced mathematical models, and statistical inference on massively parallel
-					HPC systems.
+					At Racing Bulls I work as a Senior Data Scientist,
+					developing predictive models, statistical methods, and
+					machine-learning workflows for engineering applications in
+					Formula 1. Before F1, I spent six years as a Research
+					Lecturer at Liverpool John Moores University leading
+					research programmes that combined large-scale cosmological
+					simulations, Gaussian process emulators, advanced
+					mathematical models, and statistical inference on massively
+					parallel HPC systems.
 				</p>
 				<p>
-					I hold a PhD in Computational Astrophysics and an MSc in Mathematical Sciences from
-					Durham University, and a BSc in Mechatronics Engineering from ITESM. My
-					academic output includes 30+ peer-reviewed publications with over 2,700 citations.
+					I hold a PhD in Computational Astrophysics and an MSc in
+					Mathematical Sciences from Durham University, and a BSc in
+					Mechatronics Engineering from ITESM. My academic output
+					includes 30+ peer-reviewed publications with over 2,700
+					citations.
 				</p>
 			</div>
 		</section>
@@ -37,7 +44,10 @@ import { siteMeta } from '../data/site';
 		<section class="home-nav-grid" aria-label="Site navigation">
 			<a href="/f1" class="home-nav-link">
 				<strong>F1 / Data Science</strong>
-				<span>Applied ML, modelling, and engineering decision support in Formula 1</span>
+				<span
+					>Applied ML, modelling, and engineering decision support in
+					Formula 1</span
+				>
 			</a>
 			<a href="/research" class="home-nav-link">
 				<strong>Research</strong>
@@ -49,7 +59,9 @@ import { siteMeta } from '../data/site';
 			</a>
 			<a href="/outreach" class="home-nav-link">
 				<strong>Outreach</strong>
-				<span>Public engagement, exhibitions, and science communication</span>
+				<span
+					>Public engagement, exhibitions, and science communication</span
+				>
 			</a>
 			<a href="/about" class="home-nav-link">
 				<strong>About</strong>
@@ -62,10 +74,12 @@ import { siteMeta } from '../data/site';
 				<p class="section-kicker">Scientific research</p>
 				<h2>Cosmological simulations and large-scale structure</h2>
 				<p>
-					My academic research addresses how baryonic physics — gas cooling, star formation, and
-					AGN feedback — reshapes the matter distribution on cosmological scales. I develop
-					simulation-calibrated models that disentangle these astrophysical effects from the
-					cosmological signals measured by current and next-generation surveys.
+					My academic research addresses how baryonic physics — gas
+					cooling, star formation, and AGN feedback — reshapes the
+					matter distribution on cosmological scales. I develop
+					simulation-calibrated models that disentangle these
+					astrophysical effects from the cosmological signals measured
+					by current and next-generation surveys.
 				</p>
 			</div>
 
@@ -73,26 +87,36 @@ import { siteMeta } from '../data/site';
 				<img src="/images/research-tsz.svg" alt="" loading="lazy" />
 				<div class="home-pillar-copy">
 					<p class="home-pillar-number">Latest</p>
-					<h2>The cosmic thermal history from tSZ cross-correlations</h2>
+					<h2>
+						The cosmic thermal history from tSZ cross-correlations
+					</h2>
 					<p>
-						Cross-correlating Planck tSZ maps with galaxy surveys to measure the thermal
-						energy of ionised gas as a function of redshift — a steep, sensitive probe of
-						S₈ and AGN feedback strength.
+						Cross-correlating Planck tSZ maps with galaxy surveys to
+						measure the thermal energy of ionised gas as a function
+						of redshift — a steep, sensitive probe of S₈ and AGN
+						feedback strength.
 					</p>
 					<p><a href="/research/tsz">Read the tSZ analysis →</a></p>
 				</div>
 			</article>
 			<article class="home-pillar">
-				<img src="/images/research-flamingo.svg" alt="" loading="lazy" />
+				<img
+					src="/images/research-flamingo.svg"
+					alt=""
+					loading="lazy"
+				/>
 				<div class="home-pillar-copy">
 					<p class="home-pillar-number">01</p>
 					<h2>FLAMINGO and LSS simulations</h2>
 					<p>
-						I am a core developer of FLAMINGO — one of the largest cosmological hydrodynamical simulation
-						suites ever run — connecting galaxy formation physics with precision cosmology and
-						large-scale structure surveys.
+						I am a core developer of FLAMINGO — one of the largest
+						cosmological hydrodynamical simulation suites ever run —
+						connecting galaxy formation physics with precision
+						cosmology and large-scale structure surveys.
 					</p>
-					<p><a href="/research/flamingo">Read about FLAMINGO →</a></p>
+					<p>
+						<a href="/research/flamingo">Read about FLAMINGO →</a>
+					</p>
 				</div>
 			</article>
 			<article class="home-pillar">
@@ -101,55 +125,85 @@ import { siteMeta } from '../data/site';
 					<p class="home-pillar-number">02</p>
 					<h2>ANTILLES and SP(k)</h2>
 					<p>
-						I developed the ANTILLES simulations and the SP(k) power spectrum model — turning
-						expensive simulations into fast, physics-grounded predictions for cosmic shear and weak
-						lensing pipelines. SP(k) is now integrated into standard cosmological analysis software
-						including CAMB and the CosmoSIS standard library.
+						I developed the ANTILLES simulations and the SP(k) power
+						spectrum model — turning expensive simulations into
+						fast, physics-grounded predictions for cosmic shear and
+						weak lensing pipelines. SP(k) is now integrated into
+						standard cosmological analysis software including CAMB
+						and the CosmoSIS standard library.
 					</p>
-					<p><a href="/research/spk">Explore ANTILLES and SP(k) →</a></p>
+					<p>
+						<a href="/research/spk">Explore ANTILLES and SP(k) →</a>
+					</p>
 				</div>
 			</article>
 			<article class="home-pillar">
 				<img src="/images/research-gws.svg" alt="" loading="lazy" />
 				<div class="home-pillar-copy">
 					<p class="home-pillar-number">03</p>
-					<h2>Gravitational waves from supermassive black-hole mergers</h2>
+					<h2>
+						Gravitational waves from supermassive black-hole mergers
+					</h2>
 					<p>
-						Using the <em>EAGLE</em> simulations and relativistic waveform models, I predicted the
-						low-frequency gravitational-wave signals from merging black-hole binaries, showing how a
-						LISA-class mission can constrain supermassive black-hole seed masses through near-seed
-						mergers at redshifts z ∼ 1–2.
+						Using the <em>EAGLE</em> simulations and relativistic waveform
+						models, I predicted the low-frequency gravitational-wave signals
+						from merging black-hole binaries, showing how a LISA-class
+						mission can constrain supermassive black-hole seed masses
+						through near-seed mergers at redshifts z ∼ 1–2.
 					</p>
-					<p><a href="/research/gws">Read the GW and black-hole assembly story →</a></p>
+					<p>
+						<a href="/research/gws"
+							>Read the GW and black-hole assembly story →</a>
+					</p>
 				</div>
 			</article>
 			<article class="home-pillar">
-				<img src="/images/research-analytic-model.svg" alt="" loading="lazy" />
+				<img
+					src="/images/research-analytic-model.svg"
+					alt=""
+					loading="lazy"
+				/>
 				<div class="home-pillar-copy">
 					<p class="home-pillar-number">04</p>
 					<h2>The Universe on a Piece of Paper</h2>
 					<p>
-						A compact analytic galaxy-formation model that isolates the controlling structure of
-						galaxy growth: halo assembly, feedback regulation, and the observables they generate.
-						The interactive version shows in real time how those assumptions reshape the stellar
-						mass function, specific star-formation rates, and the cosmic star-formation history.
+						A compact analytic galaxy-formation model that isolates
+						the controlling structure of galaxy growth: halo
+						assembly, feedback regulation, and the observables they
+						generate. The interactive version shows in real time how
+						those assumptions reshape the stellar mass function,
+						specific star-formation rates, and the cosmic
+						star-formation history.
 					</p>
-					<p><a href="/research/analytic-model">Explore the model and interactive plots →</a></p>
+					<p>
+						<a href="/research/analytic-model"
+							>Explore the model and interactive plots →</a>
+					</p>
 				</div>
 			</article>
 			<article class="home-pillar">
-				<img src="/images/research-habitability.svg" alt="Galactic Habitable Zone in EAGLE simulations" loading="lazy" />
+				<img
+					src="/images/research-habitability.svg"
+					alt="Galactic Habitable Zone in EAGLE simulations"
+					loading="lazy"
+				/>
 				<div class="home-pillar-copy">
 					<p class="home-pillar-number">05</p>
 					<h2>Galactic habitable zones and cosmic habitability</h2>
 					<p>
-						Using the EAGLE simulations, we mapped the prevalence and distribution of life-friendly
-						environments across cosmic time, accounting for sterilising hazards from supernovae,
-						quasars, GRBs, and orbital disruptions. The findings reveal that our solar system's location is
-						remarkably typical: efficient at creating habitable planets while enjoying a quiescent,
-						low-catastrophe epoch.
+						Using the EAGLE simulations, we mapped the prevalence
+						and distribution of life-friendly environments across
+						cosmic time, accounting for sterilising hazards from
+						supernovae, quasars, GRBs, and orbital disruptions. The
+						findings reveal that our solar system's location is
+						remarkably typical: efficient at creating habitable
+						planets while enjoying a quiescent, low-catastrophe
+						epoch.
 					</p>
-					<p><a href="/research#fine-tuning">Read about habitable zones and fine-tuning →</a></p>
+					<p>
+						<a href="/research#fine-tuning"
+							>Read about habitable zones and fine-tuning →</a>
+					</p>
 				</div>
 			</article>
 
@@ -162,14 +216,16 @@ import { siteMeta } from '../data/site';
 			<p class="section-kicker">Formula 1 and applied data science</p>
 			<h2>Machine learning and numerical optimisation in Formula 1</h2>
 			<p>
-				At Racing Bulls I work on predictive modelling problems in a Formula 1 engineering
-				environment. The work spans feature engineering, model development, evaluation,
-				uncertainty quantification, and deployment into operational workflows.
+				At Racing Bulls I work on predictive modelling problems in a
+				Formula 1 engineering environment. The work spans feature
+				engineering, model development, evaluation, uncertainty
+				quantification, and deployment into operational workflows.
 			</p>
 			<p>
-				The work includes predictive modelling, anomaly detection, and classification workflows
-				for high-frequency engineering data, along with decision-support tooling developed in
-				collaboration with Vehicle Performance, Aerodynamics, and Design Office teams.
+				The work includes predictive modelling, anomaly detection, and
+				classification workflows for high-frequency engineering data,
+				along with decision-support tooling developed in collaboration
+				with Vehicle Performance, Aerodynamics, and Design Office teams.
 			</p>
 			<p class="section-nav">
 				<a href="/f1">More on Formula 1 and applied data science →</a>
@@ -180,42 +236,68 @@ import { siteMeta } from '../data/site';
 			<p class="section-kicker">Outreach</p>
 			<h2>Simulation-led public engagement</h2>
 			<p>
-				My outreach work uses the same simulations and physical models that underpin my research to
-				build exhibitions, workshops, and public-facing experiences around galaxy formation,
-				supercomputing, and cosmology. The emphasis is on making the logic of the science visible,
-				not just its visuals.
+				My outreach work uses the same simulations and physical models
+				that underpin my research to build exhibitions, workshops, and
+				public-facing experiences around galaxy formation,
+				supercomputing, and cosmology. The emphasis is on making the
+				logic of the science visible, not just its visuals.
 			</p>
 			<p>
 				That includes leadership and development work for
-				<a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Galaxy Makers</a>
+				<a
+					href="https://www.galaxymakers.org/"
+					target="_blank"
+					rel="noreferrer">Galaxy Makers</a
+				>
 				(including our 3D pyramid hologram exhibit and interactive web tools where visitors can
-				<a href="https://www.galaxymakers.org/galform.php" target="_blank" rel="noreferrer">create their own universe</a>
+				<a
+					href="https://www.galaxymakers.org/galform.php"
+					target="_blank"
+					rel="noreferrer">create their own universe</a
+				>
 				or
-				<a href="https://www.galaxymakers.org/random.php?random=gal" target="_blank" rel="noreferrer">make a galaxy</a>
-				to see how their score compares to our real Universe), major exhibitions at the Royal Society Summer
-				Science Exhibition and the London Science Museum, and documentary video features produced with Tom Scott
-				and Durham University.
+				<a
+					href="https://www.galaxymakers.org/random.php?random=gal"
+					target="_blank"
+					rel="noreferrer">make a galaxy</a
+				>
+				to see how their score compares to our real Universe), major exhibitions at the Royal Society
+				Summer Science Exhibition and the London Science Museum, schools programmes with the Ogden Trust
+				and 4wardfutures, and documentary video features produced with Tom Scott and Durham University.
 			</p>
 
-			<div class="home-media-strip" aria-label="Selected media and public science writing">
+			<div
+				class="home-media-strip"
+				aria-label="Selected media and public science writing"
+			>
 				<p class="section-kicker">Global media coverage</p>
-				<h3 style="margin: 0.2rem 0 0.6rem; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-family: var(--font-sans); font-weight: 700;">
+				<h3
+					style="margin: 0.2rem 0 0.6rem; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-family: var(--font-sans); font-weight: 700;"
+				>
 					Research covered across 120+ international news outlets
 				</h3>
 				<blockquote class="media-quote">
-					“Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer.”
+					“Where are the best places for life in the cosmos? A
+					universe in a supercomputer yields the answer.”
 				</blockquote>
 				<p class="media-attribution">
-					Feature article in <strong>The Conversation</strong> on our EAGLE galactic habitable zone paper (MNRAS 2026),
-					with global reporting across <em>Forbes</em>, <em>NBC News</em>, <em>Astronomy Magazine</em>, and <em>SciTechDaily</em>.
+					Feature article in <strong>The Conversation</strong> on our EAGLE
+					galactic habitable zone paper (MNRAS 2026), with global reporting
+					across <em>Forbes</em>, <em>NBC News</em>, <em
+						>Astronomy Magazine</em
+					>, and <em>SciTechDaily</em>.
 				</p>
 				<p class="media-action">
-					<a href="/outreach#media">Explore all news features &amp; articles →</a>
+					<a href="/outreach#media"
+						>Explore all news features &amp; articles →</a
+					>
 				</p>
 			</div>
 
 			<p class="section-nav">
-				<a href="/outreach">More on outreach, exhibitions, and public engagement →</a>
+				<a href="/outreach"
+					>More on outreach, exhibitions, and public engagement →</a
+				>
 			</p>
 		</section>
 
@@ -223,34 +305,48 @@ import { siteMeta } from '../data/site';
 			<p class="section-kicker">Background</p>
 			<h2>From engineering R&amp;D to computational astrophysics</h2>
 			<p>
-				My career began in industrial R&amp;D — developing signal processing and control
-				algorithms for automotive power-train systems at Delphi, and applying statistical
-				engineering and Design for Six Sigma methods to product validation at Ethicon/Johnson
-				&amp; Johnson. I then moved into mathematical sciences and computational astrophysics
-				at Durham University (MSc in Mathematical Sciences, PhD in Computational Astrophysics),
-				where I developed high-performance simulation software and statistical inference
-				pipelines on petabyte-scale HPC systems.
+				My career began in industrial R&amp;D — developing signal
+				processing and control algorithms for automotive power-train
+				systems at Delphi, and applying statistical engineering and
+				Design for Six Sigma methods to product validation at
+				Ethicon/Johnson &amp; Johnson. I then moved into mathematical
+				sciences and computational astrophysics at Durham University
+				(MSc in Mathematical Sciences, PhD in Computational
+				Astrophysics), where I developed high-performance simulation
+				software and statistical inference pipelines on petabyte-scale
+				HPC systems.
 			</p>
 			<p>
-				That mix of industrial engineering, mathematical modelling, and computational astrophysics
-				now shapes the way I approach both research and applied data science: physics first,
-				careful statistical validation, and models built to be useful in practice.
+				That mix of industrial engineering, mathematical modelling, and
+				computational astrophysics now shapes the way I approach both
+				research and applied data science: physics first, careful
+				statistical validation, and models built to be useful in
+				practice.
 			</p>
 		</section>
 
 		<section class="home-panel" aria-label="Contact and collaboration">
 			<p class="section-kicker">Contact</p>
-			<h2>Available for collaboration, speaking, and applied research conversations</h2>
+			<h2>
+				Available for collaboration, speaking, and applied research
+				conversations
+			</h2>
 			<p>
-				If you would like to discuss research collaborations, technical consulting, invited talks,
-				or data-science work at the intersection of physics and engineering, the best route is email.
+				If you would like to discuss research collaborations, technical
+				consulting, invited talks, or data-science work at the
+				intersection of physics and engineering, the best route is
+				email.
 			</p>
 			<p class="link-cluster">
 				<a href={`mailto:${siteMeta.email}`}>Email</a>
 				<span aria-hidden="true">·</span>
-				<a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+				<a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer"
+					>LinkedIn</a
+				>
 				<span aria-hidden="true">·</span>
-				<a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a>
+				<a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer"
+					>Google Scholar</a
+				>
 			</p>
 		</section>
 	</div>

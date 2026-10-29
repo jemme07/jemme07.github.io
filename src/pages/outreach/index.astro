@@ -1,40 +1,46 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { siteMeta } from '../../data/site';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteMeta } from "../../data/site";
 
 const exhibitionVenues = [
   {
-    name: 'Royal Society Summer Science Exhibition',
-    detail: 'Exhibition development and public-facing simulation storytelling for one of the UK’s highest-profile science engagement forums.',
+    name: "Royal Society Summer Science Exhibition",
+    detail:
+      "Exhibition development and public-facing simulation storytelling for one of the UK’s highest-profile science engagement forums.",
   },
   {
-    name: 'London Science Museum',
-    detail: 'Interactive cosmology content designed for broad public audiences in a museum setting.',
+    name: "London Science Museum",
+    detail:
+      "Interactive cosmology content designed for broad public audiences in a museum setting.",
   },
   {
-    name: 'STFC Daresbury Laboratory Open Week',
-    detail: 'Hands-on demonstrations connecting supercomputing, simulations, and astrophysical discovery.',
+    name: "STFC Daresbury Laboratory Open Week",
+    detail:
+      "Hands-on demonstrations connecting supercomputing, simulations, and astrophysical discovery.",
   },
   {
-    name: 'New Scientist Live',
-    detail: 'Large-scale public engagement around galaxy formation, cosmic structure, and the role of computation in modern astronomy.',
+    name: "New Scientist Live",
+    detail:
+      "Large-scale public engagement around galaxy formation, cosmic structure, and the role of computation in modern astronomy.",
   },
   {
-    name: 'Leiden Old Observatory and festival installations',
-    detail: 'Exhibition and event-based formats spanning heritage venues and public-facing science festivals, including Crawick Multiverse and Lumiere-linked activities.',
+    name: "Leiden Old Observatory and festival installations",
+    detail:
+      "Exhibition and event-based formats spanning heritage venues and public-facing science festivals, including Crawick Multiverse and Lumiere-linked activities.",
   },
   {
-    name: 'Policy and civic venues',
-    detail: 'Science communication in institutional settings, including engagement at the House of Commons.',
+    name: "Policy and civic venues",
+    detail:
+      "Science communication in institutional settings, including engagement at the House of Commons.",
   },
 ];
 
 const engagementModes = [
-  'Public lectures for both specialist and general audiences',
-  'Interactive school workshops in physics, astronomy, and cosmology',
-  'Online workshops and web-based explainers linked to simulation research',
-  'Media-facing communication, including interview and video formats',
-  'Open public discussions such as AMAs and live event conversations',
+  "Public lectures for both specialist and general audiences",
+  "Interactive school workshops in physics, astronomy, and cosmology",
+  "Online workshops and web-based explainers linked to simulation research",
+  "Media-facing communication, including interview and video formats",
+  "Open public discussions such as AMAs and live event conversations",
 ];
 
 interface MediaStory {
@@ -48,58 +54,63 @@ interface MediaStory {
 
 const mediaStories: MediaStory[] = [
   {
-    outlet: 'Forbes',
-    title: "Aliens In The Multiverse? Here's Why Dark Energy Doesn't Tell You Anything",
-    date: 'May 2018',
+    outlet: "Forbes",
+    title:
+      "Aliens In The Multiverse? Here's Why Dark Energy Doesn't Tell You Anything",
+    date: "May 2018",
     description:
-      'Senior contributor Ethan Siegel covers our EAGLE cosmological constant research, examining how simulated universes with 300× our dark energy still form galaxies, stars, and potentially habitable worlds.',
-    url: 'https://www.forbes.com/sites/startswithabang/2018/05/16/aliens-in-the-multiverse-heres-why-dark-energy-doesnt-tell-you-anything/',
-    image: '/images/media-multiverse.svg',
+      "Senior contributor Ethan Siegel covers our EAGLE cosmological constant research, examining how simulated universes with 300× our dark energy still form galaxies, stars, and potentially habitable worlds.",
+    url: "https://www.forbes.com/sites/startswithabang/2018/05/16/aliens-in-the-multiverse-heres-why-dark-energy-doesnt-tell-you-anything/",
+    image: "/images/media-multiverse.svg",
   },
   {
-    outlet: 'The Conversation',
-    title: 'Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer',
-    date: 'October 2026',
+    outlet: "The Conversation",
+    title:
+      "Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer",
+    date: "October 2026",
     description:
-      'Our team-authored feature explaining how supercomputer simulations map galactic habitable zones, demonstrating why our solar system sits in an exceptionally tranquil cosmic refuge.',
-    url: 'https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608',
-    image: '/images/research-habitability.svg',
+      "Our team-authored feature explaining how supercomputer simulations map galactic habitable zones, demonstrating why our solar system sits in an exceptionally tranquil cosmic refuge.",
+    url: "https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608",
+    image: "/images/research-habitability.svg",
   },
   {
-    outlet: 'NBC News',
-    title: 'Could alien life exist in parallel universes? New supercomputer studies take a look',
-    date: 'May 2018',
+    outlet: "NBC News",
+    title:
+      "Could alien life exist in parallel universes? New supercomputer studies take a look",
+    date: "May 2018",
     description:
       "NBC MACH coverage of our simulation findings showing that dark energy does not aggressively choke off cosmic star formation, widening the parameters under which observers might emerge.",
-    url: 'http://www.nbcnews.com/mach/science/could-alien-life-exist-parallel-universes-ncna876896',
-    image: '/images/media-multiverse.svg',
+    url: "http://www.nbcnews.com/mach/science/could-alien-life-exist-parallel-universes-ncna876896",
+    image: "/images/media-multiverse.svg",
   },
   {
-    outlet: 'Astronomy Magazine',
-    title: 'Watch the universe evolve in the deepest simulation ever',
-    date: 'October 2023',
+    outlet: "Astronomy Magazine",
+    title: "Watch the universe evolve in the deepest simulation ever",
+    date: "October 2023",
     description:
-      'Feature on the FLAMINGO simulation project, highlighting how petabyte-scale hydrodynamical modeling connects galaxy formation with cosmological survey precision.',
-    url: 'https://www.astronomy.com/science/watch-the-universe-evolve-in-the-deepest-simulation-ever/',
-    image: '/images/research-flamingo.svg',
+      "Feature on the FLAMINGO simulation project, highlighting how petabyte-scale hydrodynamical modeling connects galaxy formation with cosmological survey precision.",
+    url: "https://www.astronomy.com/science/watch-the-universe-evolve-in-the-deepest-simulation-ever/",
+    image: "/images/research-flamingo.svg",
   },
   {
-    outlet: 'SciTechDaily',
-    title: 'Scientists Simulated the Universe – And Discovered the Milky Way May Be One of the Best Places for Life',
-    date: 'October 2026',
+    outlet: "SciTechDaily",
+    title:
+      "Scientists Simulated the Universe – And Discovered the Milky Way May Be One of the Best Places for Life",
+    date: "October 2026",
     description:
-      'Reporting on our MNRAS study modeling five catastrophic threats across galaxies, revealing why the outskirts of mature spiral galaxies offer optimal conditions for long-term habitability.',
-    url: 'https://scitechdaily.com/scientists-simulated-the-universe-and-discovered-the-milky-way-may-be-one-of-the-best-places-for-life/',
-    image: '/images/research-habitability.svg',
+      "Reporting on our MNRAS study modeling five catastrophic threats across galaxies, revealing why the outskirts of mature spiral galaxies offer optimal conditions for long-term habitability.",
+    url: "https://scitechdaily.com/scientists-simulated-the-universe-and-discovered-the-milky-way-may-be-one-of-the-best-places-for-life/",
+    image: "/images/research-habitability.svg",
   },
   {
-    outlet: 'The Conversation',
-    title: 'We discovered that life may be billions of times more common in the multiverse',
-    date: 'June 2018',
+    outlet: "The Conversation",
+    title:
+      "We discovered that life may be billions of times more common in the multiverse",
+    date: "June 2018",
     description:
-      'Public explainer on our pair of EAGLE cosmological constant papers showing that galaxy formation is surprisingly robust to dark energy, challenging conventional multiverse fine-tuning arguments.',
-    url: 'https://theconversation.com/we-discovered-that-life-may-be-billions-of-times-more-common-in-the-multiverse-96565',
-    image: '/images/media-multiverse.svg',
+      "Public explainer on our pair of EAGLE cosmological constant papers showing that galaxy formation is surprisingly robust to dark energy, challenging conventional multiverse fine-tuning arguments.",
+    url: "https://theconversation.com/we-discovered-that-life-may-be-billions-of-times-more-common-in-the-multiverse-96565",
+    image: "/images/media-multiverse.svg",
   },
 ];
 
@@ -114,31 +125,31 @@ interface FeaturedVideo {
 
 const featuredVideos: FeaturedVideo[] = [
   {
-    title: 'Simulating a Universe: The EAGLE Project at Durham University',
-    creator: 'Tom Scott',
-    badge: 'Popular Science · 2.5M+ Views',
+    title: "Simulating a Universe: The EAGLE Project at Durham University",
+    creator: "Tom Scott",
+    badge: "Popular Science · 2.5M+ Views",
     description:
-      'Popular science presenter Tom Scott tours the COSMA and Hamilton supercomputer facility at Durham University, exploring how the EAGLE simulation models 13.8 billion years of cosmic evolution from the Big Bang to the present day.',
-    url: 'https://www.youtube.com/watch?v=RGNLyYGpv8Y',
-    thumbnail: '/images/yt-eagle-tom-scott.jpg',
+      "Popular science presenter Tom Scott tours the COSMA and Hamilton supercomputer facility at Durham University, exploring how the EAGLE simulation models 13.8 billion years of cosmic evolution from the Big Bang to the present day.",
+    url: "https://www.youtube.com/watch?v=RGNLyYGpv8Y",
+    thumbnail: "/images/yt-eagle-tom-scott.jpg",
   },
   {
-    title: 'Searching for the seeds of supermassive black holes',
-    creator: 'Durham University',
-    badge: 'Research Documentary',
+    title: "Searching for the seeds of supermassive black holes",
+    creator: "Durham University",
+    badge: "Research Documentary",
     description:
-      'Durham University documentary detailing our simulation research (Salcido et al. 2016) on supermassive black-hole assembly, showing how low-frequency gravitational-wave detectors like LISA can reveal the elusive seeds of primordial black holes.',
-    url: 'https://www.youtube.com/watch?v=1byJUJMy9cQ',
-    thumbnail: '/images/yt-black-holes-seeds.jpg',
+      "Durham University documentary detailing our simulation research (Salcido et al. 2016) on supermassive black-hole assembly, showing how low-frequency gravitational-wave detectors like LISA can reveal the elusive seeds of primordial black holes.",
+    url: "https://www.youtube.com/watch?v=1byJUJMy9cQ",
+    thumbnail: "/images/yt-black-holes-seeds.jpg",
   },
   {
-    title: 'Could a Multiverse be hospitable to life?',
-    creator: 'Durham University',
-    badge: 'Research Documentary',
+    title: "Could a Multiverse be hospitable to life?",
+    creator: "Durham University",
+    badge: "Research Documentary",
     description:
-      'Video feature breaking down our EAGLE simulation findings on the cosmological constant (Salcido et al. 2018), explaining why simulated universes with up to 300 times more dark energy can still form stars and hospitable conditions for life.',
-    url: 'https://www.youtube.com/watch?v=2Fp_VK-xuKE',
-    thumbnail: '/images/yt-multiverse-life.jpg',
+      "Video feature breaking down our EAGLE simulation findings on the cosmological constant (Salcido et al. 2018), explaining why simulated universes with up to 300 times more dark energy can still form stars and hospitable conditions for life.",
+    url: "https://www.youtube.com/watch?v=2Fp_VK-xuKE",
+    thumbnail: "/images/yt-multiverse-life.jpg",
   },
 ];
 ---
@@ -151,16 +162,19 @@ const featuredVideos: FeaturedVideo[] = [
     <p class="section-kicker">Public engagement</p>
     <h1>Outreach</h1>
     <p class="page-intro">
-      Science communication is not separate from my research practice. The same simulations used to study
-      galaxy formation, black-hole growth, and cosmological structure can also be used to build intuition,
-      make abstract physics tangible, and give non-specialist audiences a concrete sense of how modern
-      astrophysics is actually done.
+      Science communication is not separate from my research practice. The same
+      simulations used to study galaxy formation, black-hole growth, and
+      cosmological structure can also be used to build intuition, make abstract
+      physics tangible, and give non-specialist audiences a concrete sense of
+      how modern astrophysics is actually done.
     </p>
     <p class="page-intro">
-      I have taken on leadership and development roles in public engagement projects spanning exhibitions,
-      museum installations, schools activity, public talks, policy-facing events, and online explainers.
-      A recurring theme across this work is to treat simulation not just as a visual asset, but as the core
-      scientific object: something audiences can interrogate, manipulate, and reason about for themselves.
+      I have taken on leadership and development roles in public engagement
+      projects spanning exhibitions, museum installations, schools activity,
+      public talks, policy-facing events, and online explainers. A recurring
+      theme across this work is to treat simulation not just as a visual asset,
+      but as the core scientific object: something audiences can interrogate,
+      manipulate, and reason about for themselves.
     </p>
 
     <section class="section-index" aria-label="Outreach index">
@@ -180,11 +194,22 @@ const featuredVideos: FeaturedVideo[] = [
       <p class="section-kicker">Flagship project</p>
       <h2>Galaxy Makers</h2>
       <p>
-        <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Galaxy Makers</a>
-        is the clearest example of the kind of outreach I value most: ambitious, interactive, and tightly
-        coupled to real research. Built around cosmological simulations and galaxy-formation physics, the
-        project invites participants to move beyond passive viewing and instead engage directly with the
-        logic of computational astrophysics.
+        <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer"
+          >Galaxy Makers</a
+        >
+        is the clearest example of the kind of outreach I value most: ambitious, interactive,
+        and tightly coupled to real research. Built around cosmological simulations
+        and galaxy-formation physics, the project invites participants to move beyond
+        passive viewing and instead engage directly with the logic of computational
+        astrophysics.
+      </p>
+      <p>
+        The exhibit combines several complementary modes of engagement: a
+        galaxy-building activity that turns the components of galaxies into
+        something physically legible; a virtual-reality tour through the
+        <em>EAGLE</em> simulation that places visitors inside a model universe evolving
+        across cosmic time; and an interactive web simulator where you can create
+        your own universe or galaxy by dialing in fundamental astrophysical parameters.
       </p>
 
       <div class="exhibit-feature">
@@ -195,73 +220,112 @@ const featuredVideos: FeaturedVideo[] = [
             loading="lazy"
           />
           <figcaption>
-            With the <strong>Universe Creator</strong> interactive console and 3D pyramid hologram display at the Royal Society Summer Science Exhibition.
+            With the <strong>Universe Creator</strong> interactive console and 3D
+            pyramid hologram display at the Royal Society Summer Science Exhibition.
           </figcaption>
         </figure>
         <div class="exhibit-feature-copy">
           <h3>The "Universe Creator" &amp; 3D Hologram Installation</h3>
           <p>
-            At high-profile exhibitions like the Royal Society Summer Science Exhibition and the London
-            Science Museum, we built a bespoke physical simulator: the <strong>Universe Creator</strong>.
-            Visitors take the helm at an arcade-style console with tactile dials, meters, and faders controlling
-            the fundamental ingredients of cosmos: <em>Dark Matter</em>, <em>Stars</em>, and <em>Black Hole Power</em>.
+            At high-profile exhibitions like the Royal Society Summer Science
+            Exhibition and the London Science Museum, we built a bespoke
+            physical simulator: the <strong>Universe Creator</strong>. Visitors
+            take the helm at an arcade-style console with tactile dials, meters,
+            and faders controlling the fundamental ingredients of cosmos: <em
+              >Dark Matter</em
+            >, <em>Stars</em>, and <em>Black Hole Power</em>.
           </p>
           <p>
-            Hitting "GO" projects a 3D hologram of your evolving universe suspended inside an illuminated glass
-            pyramid. Have a go and see how closely your universe matches our own — or create a completely crazy,
-            extreme one! The system scores your creation in real time based on how well its resulting galaxy
-            distribution and star-formation history match our best astronomical observations.
+            Hitting "GO" projects a 3D hologram of your evolving universe
+            suspended inside an illuminated glass pyramid. Have a go and see how
+            closely your universe matches our own — or create a completely
+            crazy, extreme one! The system scores your creation in real time
+            based on how well its resulting galaxy distribution and
+            star-formation history match our best astronomical observations.
           </p>
         </div>
       </div>
 
       <div class="simulator-callout-card">
         <span class="simulator-badge">Interactive Web Activities</span>
+        <h3>Create your own universe or build a galaxy</h3>
         <h3>Create your own universe or build a galaxy online</h3>
         <p>
-          You don't need the exhibition console to explore: through the online Galaxy Makers suite,
-          anyone can run the simulation models directly in the browser. Take control of real semi-analytic
-          physics (GALFORM) to tune supernova feedback, black-hole energetic outflows, and dark energy to test
-          your universe score, or assemble dark matter, gas, and stars in the interactive galaxy builder.
+          Through the online Galaxy Makers tools, visitors can engage directly
+          with computational astrophysics: take control of real semi-analytic
+          models (GALFORM) to tune supernova feedback, black-hole energetic
+          outflows, and dark energy to see what cosmos emerges, or assemble dark
+          matter, gas, and stars in the interactive galaxy builder. You don't
+          need the exhibition console to explore: through the online Galaxy
+          Makers suite, anyone can run the simulation models directly in the
+          browser. Take control of real semi-analytic physics (GALFORM) to tune
+          supernova feedback, black-hole energetic outflows, and dark energy to
+          test your universe score, or assemble dark matter, gas, and stars in
+          the interactive galaxy builder.
         </p>
         <div class="simulator-actions">
-          <a href="https://www.galaxymakers.org/galform.php" target="_blank" rel="noreferrer" class="simulator-btn-primary">
+          <a
+            href="https://www.galaxymakers.org/galform.php"
+            target="_blank"
+            rel="noreferrer"
+            class="simulator-btn-primary"
+          >
             Create a Universe Simulator →
           </a>
-          <a href="https://www.galaxymakers.org/random.php?random=gal" target="_blank" rel="noreferrer" class="simulator-btn-primary">
+          <a
+            href="https://www.galaxymakers.org/random.php?random=gal"
+            target="_blank"
+            rel="noreferrer"
+            class="simulator-btn-primary"
+          >
             Make a Galaxy →
           </a>
-          <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer" class="simulator-btn-secondary">
+          <a
+            href="https://www.galaxymakers.org/"
+            target="_blank"
+            rel="noreferrer"
+            class="simulator-btn-secondary"
+          >
             Visit Galaxy Makers Project →
           </a>
         </div>
       </div>
 
       <p>
-        The broader project combines several complementary modes of engagement: a hands-on galaxy-building
-        activity that turns the components of galaxies into something physically legible; a virtual-reality tour
-        through the <em>EAGLE</em> simulation that places visitors inside a model universe evolving across cosmic
-        time; and the universe-creation interfaces.
+        The broader project combines several complementary modes of engagement:
+        a hands-on galaxy-building activity that turns the components of
+        galaxies into something physically legible; a virtual-reality tour
+        through the <em>EAGLE</em> simulation that places visitors inside a model
+        universe evolving across cosmic time; and the universe-creation interfaces.
       </p>
       <p>
-        That structure matters. It shows not just what astronomers know, but how we test ideas, reject bad
-        assumptions, and use simulations as laboratories for problems that cannot be reproduced experimentally.
-        This is the model I return to across other outreach work: use the strongest available science,
-        preserve the causal structure of the problem, and make the audience active participants in the act of
-        explanation rather than spectators of a finished result.
+        That structure matters. It shows not just what astronomers know, but how
+        we test ideas, reject bad assumptions, and use simulations as
+        laboratories for problems that cannot be reproduced experimentally. This
+        is the model I return to across other outreach work: use the strongest
+        available science, preserve the causal structure of the problem, and
+        make the audience active participants in the act of explanation rather
+        than spectators of a finished result.
       </p>
-      <p><a href="https://www.galaxymakers.org/about.php" target="_blank" rel="noreferrer">More about the Galaxy Makers exhibition →</a></p>
+      <p>
+        <a
+          href="https://www.galaxymakers.org/about.php"
+          target="_blank"
+          rel="noreferrer">More about the Galaxy Makers exhibition →</a>
+      </p>
     </article>
 
     <article id="media" class="research-section">
       <p class="section-kicker">Public writing and press</p>
       <h2>Public science writing &amp; selected media coverage</h2>
       <p>
-        Translating computational physics to the broader public is an essential component of my work.
-        Several research programmes — from habitability and fine-tuning in the multiverse to gravitational
-        waves and survey-era cosmological simulations — have captured public imagination and received
-        sustained international coverage across major news outlets and science media. Below is a selection
-        of feature articles and general-audience writing exploring the physics and simulation results.
+        Translating computational physics to the broader public is an essential
+        component of my work. Several research programmes — from habitability
+        and fine-tuning in the multiverse to gravitational waves and survey-era
+        cosmological simulations — have captured public imagination and received
+        sustained international coverage across major news outlets and science
+        media. Below is a selection of feature articles and general-audience
+        writing exploring the physics and simulation results.
       </p>
 
       <div class="media-stats-strip" aria-label="Media impact numbers">
@@ -280,28 +344,35 @@ const featuredVideos: FeaturedVideo[] = [
       </div>
 
       <div class="media-grid" role="list">
-        {mediaStories.map((story) => (
-          <article class="media-card" role="listitem">
-            <img class="media-card-img" src={story.image} alt={story.title} loading="lazy" />
-            <div class="media-card-body">
-              <div class="media-card-header">
-                <span class="media-outlet">{story.outlet}</span>
-                <span class="media-date">{story.date}</span>
+        {
+          mediaStories.map((story) => (
+            <article class="media-card" role="listitem">
+              <img
+                class="media-card-img"
+                src={story.image}
+                alt={story.title}
+                loading="lazy"
+              />
+              <div class="media-card-body">
+                <div class="media-card-header">
+                  <span class="media-outlet">{story.outlet}</span>
+                  <span class="media-date">{story.date}</span>
+                </div>
+                <h3 class="media-title">
+                  <a href={story.url} target="_blank" rel="noreferrer">
+                    {story.title}
+                  </a>
+                </h3>
+                <p class="media-desc">{story.description}</p>
+                <div class="media-footer">
+                  <a href={story.url} target="_blank" rel="noreferrer">
+                    Read on {story.outlet} →
+                  </a>
+                </div>
               </div>
-              <h3 class="media-title">
-                <a href={story.url} target="_blank" rel="noreferrer">
-                  {story.title}
-                </a>
-              </h3>
-              <p class="media-desc">{story.description}</p>
-              <div class="media-footer">
-                <a href={story.url} target="_blank" rel="noreferrer">
-                  Read on {story.outlet} →
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))
+        }
       </div>
     </article>
 
@@ -309,48 +380,52 @@ const featuredVideos: FeaturedVideo[] = [
       <p class="section-kicker">Video features &amp; documentaries</p>
       <h2>Documentary features and research videos</h2>
       <p>
-        Video formats offer an intuitive window into how computational astrophysics operates in practice:
-        from touring the supercomputer clusters that simulate billions of years of cosmic history to exploring
-        gravitational-wave signatures and cosmic habitability. Below are selected video features and
-        documentary explainers covering my research and collaborations.
+        Video formats offer an intuitive window into how computational
+        astrophysics operates in practice: from touring the supercomputer
+        clusters that simulate billions of years of cosmic history to exploring
+        gravitational-wave signatures and cosmic habitability. Below are
+        selected video features and documentary explainers covering my research
+        and collaborations.
       </p>
 
       <div class="video-grid" role="list">
-        {featuredVideos.map((video) => (
-          <article class="video-card" role="listitem">
-            <a
-              href={video.url}
-              target="_blank"
-              rel="noreferrer"
-              class="video-thumbnail-wrap"
-              aria-label={`Watch ${video.title} on YouTube`}
-            >
-              <img src={video.thumbnail} alt={video.title} loading="lazy" />
-              <span class="video-play-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </span>
-            </a>
-            <div class="video-card-body">
-              <div class="video-card-header">
-                <span class="video-creator">{video.creator}</span>
-                <span class="video-badge-tag">{video.badge}</span>
+        {
+          featuredVideos.map((video) => (
+            <article class="video-card" role="listitem">
+              <a
+                href={video.url}
+                target="_blank"
+                rel="noreferrer"
+                class="video-thumbnail-wrap"
+                aria-label={`Watch ${video.title} on YouTube`}
+              >
+                <img src={video.thumbnail} alt={video.title} loading="lazy" />
+                <span class="video-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </a>
+              <div class="video-card-body">
+                <div class="video-card-header">
+                  <span class="video-creator">{video.creator}</span>
+                  <span class="video-badge-tag">{video.badge}</span>
+                </div>
+                <h3 class="video-title">
+                  <a href={video.url} target="_blank" rel="noreferrer">
+                    {video.title}
+                  </a>
+                </h3>
+                <p class="video-desc">{video.description}</p>
+                <div class="video-footer">
+                  <a href={video.url} target="_blank" rel="noreferrer">
+                    Watch on YouTube ↗
+                  </a>
+                </div>
               </div>
-              <h3 class="video-title">
-                <a href={video.url} target="_blank" rel="noreferrer">
-                  {video.title}
-                </a>
-              </h3>
-              <p class="video-desc">{video.description}</p>
-              <div class="video-footer">
-                <a href={video.url} target="_blank" rel="noreferrer">
-                  Watch on YouTube ↗
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))
+        }
       </div>
     </article>
 
@@ -358,18 +433,22 @@ const featuredVideos: FeaturedVideo[] = [
       <p class="section-kicker">Public-facing programmes</p>
       <h2>Exhibitions and installations</h2>
       <p>
-        My outreach work has included developing exhibitions and public-engagement experiences for major
-        science venues and large public events. These formats are demanding in a useful way: they require
-        scientific precision, visual clarity, and an experience design that works for audiences with very
-        different backgrounds, ages, and amounts of time.
+        My outreach work has included developing exhibitions and
+        public-engagement experiences for major science venues and large public
+        events. These formats are demanding in a useful way: they require
+        scientific precision, visual clarity, and an experience design that
+        works for audiences with very different backgrounds, ages, and amounts
+        of time.
       </p>
       <div class="entry-list" role="list">
-        {exhibitionVenues.map((venue) => (
-          <article class="entry-card" role="listitem">
-            <h3>{venue.name}</h3>
-            <p>{venue.detail}</p>
-          </article>
-        ))}
+        {
+          exhibitionVenues.map((venue) => (
+            <article class="entry-card" role="listitem">
+              <h3>{venue.name}</h3>
+              <p>{venue.detail}</p>
+            </article>
+          ))
+        }
       </div>
     </article>
 
@@ -377,22 +456,24 @@ const featuredVideos: FeaturedVideo[] = [
       <p class="section-kicker">Communication formats</p>
       <h2>Talks, media, and broader public engagement</h2>
       <p>
-        Alongside exhibition work, I regularly contribute to formats that rely more directly on narrative and
-        discussion: public talks, live presentations, online workshops, interviews, and other media-facing
-        appearances. These settings call for a different skill set from museum or installation work. The aim is
-        less to build a self-guided environment and more to compress difficult ideas into a form that remains
-        accurate under time pressure while still inviting curiosity and questions.
+        Alongside exhibition work, I regularly contribute to formats that rely
+        more directly on narrative and discussion: public talks, live
+        presentations, online workshops, interviews, and other media-facing
+        appearances. These settings call for a different skill set from museum
+        or installation work. The aim is less to build a self-guided environment
+        and more to compress difficult ideas into a form that remains accurate
+        under time pressure while still inviting curiosity and questions.
       </p>
       <p>
-        That has included engagement across broad-audience science media, open online discussions such as AMAs,
-        and institutional settings where the goal is to connect frontier astrophysics with wider public and civic
-        conversations. I treat these as extensions of the same underlying problem: how to communicate uncertainty,
-        scale, modelling assumptions, and physical mechanism without flattening the science into slogans.
+        That has included engagement across broad-audience science media, open
+        online discussions such as AMAs, and institutional settings where the
+        goal is to connect frontier astrophysics with wider public and civic
+        conversations. I treat these as extensions of the same underlying
+        problem: how to communicate uncertainty, scale, modelling assumptions,
+        and physical mechanism without flattening the science into slogans.
       </p>
       <ul>
-        {engagementModes.map((item) => (
-          <li>{item}</li>
-        ))}
+        {engagementModes.map((item) => <li>{item}</li>)}
       </ul>
     </article>
 
@@ -400,17 +481,46 @@ const featuredVideos: FeaturedVideo[] = [
       <p class="section-kicker">Education and access</p>
       <h2>Schools and community-facing work</h2>
       <p>
-        School workshops and community events remain an important part of this programme. They create space for a
-        slower, more dialogic kind of engagement in which students and families can ask basic but fundamental
-        questions: what a galaxy is, why dark matter matters, how simulations differ from observations, and why
-        supercomputers are now central to astrophysics. These sessions are often where the value of clarity is
-        tested most directly. If the core structure of the science is not understandable there, it usually means
-        the explanation still needs work.
+        School workshops and community events remain an important part of this
+        programme. They create space for a slower, more dialogic kind of
+        engagement in which students and families can ask basic but fundamental
+        questions: what a galaxy is, why dark matter matters, how simulations
+        differ from observations, and why supercomputers are now central to
+        astrophysics. These sessions are often where the value of clarity is
+        tested most directly. If the core structure of the science is not
+        understandable there, it usually means the explanation still needs work.
       </p>
+
+      <div class="card" style="margin: 1.4rem 0;">
+        <span class="simulator-badge">Schools Partnership &amp; Virtual Exhibition</span>
+        <h3 style="margin: 0.2rem 0 0.5rem; font-size: 1.18rem; color: var(--text-bright);">
+          WATMO: What Are Things Made Of?
+        </h3>
+        <p style="margin-bottom: 0.85rem; font-size: 0.94rem; line-height: 1.6;">
+          In collaboration with the educational charity <strong>4wardfutures</strong> and the
+          <a href="https://www.sylvesterprimaryschool.co.uk/academy_information/ogden-trust/" target="_blank" rel="noreferrer">
+            Knowsley Central Ogden Trust Schools Partnership (Sylvester Primary Academy &amp; Roby Park Primary)
+          </a>,
+          I co-led interactive astrophysics workshops introducing young students to galaxy formation, the physics of red and blue stars,
+          and how computational simulations model the cosmos. Following the sessions, pupils created galaxy-inspired artwork displayed physically
+          at The Culture Hub (Huyton Library) and immortalised in an interactive 3D virtual exhibition.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
+          <a href="https://4fvirtual.org.uk/watmo/" target="_blank" rel="noreferrer" class="simulator-btn-primary">
+            Explore the WATMO 3D Virtual Gallery ↗
+          </a>
+          <a href="https://www.sylvesterprimaryschool.co.uk/academy_information/ogden-trust/" target="_blank" rel="noreferrer" class="simulator-btn-secondary">
+            Sylvester Primary &amp; Ogden Trust Partnership ↗
+          </a>
+        </div>
+      </div>
+
       <p>
-        I want this part of the work to be genuinely educational rather than merely inspirational. The goal is
-        not only to convey excitement, but to give audiences a more durable conceptual framework for thinking
-        about evidence, models, uncertainty, and the physical scales involved in cosmology.
+        I want this part of the work to be genuinely educational rather than
+        merely inspirational. The goal is not only to convey excitement, but to
+        give audiences a more durable conceptual framework for thinking about
+        evidence, models, uncertainty, and the physical scales involved in
+        cosmology.
       </p>
     </article>
 
@@ -418,22 +528,28 @@ const featuredVideos: FeaturedVideo[] = [
       <p class="section-kicker">Developing themes</p>
       <h2>Future directions: from galaxy formation to cosmic fine-tuning</h2>
       <p>
-        I am also interested in extending this outreach work toward more foundational questions, especially the
-        fine-tuning of the Universe for life, the role of dark energy in shaping cosmic structure, and how ideas
-        about habitability and the multiverse can be communicated responsibly to public audiences. These themes are
-        compelling because they connect front-line simulation work to questions people already ask spontaneously:
-        why the Universe has the structure it does, whether it could have been different, and what conditions are
-        required for observers like us to exist at all.
+        I am also interested in extending this outreach work toward more
+        foundational questions, especially the fine-tuning of the Universe for
+        life, the role of dark energy in shaping cosmic structure, and how ideas
+        about habitability and the multiverse can be communicated responsibly to
+        public audiences. These themes are compelling because they connect
+        front-line simulation work to questions people already ask
+        spontaneously: why the Universe has the structure it does, whether it
+        could have been different, and what conditions are required for
+        observers like us to exist at all.
       </p>
       <p>
-        That is an area I see as a developing direction rather than a completed outreach programme. The challenge
-        is to present those questions with enough conceptual ambition to be interesting, while keeping the
+        That is an area I see as a developing direction rather than a completed
+        outreach programme. The challenge is to present those questions with
+        enough conceptual ambition to be interesting, while keeping the
         underlying science and its uncertainties fully intact.
       </p>
 
       <p>
-        If you would like to discuss an exhibition, workshop, talk, or public-engagement collaboration, the best
-        way to reach me is by <a href={`mailto:${siteMeta.email}`}>email</a>.
+        If you would like to discuss an exhibition, workshop, talk, or
+        public-engagement collaboration, the best way to reach me is by <a
+          href={`mailto:${siteMeta.email}`}>email</a
+        >.
       </p>
     </article>
   </article>
