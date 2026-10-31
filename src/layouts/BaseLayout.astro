@@ -10,9 +10,31 @@ interface Props {
 }
 
 const { title, description = siteMeta.description } = Astro.props;
-const pageTitle = title === 'Home' ? siteMeta.name : `${title} | ${siteMeta.name}`;
+const pageTitle = title === 'Home' ? `${siteMeta.name} — ${siteMeta.rolePrimary}` : `${title} | ${siteMeta.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const socialImageUrl = new URL(siteMeta.socialImage, Astro.site ?? Astro.url);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteMeta.name,
+  jobTitle: 'Senior Data Scientist & Computational Physicist',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Racing Bulls Formula 1 Team',
+  },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Durham University' },
+    { '@type': 'CollegeOrUniversity', name: 'Tecnológico de Monterrey (ITESM)' },
+  ],
+  url: canonicalUrl.origin,
+  sameAs: [
+    siteMeta.linkedinUrl,
+    siteMeta.githubUrl,
+    siteMeta.scholarUrl,
+    siteMeta.adsUrl,
+  ],
+};
 ---
 
 <!doctype html>
@@ -35,6 +57,7 @@ const socialImageUrl = new URL(siteMeta.socialImage, Astro.site ?? Astro.url);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl.toString()} />
     <title>{pageTitle}</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       (() => {
         const stored = localStorage.getItem('theme-preference');
@@ -50,7 +73,9 @@ const socialImageUrl = new URL(siteMeta.socialImage, Astro.site ?? Astro.url);
       <Header currentPath={Astro.url.pathname} />
       <div class="content-column">
         <main id="main-content" class="main-content">
-          <slot />
+          <div class="content-container">
+            <slot />
+          </div>
         </main>
         <Footer />
       </div>

@@ -26,39 +26,45 @@
   const particlesConfig = {
     particles: {
       number: {
-        value: 120,
+        value: 58,
         density: {
           enable: true,
-          value_area: 800,
+          value_area: 750,
         },
       },
       color: {
-        value: '#ffffff',
+        value: ["#e0f2fe", "#93c5fd", "#ffffff"],
       },
       shape: {
         type: "circle",
-        polygon: {
-          nb_sides: 6,
-        },
       },
       opacity: {
-        value: 1,
-        random: false,
+        value: 0.62,
+        random: true,
+        anim: {
+          enable: true,
+          speed: 0.4,
+          opacity_min: 0.18,
+          sync: false,
+        },
       },
       size: {
-        value: 1,
+        value: 1.8,
         random: true,
+        anim: {
+          enable: false,
+        },
       },
       line_linked: {
         enable: true,
-        distance: 150,
-        color: '#ffffff',
-        opacity: 0.4,
-        width: 1,
+        distance: 135,
+        color: "#93c5fd",
+        opacity: 0.22,
+        width: 0.9,
       },
       move: {
         enable: true,
-        speed: 1,
+        speed: 0.52,
         direction: "none",
         random: true,
         straight: false,
@@ -81,9 +87,9 @@
       },
       modes: {
         grab: {
-          distance: 140,
+          distance: 145,
           line_linked: {
-            opacity: 1,
+            opacity: 0.55,
           },
         },
       },
@@ -123,7 +129,6 @@
     init();
   };
 
-  // Run after two frames so the hero has reached its final size before particles measure.
   const startAfterLayout = () => {
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {

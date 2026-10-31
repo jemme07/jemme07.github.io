@@ -4,358 +4,361 @@ import { siteMeta } from "../data/site";
 ---
 
 <BaseLayout
-	title="Home"
-	description="Computational physics, mathematical modelling, machine learning, cosmology, and Formula 1 data science."
+  title="Home"
+  description="Dr Jaime Salcido — Senior Data Scientist in Formula 1 and PhD Computational Physicist specialising in Bayesian inference, Gaussian processes, numerical optimisation, and simulation."
 >
-	<div class="home-flow">
-		<section class="home-intro" aria-label="Homepage introduction">
-			<p class="section-kicker">
-				Computational physics, modelling, and data science
-			</p>
-			<h1>Computational physicist and data scientist</h1>
-			<div class="home-intro-text">
-				<p>
-					I am a computational physicist and Senior Data Scientist
-					with 18+ years of experience developing ML models,
-					statistical methods, and simulation frameworks across
-					Formula 1, academic research, and engineering R&D.
-				</p>
-				<p>
-					At Racing Bulls I work as a Senior Data Scientist,
-					developing predictive models, statistical methods, and
-					machine-learning workflows for engineering applications in
-					Formula 1. Before F1, I spent six years as a Research
-					Lecturer at Liverpool John Moores University leading
-					research programmes that combined large-scale cosmological
-					simulations, Gaussian process emulators, advanced
-					mathematical models, and statistical inference on massively
-					parallel HPC systems.
-				</p>
-				<p>
-					I hold a PhD in Computational Astrophysics and an MSc in
-					Mathematical Sciences from Durham University, and a BSc in
-					Mechatronics Engineering from ITESM. My academic output
-					includes 30+ peer-reviewed publications with over 2,700
-					citations.
-				</p>
-			</div>
-		</section>
+  <div class="home-flow">
+    <section class="home-intro" aria-label="Homepage introduction">
+      <div class="home-status-row">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Senior Data Scientist · Racing Bulls Formula 1 Team
+        </span>
+      </div>
 
-		<section class="home-nav-grid" aria-label="Site navigation">
-			<a href="/f1" class="home-nav-link">
-				<strong>F1 / Data Science</strong>
-				<span
-					>Applied ML, modelling, and engineering decision support in
-					Formula 1</span
-				>
-			</a>
-			<a href="/research" class="home-nav-link">
-				<strong>Research</strong>
-				<span>All research areas, papers, and detailed write-ups</span>
-			</a>
-			<a href="/publications" class="home-nav-link">
-				<strong>Publications</strong>
-				<span>30+ peer-reviewed papers, full list with links</span>
-			</a>
-			<a href="/outreach" class="home-nav-link">
-				<strong>Outreach</strong>
-				<span
-					>Public engagement, exhibitions, and science communication</span
-				>
-			</a>
-			<a href="/about" class="home-nav-link">
-				<strong>About</strong>
-				<span>Background, contact, and profiles</span>
-			</a>
-		</section>
+      <h1>Computational decision-making under uncertainty</h1>
 
-		<section class="home-research" aria-label="Research areas">
-			<div class="home-section-heading">
-				<p class="section-kicker">Scientific research</p>
-				<h2>Cosmological simulations and large-scale structure</h2>
-				<p>
-					My academic research addresses how baryonic physics — gas
-					cooling, star formation, and AGN feedback — reshapes the
-					matter distribution on cosmological scales. I develop
-					simulation-calibrated models that disentangle these
-					astrophysical effects from the cosmological signals measured
-					by current and next-generation surveys.
-				</p>
-			</div>
+      <div class="home-intro-text">
+        <p>
+          I am a <strong>Senior Data Scientist in Formula 1</strong> and a PhD-trained
+          <strong>computational physicist</strong> with 18+ years of experience building
+          Bayesian models, Gaussian process emulators, numerical optimisation algorithms, and
+          production simulation pipelines across motorsport, scientific research, and industrial R&amp;D.
+        </p>
+        <p>
+          At <strong>Racing Bulls F1</strong>, I develop physics-informed machine learning models and
+          time-critical decision-support systems for Vehicle Performance, Aerodynamics, and Design Office
+          engineering. Previously, I spent six years as a <strong>Research Lecturer</strong> at Liverpool
+          John Moores University / University of Liverpool leading petabyte-scale cosmological simulation
+          and statistical inference programmes, following my PhD in Computational Astrophysics and MSc in
+          Mathematical Sciences at <strong>Durham University</strong>.
+        </p>
+      </div>
 
-			<article class="home-pillar">
-				<img src="/images/research-tsz.svg" alt="" loading="lazy" />
-				<div class="home-pillar-copy">
-					<p class="home-pillar-number">Latest</p>
-					<h2>
-						The cosmic thermal history from tSZ cross-correlations
-					</h2>
-					<p>
-						Cross-correlating Planck tSZ maps with galaxy surveys to
-						measure the thermal energy of ionised gas as a function
-						of redshift — a steep, sensitive probe of S₈ and AGN
-						feedback strength.
-					</p>
-					<p><a href="/research/tsz">Read the tSZ analysis →</a></p>
-				</div>
-			</article>
-			<article class="home-pillar">
-				<img
-					src="/images/research-flamingo.svg"
-					alt=""
-					loading="lazy"
-				/>
-				<div class="home-pillar-copy">
-					<p class="home-pillar-number">01</p>
-					<h2>FLAMINGO and LSS simulations</h2>
-					<p>
-						I am a core developer of FLAMINGO — one of the largest
-						cosmological hydrodynamical simulation suites ever run —
-						connecting galaxy formation physics with precision
-						cosmology and large-scale structure surveys.
-					</p>
-					<p>
-						<a href="/research/flamingo">Read about FLAMINGO →</a>
-					</p>
-				</div>
-			</article>
-			<article class="home-pillar">
-				<img src="/images/research-spk.svg" alt="" loading="lazy" />
-				<div class="home-pillar-copy">
-					<p class="home-pillar-number">02</p>
-					<h2>ANTILLES and SP(k)</h2>
-					<p>
-						I developed the ANTILLES simulations and the SP(k) power
-						spectrum model — turning expensive simulations into
-						fast, physics-grounded predictions for cosmic shear and
-						weak lensing pipelines. SP(k) is now integrated into
-						standard cosmological analysis software including CAMB
-						and the CosmoSIS standard library.
-					</p>
-					<p>
-						<a href="/research/spk">Explore ANTILLES and SP(k) →</a>
-					</p>
-				</div>
-			</article>
-			<article class="home-pillar">
-				<img src="/images/research-gws.svg" alt="" loading="lazy" />
-				<div class="home-pillar-copy">
-					<p class="home-pillar-number">03</p>
-					<h2>
-						Gravitational waves from supermassive black-hole mergers
-					</h2>
-					<p>
-						Using the <em>EAGLE</em> simulations and relativistic waveform
-						models, I predicted the low-frequency gravitational-wave signals
-						from merging black-hole binaries, showing how a LISA-class
-						mission can constrain supermassive black-hole seed masses
-						through near-seed mergers at redshifts z ∼ 1–2.
-					</p>
-					<p>
-						<a href="/research/gws"
-							>Read the GW and black-hole assembly story →</a>
-					</p>
-				</div>
-			</article>
-			<article class="home-pillar">
-				<img
-					src="/images/research-analytic-model.svg"
-					alt=""
-					loading="lazy"
-				/>
-				<div class="home-pillar-copy">
-					<p class="home-pillar-number">04</p>
-					<h2>The Universe on a Piece of Paper</h2>
-					<p>
-						A compact analytic galaxy-formation model that isolates
-						the controlling structure of galaxy growth: halo
-						assembly, feedback regulation, and the observables they
-						generate. The interactive version shows in real time how
-						those assumptions reshape the stellar mass function,
-						specific star-formation rates, and the cosmic
-						star-formation history.
-					</p>
-					<p>
-						<a href="/research/analytic-model"
-							>Explore the model and interactive plots →</a>
-					</p>
-				</div>
-			</article>
-			<article class="home-pillar">
-				<img
-					src="/images/research-habitability.svg"
-					alt="Galactic Habitable Zone in EAGLE simulations"
-					loading="lazy"
-				/>
-				<div class="home-pillar-copy">
-					<p class="home-pillar-number">05</p>
-					<h2>Galactic habitable zones and cosmic habitability</h2>
-					<p>
-						Using the EAGLE simulations, we mapped the prevalence
-						and distribution of life-friendly environments across
-						cosmic time, accounting for sterilising hazards from
-						supernovae, quasars, GRBs, and orbital disruptions. The
-						findings reveal that our solar system's location is
-						remarkably typical: efficient at creating habitable
-						planets while enjoying a quiescent, low-catastrophe
-						epoch.
-					</p>
-					<p>
-						<a href="/research#fine-tuning"
-							>Read about habitable zones and fine-tuning →</a>
-					</p>
-				</div>
-			</article>
+      <div class="hero-actions">
+        <a href="/f1" class="btn-primary">F1 &amp; Applied ML →</a>
+        <a href="/research/analytic-model" class="btn-secondary">Interactive Galaxy Simulator</a>
+        <a href="/about" class="btn-secondary">Experience &amp; CV</a>
+        <a href="/publications" class="btn-secondary">Publications (30+)</a>
+      </div>
 
-			<p class="section-nav">
-				<a href="/research">All research areas and papers →</a> ·
-				<a href="/research#visualisation">Scientific visualisation &amp; VR →</a>
-			</p>
-		</section>
+      <div class="metrics-grid" aria-label="Key career metrics">
+        <div class="metric-card">
+          <span class="metric-value">18+ yrs</span>
+          <span class="metric-label">Quantitative R&amp;D, ML &amp; Simulation</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">Formula 1</span>
+          <span class="metric-label">Senior Data Scientist · Racing Bulls</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">30+</span>
+          <span class="metric-label">Peer-Reviewed Papers · 2,700+ Citations</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">CAMB / HPC</span>
+          <span class="metric-label">Emulators in Standard Cosmo Libraries</span>
+        </div>
+      </div>
+    </section>
 
-		<section class="home-panel" aria-label="Formula 1 work">
-			<p class="section-kicker">Formula 1 and applied data science</p>
-			<h2>Machine learning and numerical optimisation in Formula 1</h2>
-			<figure class="f1-hero-figure" style="margin: 1.2rem 0 1.5rem;">
-				<img
-					src="/images/f1-vcarb-monaco.jpg"
-					alt="Visa Cash App RB Formula 1 car in the Monaco tunnel"
-					loading="lazy"
-				/>
-			</figure>
-			<p>
-				At Racing Bulls I work on predictive modelling problems in a
-				Formula 1 engineering environment. The work spans feature
-				engineering, model development, evaluation, uncertainty
-				quantification, and deployment into operational workflows.
-			</p>
-			<p>
-				The work includes predictive modelling, anomaly detection, and
-				classification workflows for high-frequency engineering data,
-				along with decision-support tooling developed in collaboration
-				with Vehicle Performance, Aerodynamics, and Design Office teams.
-			</p>
-			<p class="section-nav">
-				<a href="/f1">More on Formula 1 and applied data science →</a>
-			</p>
-		</section>
+    <section class="home-panel" aria-label="Technical stack and methods">
+      <p class="section-kicker">Core capabilities</p>
+      <h2>Quantitative methods &amp; technical stack</h2>
+      <p>
+        My work sits at the intersection of probabilistic modelling, physical priors, and
+        production software engineering — solving problems where experiments are expensive,
+        observations are noisy, and decisions carry strict time or physical constraints.
+      </p>
 
-		<section class="home-panel" aria-label="Outreach and public engagement">
-			<p class="section-kicker">Outreach</p>
-			<h2>Simulation-led public engagement</h2>
-			<p>
-				My outreach work uses the same simulations and physical models
-				that underpin my research to build exhibitions, workshops, and
-				public-facing experiences around galaxy formation,
-				supercomputing, and cosmology. The emphasis is on making the
-				logic of the science visible, not just its visuals.
-			</p>
-			<p>
-				That includes leadership and development work for
-				<a
-					href="https://www.galaxymakers.org/"
-					target="_blank"
-					rel="noreferrer">Galaxy Makers</a
-				>
-				(including our 3D pyramid hologram exhibit and interactive web tools where visitors can
-				<a
-					href="https://www.galaxymakers.org/galform.php"
-					target="_blank"
-					rel="noreferrer">create their own universe</a
-				>
-				or
-				<a
-					href="https://www.galaxymakers.org/random.php?random=gal"
-					target="_blank"
-					rel="noreferrer">make a galaxy</a
-				>
-				to see how their score compares to our real Universe), major exhibitions at the Royal Society
-				Summer Science Exhibition and the London Science Museum, schools programmes with the Ogden Trust
-				and 4wardfutures, and documentary video features produced with Tom Scott and Durham University.
-			</p>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <h3><span>01</span> Statistical Learning &amp; AI</h3>
+          <div class="pill-cloud">
+            <span class="tech-pill">Bayesian Inference</span>
+            <span class="tech-pill">Gaussian Processes</span>
+            <span class="tech-pill">Surrogate Modelling</span>
+            <span class="tech-pill">Physics-Informed ML</span>
+            <span class="tech-pill">MCMC / Monte Carlo</span>
+            <span class="tech-pill">Uncertainty Quantification</span>
+            <span class="tech-pill">Time-Series &amp; Anomaly Detection</span>
+            <span class="tech-pill">Deep Learning (PyTorch / JAX)</span>
+          </div>
+        </article>
 
-			<div
-				class="home-media-strip"
-				aria-label="Selected media and public science writing"
-			>
-				<p class="section-kicker">Global media coverage</p>
-				<h3
-					style="margin: 0.2rem 0 0.6rem; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-family: var(--font-sans); font-weight: 700;"
-				>
-					Research covered across 120+ international news outlets
-				</h3>
-				<blockquote class="media-quote">
-					“Where are the best places for life in the cosmos? A
-					universe in a supercomputer yields the answer.”
-				</blockquote>
-				<p class="media-attribution">
-					Feature article in <strong>The Conversation</strong> on our EAGLE
-					galactic habitable zone paper (MNRAS 2026), with global reporting
-					across <em>Forbes</em>, <em>NBC News</em>, <em
-						>Astronomy Magazine</em
-					>, and <em>SciTechDaily</em>.
-				</p>
-				<p class="media-action">
-					<a href="/outreach#media"
-						>Explore all news features &amp; articles →</a
-					>
-				</p>
-			</div>
+        <article class="skill-card">
+          <h3><span>02</span> Optimisation &amp; Simulation</h3>
+          <div class="pill-cloud">
+            <span class="tech-pill">Bayesian Optimisation</span>
+            <span class="tech-pill">Nonlinear &amp; Constrained Opt</span>
+            <span class="tech-pill">Multi-Objective Design</span>
+            <span class="tech-pill">Hydrodynamical Simulations</span>
+            <span class="tech-pill">Semi-Analytic Modelling</span>
+            <span class="tech-pill">Signal Processing</span>
+            <span class="tech-pill">FEA / Multi-Physics</span>
+            <span class="tech-pill">Six Sigma Black Belt</span>
+          </div>
+        </article>
 
-			<p class="section-nav">
-				<a href="/outreach"
-					>More on outreach, exhibitions, and public engagement →</a
-				>
-			</p>
-		</section>
+        <article class="skill-card">
+          <h3><span>03</span> Languages &amp; Production Infra</h3>
+          <div class="pill-cloud">
+            <span class="tech-pill">Python (NumPy, SciPy, scikit-learn)</span>
+            <span class="tech-pill">C / C++</span>
+            <span class="tech-pill">PyTorch &amp; JAX</span>
+            <span class="tech-pill">SQL &amp; R</span>
+            <span class="tech-pill">MATLAB</span>
+            <span class="tech-pill">Production ML Pipelines &amp; CI</span>
+            <span class="tech-pill">REST APIs &amp; Tooling</span>
+            <span class="tech-pill">Linux &amp; Parallel HPC</span>
+          </div>
+        </article>
+      </div>
+    </section>
 
-		<section class="home-panel" aria-label="Background">
-			<p class="section-kicker">Background</p>
-			<h2>From engineering R&amp;D to computational astrophysics</h2>
-			<p>
-				My career began in industrial R&amp;D — developing signal
-				processing and control algorithms for automotive power-train
-				systems at Delphi, and applying statistical engineering and
-				Design for Six Sigma methods to product validation at
-				Ethicon/Johnson &amp; Johnson. I then moved into mathematical
-				sciences and computational astrophysics at Durham University
-				(MSc in Mathematical Sciences, PhD in Computational
-				Astrophysics), where I developed high-performance simulation
-				software and statistical inference pipelines on petabyte-scale
-				HPC systems.
-			</p>
-			<p>
-				That mix of industrial engineering, mathematical modelling, and
-				computational astrophysics now shapes the way I approach both
-				research and applied data science: physics first, careful
-				statistical validation, and models built to be useful in
-				practice.
-			</p>
-		</section>
+    <section class="home-panel" aria-label="Formula 1 work">
+      <p class="section-kicker">Industry · Motorsport R&amp;D</p>
+      <h2>Machine learning &amp; numerical optimisation in Formula 1</h2>
 
-		<section class="home-panel" aria-label="Contact and collaboration">
-			<p class="section-kicker">Contact</p>
-			<h2>
-				Available for collaboration, speaking, and applied research
-				conversations
-			</h2>
-			<p>
-				If you would like to discuss research collaborations, technical
-				consulting, invited talks, or data-science work at the
-				intersection of physics and engineering, the best route is
-				email.
-			</p>
-			<p class="link-cluster">
-				<a href={`mailto:${siteMeta.email}`}>Email</a>
-				<span aria-hidden="true">·</span>
-				<a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer"
-					>LinkedIn</a
-				>
-				<span aria-hidden="true">·</span>
-				<a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer"
-					>Google Scholar</a
-				>
-			</p>
-		</section>
-	</div>
+      <div class="f1-feature-box">
+        <div>
+          <p style="margin-top: 0;">
+            At <strong>Racing Bulls Formula 1 Team</strong>, I own end-to-end predictive modelling
+            and optimisation workflows operating under tight championship and regulatory constraints.
+            My focus is turning high-frequency telemetry, wind-tunnel data, and physical domain rules
+            into reliable, uncertainty-aware engineering tools.
+          </p>
+          <ul class="timeline-bullets">
+            <li>
+              <strong>Bayesian optimisation &amp; physics-informed ML:</strong> Predictive algorithms
+              for component wear and performance optimisation under regulatory limits, achieving
+              sub-millimetre accuracy by coupling statistical inference with physical models.
+            </li>
+            <li>
+              <strong>High-frequency sensor &amp; wind-tunnel pipelines:</strong> Automated anomaly
+              detection, distribution-shift handling, and classification across multi-source datasets.
+            </li>
+            <li>
+              <strong>Production engineering &amp; stakeholder tooling:</strong> Automated Python pipelines,
+              CI-integrated model validation, and internal APIs/UIs for Vehicle Performance, Aerodynamics,
+              and Design Office teams.
+            </li>
+          </ul>
+          <p class="section-nav">
+            <a href="/f1">Explore Formula 1 methods &amp; architecture →</a>
+          </p>
+        </div>
+
+        <figure style="margin: 0;">
+          <img
+            src="/images/f1-vcarb-monaco.jpg"
+            alt="Visa Cash App RB Formula 1 car in the Monaco tunnel"
+            loading="lazy"
+          />
+          <figcaption style="font-size: 0.76rem; color: var(--muted); margin-top: 0.4rem;">
+            Racing Bulls VCARB Formula 1 car under the Monaco tunnel lights.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="home-research" aria-label="Selected research and interactive models">
+      <div class="home-section-heading">
+        <p class="section-kicker">Scientific research &amp; interactive artefacts</p>
+        <h2>Cosmological simulations, emulators &amp; statistical inference</h2>
+        <p>
+          My academic research addresses how baryonic physics — gas cooling, star formation, and
+          supermassive black-hole feedback — reshapes the matter distribution on cosmological scales.
+          Below are four flagship projects spanning interactive browser models, Gaussian process
+          emulators, and 300-billion-particle supercomputer simulations.
+        </p>
+      </div>
+
+      <article class="home-pillar">
+        <img
+          src="/images/research-analytic-model.svg"
+          alt="Interactive analytic galaxy-formation model curves"
+          loading="lazy"
+        />
+        <div class="home-pillar-copy">
+          <p class="home-pillar-number">Interactive Model · Live in Browser</p>
+          <h3>The Universe on a Piece of Paper</h3>
+          <p>
+            A compact analytic galaxy-formation framework (<em>Salcido, Bower &amp; Theuns 2020</em>)
+            that isolates halo assembly and feedback regulation into explicit equations. Run the
+            coupled 5-panel numerical model directly in your browser to see how feedback slopes and
+            dark energy reshape the stellar mass function and cosmic star-formation history in real time.
+          </p>
+          <p>
+            <a href="/research/analytic-model">Launch interactive simulator &amp; read the derivation →</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="home-pillar">
+        <img src="/images/research-spk.svg" alt="ANTILLES and SP(k) baryonic power spectrum suppression" loading="lazy" />
+        <div class="home-pillar-copy">
+          <p class="home-pillar-number">Surrogate Modelling · 400 Simulations</p>
+          <h3>ANTILLES &amp; SP(k): Baryonic Power Spectrum Emulator</h3>
+          <p>
+            Built on 400 hydrodynamical simulations, <strong>SP(k)</strong> (<em>Salcido et al. 2023</em>)
+            predicts baryonic suppression of the non-linear matter power spectrum anchored to halo
+            baryon fractions. Integrated into standard cosmological software including
+            <strong>CAMB</strong> and the <strong>CosmoSIS</strong> standard library, and used across
+            DES, ACT, and LSST analyses.
+          </p>
+          <p>
+            <a href="/research/spk">Explore ANTILLES &amp; SP(k) architecture →</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="home-pillar">
+        <img src="/images/research-flamingo.svg" alt="FLAMINGO cosmological simulation cosmic web" loading="lazy" />
+        <div class="home-pillar-copy">
+          <p class="home-pillar-number">Flagship HPC · 300B Particles</p>
+          <h3>The FLAMINGO Simulation Suite</h3>
+          <p>
+            Core developer of <strong>FLAMINGO</strong> — one of the largest cosmological hydrodynamical
+            simulation suites ever run (up to 2.8 Gpc boxes and 3×10<sup>11</sup> particles), with
+            subgrid galaxy formation physics calibrated via Gaussian process emulation and MCMC against
+            observed stellar mass functions and cluster gas fractions.
+          </p>
+          <p>
+            <a href="/research/flamingo">Read about FLAMINGO &amp; S₈ cosmology →</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="home-pillar">
+        <img src="/images/research-tsz.svg" alt="Cosmic thermal history from tSZ cross-correlations" loading="lazy" />
+        <div class="home-pillar-copy">
+          <p class="home-pillar-number">Latest Paper · Salcido et al. 2026</p>
+          <h3>The Cosmic Thermal History from tSZ Cross-Correlations</h3>
+          <p>
+            Cross-correlating <em>Planck</em> thermal Sunyaev–Zel'dovich maps with galaxy surveys across
+            18 FLAMINGO variants to measure tomographic electron pressure — revealing a steep ~S₈<sup>3</sup>
+            scaling and a feedback-independent low-redshift window for precision cosmology.
+          </p>
+          <p><a href="/research/tsz">Read the tSZ thermal history analysis →</a></p>
+        </div>
+      </article>
+
+      <p class="section-nav">
+        <a href="/research">All 6 research themes (including LISA Gravitational Waves &amp; Cosmic Habitability) →</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/research#visualisation">Photorealistic HST Rendering &amp; VR →</a>
+      </p>
+    </section>
+
+    <section class="home-panel" aria-label="Career trajectory">
+      <p class="section-kicker">Experience</p>
+      <h2>Career trajectory</h2>
+      <p>
+        A coherent progression from industrial sensor &amp; statistical engineering to doctoral
+        mathematics and computational cosmology, and into real-time machine learning and
+        optimisation in Formula 1.
+      </p>
+
+      <div class="timeline">
+        <article class="timeline-item timeline-current">
+          <div class="timeline-header">
+            <h3 class="timeline-role">Senior Data Scientist (Promoted Jan 2026 · Data Scientist 2025)</h3>
+            <span class="timeline-date">2025 – Present</span>
+          </div>
+          <p class="timeline-org">Racing Bulls Formula 1 Team · Milton Keynes, UK</p>
+          <p class="timeline-desc">
+            Owning physics-informed ML models, Bayesian optimisation workflows, high-frequency sensor
+            anomaly detection, and production Python pipelines supporting Vehicle Performance,
+            Aerodynamics, and Design Office engineering.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-header">
+            <h3 class="timeline-role">Research Lecturer in Computational Astrophysics &amp; Physics</h3>
+            <span class="timeline-date">2018 – 2025</span>
+          </div>
+          <p class="timeline-org">Liverpool John Moores University / University of Liverpool · UK</p>
+          <p class="timeline-desc">
+            Led simulation and statistical inference programmes (ANTILLES, SP(k), FLAMINGO, BAHAMAS);
+            built Gaussian process and neural surrogate models on petabyte-scale HPC datasets; taught
+            graduate courses in numerical methods, statistical inference, and optimisation.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-header">
+            <h3 class="timeline-role">PhD in Computational Astrophysics &amp; MSc in Mathematical Sciences</h3>
+            <span class="timeline-date">2013 – 2018</span>
+          </div>
+          <p class="timeline-org">Institute for Computational Cosmology · Durham University, UK</p>
+          <p class="timeline-desc">
+            MSc (Merit) in probability, statistics, optimisation, and mathematical physics, followed by
+            PhD modelling supermassive black-hole gravitational waves and dark-energy multiverse
+            cosmology with the EAGLE hydrodynamical simulations.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-header">
+            <h3 class="timeline-role">Senior Components Engineer (Ethicon / J&amp;J) &amp; R&amp;D Engineer (Delphi)</h3>
+            <span class="timeline-date">2008 – 2013</span>
+          </div>
+          <p class="timeline-org">Johnson &amp; Johnson Medical Devices &amp; Delphi Automotive R&amp;D · Mexico</p>
+          <p class="timeline-desc">
+            Applied Design for Six Sigma (Black Belt), statistical process control, and FEA to medical
+            device validation at Ethicon; developed powertrain sensor signal-processing algorithms at
+            Delphi (1 patent application, 4 records of invention). BSc in Mechatronics Engineering
+            (First-Class Honours, ITESM).
+          </p>
+        </article>
+      </div>
+
+      <p class="section-nav">
+        <a href="/about">Full experience, education, and credentials →</a>
+      </p>
+    </section>
+
+    <section class="home-panel" aria-label="Public engagement and media">
+      <p class="section-kicker">Public engagement &amp; media impact</p>
+      <h2>Science communication &amp; international press</h2>
+      <p>
+        Alongside technical research, I have led interactive exhibitions at the
+        <strong>Royal Society Summer Science Exhibition</strong> and the <strong>London Science Museum</strong>
+        (including the <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Galaxy Makers</a>
+        3D hologram console and VR tours), co-authored public explainers for <em>The Conversation</em>,
+        and featured in documentaries with Tom Scott (2.5M+ views) and Durham University.
+      </p>
+
+      <div class="home-media-strip" aria-label="Selected media and public science writing">
+        <p class="section-kicker">120+ Global News Outlets</p>
+        <blockquote class="media-quote">
+          “Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer.”
+        </blockquote>
+        <p class="media-attribution">
+          Featured in <strong>The Conversation</strong>, <em>Forbes</em>, <em>NBC News</em>,
+          <em>Astronomy Magazine</em>, and <em>SciTechDaily</em>.
+        </p>
+        <p class="media-action" style="margin-bottom: 0;">
+          <a href="/outreach">Explore exhibitions, documentaries &amp; press coverage →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="home-panel" aria-label="Contact and collaboration">
+      <p class="section-kicker">Get in touch</p>
+      <h2>Collaboration, quantitative R&amp;D &amp; speaking</h2>
+      <p>
+        For discussions around quantitative research, applied machine learning, research collaborations,
+        or invited talks, feel free to reach out directly.
+      </p>
+      <div class="hero-actions">
+        <a href={`mailto:${siteMeta.email}`} class="btn-primary">Email Jaime →</a>
+        <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer" class="btn-secondary">LinkedIn</a>
+        <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer" class="btn-secondary">Google Scholar</a>
+        <a href={siteMeta.githubUrl} target="_blank" rel="noreferrer" class="btn-secondary">GitHub</a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

@@ -3,102 +3,310 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteMeta } from '../../data/site';
 ---
 
-<BaseLayout title="About" description="Background and experience of Dr Jaime Salcido — computational physics, mathematical modelling, Formula 1 data science, and astrophysics research.">
-  <h1>About</h1>
-  <div class="prose">
-    <p>
-      I am a computational physicist and Senior Data Scientist with 18+ years of experience across
-      Formula 1, academic research, and industrial engineering. My work spans physics-based simulation,
-      machine learning, numerical optimisation, and statistical inference — applied to problems ranging
-      from galaxy formation to vehicle performance in motorsport.
-    </p>
+<BaseLayout
+  title="Experience & CV"
+  description="Professional experience, technical stack, education, and credentials of Dr Jaime Salcido — Senior Data Scientist in Formula 1 and PhD Computational Physicist."
+>
+  <p class="section-kicker">Profile &amp; Curriculum Vitae</p>
+  <h1>Experience, skills &amp; credentials</h1>
+  <p class="page-intro">
+    I am a <strong>Senior Data Scientist in Formula 1</strong> and a PhD-trained
+    <strong>computational physicist</strong> with 18+ years of experience applying Bayesian
+    inference, Gaussian processes, numerical optimisation, and simulation to complex physical
+    and engineering systems.
+  </p>
 
-    <h2>Current role</h2>
-    <p>
-      Since January 2025 I have been working at the <strong>Racing Bulls Formula 1 Team</strong> in
-      Milton Keynes, initially as a Data Scientist and from January 2026 as a Senior Data Scientist.
-      My day-to-day involves developing physics-informed predictive models using numerical optimisation,
-      owning end-to-end ML pipelines (data ingestion, feature engineering, model development, deployment,
-      and maintenance), and partnering with Vehicle Performance, Aerodynamics, and Design Office teams
-      to deliver data-driven performance solutions.
-    </p>
-
-    <h2>Academic career</h2>
-    <p>
-      From 2018 to 2025 I was a <strong>Research Lecturer in Computational Astrophysics</strong> at the
-      Astrophysics Research Institute, Liverpool John Moores University / University of Liverpool.
-      This role combined research and teaching: I developed machine learning surrogate models (Gaussian
-      processes, neural networks) to replace expensive simulations, designed optimisation algorithms for
-      high-dimensional parameter estimation, led large-scale simulation frameworks in C++ and Python on
-      HPC systems, and taught MSc/PhD courses in numerical methods, optimisation, and mathematical modelling.
-      I published 30+ peer-reviewed papers (2,700+ citations) and held research grants from STFC and the
-      European Research Council.
-    </p>
-    <p>
-      Before that, my <strong>doctoral research at Durham University's Institute for Computational
-      Cosmology</strong> (2014–2018) focused on galaxy formation and the co-evolution of supermassive
-      black holes, using the EAGLE hydrodynamical simulations. My PhD produced predictions for
-      <a href="/research/gws">gravitational waves from supermassive black hole mergers</a> and
-      explored how galaxy formation depends on the value of the cosmological constant.
-    </p>
-
-    <h2>Education</h2>
-    <ul>
-      <li>
-        <strong>PhD in Computational Astrophysics</strong> — Durham University, 2014–2018
-      </li>
-      <li>
-        <strong>MSc in Mathematical Sciences (Merit)</strong> — Durham University, 2013–2014.
-        Specialised in probability, statistics, computational mathematics, optimisation, and mathematical physics.
-      </li>
-      <li>
-        <strong>BSc in Mechatronics Engineering (First-Class Honours)</strong> — Monterrey Institute of
-        Technology (Tecnológico de Monterrey), Mexico, 2002–2007. Focus on control systems, numerical
-        methods, engineering simulation, and applied mathematics.
-      </li>
-    </ul>
-
-    <h2>Earlier engineering career</h2>
-    <p>
-      Before moving into academia I worked in industrial R&amp;D in Mexico. As a
-      <strong>Senior Components Engineer at Ethicon Inc. (Johnson &amp; Johnson)</strong> (2010–2013)
-      I led mechanical design optimisation of medical devices using Finite Element Analysis and Design
-      for Six Sigma methods. As a <strong>Product Design R&amp;D Engineer at Delphi Automotive Systems
-      Mexico Technical Centre</strong> (2008–2009) I developed signal processing and control algorithms
-      for advanced automotive sensor systems, contributing to one patent application and four Records
-      of Invention.
-    </p>
-
-    <h2>Public engagement and outreach</h2>
-    <p>
-      I have led science communication and public engagement initiatives throughout my research career,
-      designing interactive exhibitions and visualisations for general audiences. Venues include:
-    </p>
-    <ul>
-      <li>Royal Society Summer Science Exhibition (London)</li>
-      <li>London Science Museum</li>
-      <li>Leiden Observatory (Netherlands)</li>
-      <li>STFC Daresbury Laboratory</li>
-    </ul>
-    <p>
-      More details on the <a href="/outreach">Outreach page</a>.
-    </p>
-
-    <h2>Contact</h2>
-    <p>
-      The best way to reach me is by <a href={`mailto:${siteMeta.email}`}>email</a>.
-      You can also connect via
-      <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer"> LinkedIn</a>,
-      browse publications on
-      <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer"> Google Scholar</a>,
-      or follow code and technical projects on
-      <a href={siteMeta.githubUrl} target="_blank" rel="noreferrer"> GitHub</a>.
-    </p>
-
-    <h2>Music</h2>
-    <p>
-      Outside of modelling and simulation, I am a drummer. Engaging with music provides a creative
-      and rhythmic counterbalance to long computational development cycles.
-    </p>
+  <div class="hero-actions" style="margin-bottom: 2rem;">
+    <a href={`mailto:${siteMeta.email}`} class="btn-primary">Contact via Email →</a>
+    <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer" class="btn-secondary">LinkedIn Profile</a>
+    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer" class="btn-secondary">Google Scholar (2,700+ Citations)</a>
+    <a href={siteMeta.githubUrl} target="_blank" rel="noreferrer" class="btn-secondary">GitHub</a>
+    <a href="/publications" class="btn-secondary">Full Publication List (30+)</a>
   </div>
+
+  <section class="research-section" aria-label="Professional experience">
+    <p class="section-kicker">Career History</p>
+    <h2>Professional experience</h2>
+
+    <div class="timeline">
+      <article class="timeline-item timeline-current">
+        <div class="timeline-header">
+          <h3 class="timeline-role">Senior Data Scientist</h3>
+          <span class="timeline-date">Jan 2026 – Present</span>
+        </div>
+        <p class="timeline-org">Data Science Group · Racing Bulls Formula 1 Team · Milton Keynes, UK</p>
+        <ul class="timeline-bullets">
+          <li>
+            Own predictive models using Bayesian optimisation and machine learning for time-critical
+            engineering decisions, delivering quantifiable performance improvements under uncertainty.
+          </li>
+          <li>
+            Lead physics-informed predictive algorithms for component wear prediction and optimisation
+            under FIA regulatory constraints, achieving sub-millimetre accuracy by coupling statistical
+            inference with physical modelling.
+          </li>
+          <li>
+            Define and maintain automated Python pipelines for real-time and post-session analysis,
+            enabling rapid, repeatable insights across complex multi-source datasets.
+          </li>
+          <li>
+            Lead peer review and productionisation of ML code, maintaining coding standards, integrating
+            CI checks, and developing internal APIs and user interfaces for Vehicle Performance,
+            Aerodynamics, and Design Office stakeholders.
+          </li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tech-pill">Bayesian Optimisation</span>
+          <span class="tech-pill">Physics-Informed ML</span>
+          <span class="tech-pill">Gaussian Processes</span>
+          <span class="tech-pill">Python / CI / APIs</span>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-header">
+          <h3 class="timeline-role">Data Scientist</h3>
+          <span class="timeline-date">Jan 2025 – Dec 2025</span>
+        </div>
+        <p class="timeline-org">Data Science Group · Racing Bulls Formula 1 Team · Milton Keynes, UK</p>
+        <ul class="timeline-bullets">
+          <li>
+            Developed classification, anomaly-detection, and predictive modelling workflows across
+            high-frequency car telemetry and wind-tunnel test datasets to inform aerodynamic and
+            vehicle-performance development decisions.
+          </li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tech-pill">High-Frequency Telemetry</span>
+          <span class="tech-pill">Anomaly Detection</span>
+          <span class="tech-pill">Wind-Tunnel Analytics</span>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-header">
+          <h3 class="timeline-role">Research Lecturer in Computational Astrophysics &amp; Physics</h3>
+          <span class="timeline-date">Oct 2018 – Jan 2025</span>
+        </div>
+        <p class="timeline-org">Astrophysics Research Institute · Liverpool John Moores University / University of Liverpool · UK</p>
+        <ul class="timeline-bullets">
+          <li>
+            Built machine learning surrogate models (Gaussian processes, neural networks) to replace
+            expensive hydrodynamical simulations, reducing evaluation times by orders of magnitude while
+            preserving physical accuracy (<a href="/research/spk">ANTILLES &amp; SP(k)</a>, deployed in
+            official CAMB and CosmoSIS libraries).
+          </li>
+          <li>
+            Core developer of the flagship <a href="/research/flamingo">FLAMINGO</a> simulation suite
+            (up to 300 billion particles), developing statistical models, MCMC parameter estimation,
+            and <a href="/research/tsz">tSZ cross-correlation pipelines</a> on petabyte-scale HPC datasets.
+          </li>
+          <li>
+            Designed and implemented numerical optimisation algorithms for nonlinear, high-dimensional
+            parameter estimation with rigorous uncertainty quantification.
+          </li>
+          <li>
+            Published 30+ peer-reviewed papers (2,700+ citations), co-investigated STFC and European
+            Research Council grants, and taught graduate/undergraduate courses in statistical inference,
+            numerical methods, and mathematical physics.
+          </li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tech-pill">Gaussian Process Emulators</span>
+          <span class="tech-pill">MCMC / Bayesian Inference</span>
+          <span class="tech-pill">Python &amp; C++</span>
+          <span class="tech-pill">Petabyte HPC</span>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-header">
+          <h3 class="timeline-role">Postgraduate Researcher (Computational Cosmology)</h3>
+          <span class="timeline-date">Sep 2014 – Sep 2018</span>
+        </div>
+        <p class="timeline-org">Institute for Computational Cosmology (ICC) · Durham University · UK</p>
+        <ul class="timeline-bullets">
+          <li>
+            Developed parallel Monte Carlo and physical modelling pipelines on supercomputing clusters
+            for the <em>EAGLE</em> simulation project.
+          </li>
+          <li>
+            Predicted low-frequency <a href="/research/gws">gravitational-wave signals from supermassive
+            black-hole mergers</a> for the ESA LISA mission, and authored <a href="/research/analytic-model">analytic
+            galaxy-formation</a> and dark-energy fine-tuning models.
+          </li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tech-pill">EAGLE Simulations</span>
+          <span class="tech-pill">Gravitational Waves (LISA)</span>
+          <span class="tech-pill">Analytic Modelling</span>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-header">
+          <h3 class="timeline-role">Senior Components Engineer, New Products Introduction</h3>
+          <span class="timeline-date">Sep 2010 – Sep 2013</span>
+        </div>
+        <p class="timeline-org">Ethicon Inc. (Johnson &amp; Johnson) · Chihuahua, Mexico</p>
+        <ul class="timeline-bullets">
+          <li>
+            Led mechanical design optimisation and validation of medical devices using Finite Element
+            Analysis (FEA), Design for Six Sigma (Black Belt), and statistical process control.
+          </li>
+          <li>
+            Analysed high-volume manufacturing and test data to identify root causes and optimise
+            production processes across cross-functional engineering teams.
+          </li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tech-pill">Six Sigma Black Belt</span>
+          <span class="tech-pill">Statistical Process Control</span>
+          <span class="tech-pill">FEA / Design Optimisation</span>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="timeline-header">
+          <h3 class="timeline-role">Product Design R&amp;D Engineer, Advanced Powertrain Systems</h3>
+          <span class="timeline-date">Jan 2008 – Nov 2009</span>
+        </div>
+        <p class="timeline-org">Delphi Automotive Systems — Mexico Technical Centre · Chihuahua, Mexico</p>
+        <ul class="timeline-bullets">
+          <li>
+            Designed and developed automotive sensor technologies, applying mathematical modelling and
+            signal-processing algorithms for system optimisation.
+          </li>
+          <li>
+            Implemented numerical methods and statistical validation for sensor characterisation;
+            contributed to intellectual property (<strong>1 patent application and 4 Records of Invention</strong>).
+          </li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tech-pill">Signal Processing</span>
+          <span class="tech-pill">Sensor R&amp;D</span>
+          <span class="tech-pill">1 Patent + 4 ROIs</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="research-section" aria-label="Education">
+    <p class="section-kicker">Academic Training</p>
+    <h2>Education</h2>
+
+    <div class="cards">
+      <article class="card">
+        <p class="entry-date">2014 – 2018 · Durham University</p>
+        <h3>PhD in Computational Astrophysics</h3>
+        <p>
+          <strong>Institute for Computational Cosmology (ICC)</strong>. Thesis on cosmological
+          hydrodynamical simulations of galaxy formation, dark energy, and supermassive black-hole
+          gravitational waves. Supervised by Prof. Richard G. Bower &amp; Prof. Tom Theuns.
+        </p>
+      </article>
+
+      <article class="card">
+        <p class="entry-date">2013 – 2014 · Durham University</p>
+        <h3>MSc in Mathematical Sciences (Merit)</h3>
+        <p>
+          <strong>Department of Mathematical Sciences</strong>. Specialised in probability, statistical
+          modelling, numerical and nonlinear optimisation, mathematical finance, game theory, and
+          mathematical physics.
+        </p>
+      </article>
+
+      <article class="card">
+        <p class="entry-date">2002 – 2007 · Tecnológico de Monterrey (ITESM)</p>
+        <h3>BSc in Mechatronics Engineering</h3>
+        <p>
+          <strong>Graduated with First-Class Honours</strong>. Focus on control systems, signal
+          processing, numerical methods, mechanical/electronic design, and engineering simulation.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="research-section" aria-label="Technical skills">
+    <p class="section-kicker">Technical Capabilities</p>
+    <h2>Skills &amp; tools matrix</h2>
+
+    <div class="skills-grid">
+      <article class="skill-card">
+        <h3><span>01</span> Statistical Modelling &amp; Inference</h3>
+        <div class="pill-cloud">
+          <span class="tech-pill">Bayesian Inference</span>
+          <span class="tech-pill">MCMC &amp; Nested Sampling</span>
+          <span class="tech-pill">Monte Carlo Simulation</span>
+          <span class="tech-pill">Time-Series Analysis</span>
+          <span class="tech-pill">Hypothesis Testing</span>
+          <span class="tech-pill">Design of Experiments (DoE)</span>
+          <span class="tech-pill">Uncertainty Quantification</span>
+        </div>
+      </article>
+
+      <article class="skill-card">
+        <h3><span>02</span> Machine Learning &amp; Optimisation</h3>
+        <div class="pill-cloud">
+          <span class="tech-pill">Gaussian Processes</span>
+          <span class="tech-pill">Bayesian Optimisation</span>
+          <span class="tech-pill">Surrogate &amp; Emulator Models</span>
+          <span class="tech-pill">Physics-Informed ML</span>
+          <span class="tech-pill">Nonlinear &amp; Multi-Objective Opt</span>
+          <span class="tech-pill">Deep Learning (PyTorch / JAX)</span>
+          <span class="tech-pill">Anomaly Detection</span>
+        </div>
+      </article>
+
+      <article class="skill-card">
+        <h3><span>03</span> Software, HPC &amp; Engineering</h3>
+        <div class="pill-cloud">
+          <span class="tech-pill">Python (NumPy, SciPy, scikit-learn, Pandas)</span>
+          <span class="tech-pill">C / C++</span>
+          <span class="tech-pill">SQL &amp; R</span>
+          <span class="tech-pill">MATLAB</span>
+          <span class="tech-pill">Git &amp; CI/CD Pipelines</span>
+          <span class="tech-pill">Linux &amp; Parallel HPC</span>
+          <span class="tech-pill">CFD / FEA / Multi-Physics</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="research-section" aria-label="Honours, patents and interests">
+    <p class="section-kicker">Distinctions &amp; Beyond Work</p>
+    <h2>Patents, public engagement &amp; music</h2>
+
+    <div class="cards">
+      <article class="card">
+        <p class="entry-date">Industrial IP &amp; Quality</p>
+        <h3>Patent &amp; Six Sigma Black Belt</h3>
+        <p>
+          Co-inventor on <strong>1 automotive sensor patent application</strong> and
+          <strong>4 Records of Invention</strong> at Delphi Automotive Systems, and certified in
+          <strong>Design for Six Sigma (Black Belt)</strong> at Johnson &amp; Johnson.
+        </p>
+      </article>
+
+      <article class="card">
+        <p class="entry-date">Science Communication</p>
+        <h3>Exhibitions &amp; Global Media</h3>
+        <p>
+          Co-creator of the <a href="/outreach#galaxy-makers">Galaxy Makers</a> exhibition at the
+          <strong>Royal Society Summer Science Exhibition</strong> and <strong>London Science Museum</strong>,
+          with research covered across 120+ global outlets.
+        </p>
+      </article>
+
+      <article class="card">
+        <p class="entry-date">27+ Years</p>
+        <h3>Drumming &amp; Audio / DSP</h3>
+        <p>
+          Outside of quantitative modelling, I have been a drummer and musician for over 27 years,
+          with hands-on experience in live performance, studio recording, and digital audio signal
+          processing.
+        </p>
+      </article>
+    </div>
+  </section>
 </BaseLayout>

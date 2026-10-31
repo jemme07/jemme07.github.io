@@ -9,6 +9,25 @@ const ids = {
 ---
 
 <section class="plotly-embed-shell" aria-label="The Universe on a Piece of Paper interactive plots">
+  <div class="plotly-preset-bar" aria-label="Preset physical scenarios">
+    <span class="plotly-preset-label">Presets:</span>
+    <button type="button" class="plotly-preset-btn is-active" data-preset="fiducial">
+      Fiducial Universe
+    </button>
+    <button type="button" class="plotly-preset-btn" data-preset="weak-sn">
+      Weak Stellar Feedback
+    </button>
+    <button type="button" class="plotly-preset-btn" data-preset="strong-agn">
+      Aggressive AGN Quenching
+    </button>
+    <button type="button" class="plotly-preset-btn" data-preset="high-lambda">
+      Extreme Dark Energy (5× Λ₀)
+    </button>
+    <button type="button" class="plotly-preset-btn" data-preset="cosmic-noon">
+      Cosmic Noon (t = 3.5 Gyr)
+    </button>
+  </div>
+
   <div class="plotly-dashboard">
     <aside class="plotly-controls" aria-label="Interactive model controls">
       <h3>Efficiency parameters</h3>
@@ -559,8 +578,41 @@ const ids = {
           const observed = { moustakas, baldry, gilbank, csfr };
           const renderCurrent = () => render(observed);
 
+          const presets = {
+            fiducial: { epsN: 0.18, alpha: 1.5, beta: 0.65, logMCrit: 11.8, lambdaFactor: 1.0, time: 13.8 },
+            'weak-sn': { epsN: 0.24, alpha: 0.55, beta: 0.65, logMCrit: 11.8, lambdaFactor: 1.0, time: 13.8 },
+            'strong-agn': { epsN: 0.22, alpha: 1.5, beta: 0.92, logMCrit: 11.3, lambdaFactor: 1.0, time: 13.8 },
+            'high-lambda': { epsN: 0.18, alpha: 1.5, beta: 0.65, logMCrit: 11.8, lambdaFactor: 5.0, time: 13.8 },
+            'cosmic-noon': { epsN: 0.18, alpha: 1.5, beta: 0.65, logMCrit: 11.8, lambdaFactor: 1.0, time: 3.5 },
+          };
+
+          const presetButtons = document.querySelectorAll('.plotly-preset-btn');
+
+          presetButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const key = btn.getAttribute('data-preset');
+              const p = presets[key];
+              if (!p) return;
+
+              controls.epsN.value = String(p.epsN);
+              controls.alpha.value = String(p.alpha);
+              controls.beta.value = String(p.beta);
+              controls.logMCrit.value = String(p.logMCrit);
+              controls.lambdaFactor.value = String(p.lambdaFactor);
+              controls.time.value = String(p.time);
+
+              presetButtons.forEach((b) => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+
+              renderCurrent();
+            });
+          });
+
           for (const element of Object.values(controls)) {
-            element.addEventListener('input', renderCurrent);
+            element.addEventListener('input', () => {
+              presetButtons.forEach((b) => b.classList.remove('is-active'));
+              renderCurrent();
+            });
           }
 
           renderCurrent();

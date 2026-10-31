@@ -4,15 +4,17 @@ import { siteMeta } from '../data/site';
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <p>
-      <strong>{siteMeta.name}</strong> · Computational astrophysics, scientific visualisation, and applied data science
+    <p class="footer-copy">
+      <strong>{siteMeta.name}</strong> · Senior Data Scientist (F1) &amp; Computational Physicist
     </p>
     <p class="footer-links">
       <a href={`mailto:${siteMeta.email}`}>Email</a>
       <span aria-hidden="true">·</span>
+      <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+      <span aria-hidden="true">·</span>
       <a href={siteMeta.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
       <span aria-hidden="true">·</span>
-      <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a>
+      <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Scholar</a>
       <span aria-hidden="true">·</span>
       <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>
     </p>
