@@ -2,10 +2,10 @@ export const siteMeta = {
   name: 'Dr Jaime Salcido',
   shortName: 'Jaime Salcido',
   rolePrimary: 'Senior Data Scientist · Formula 1',
-  roleSecondary: 'PhD Computational Physics · Bayesian ML & Optimisation',
-  title: 'Senior Data Scientist (F1) · PhD in Computational Physics · Bayesian ML & Optimisation',
+  roleSecondary: 'Bayesian Inference, Optimisation & Simulation · PhD Physics',
+  title: 'Senior Data Scientist (F1) · Bayesian Inference, Optimisation & Computational Physics',
   description:
-    'Portfolio and research of Dr Jaime Salcido — Senior Data Scientist in Formula 1 and PhD computational physicist specialising in Bayesian inference, Gaussian processes, numerical optimisation, and large-scale cosmological simulations.',
+    'Dr Jaime Salcido — Senior Data Scientist at Racing Bulls Formula 1 Team and PhD computational physicist. 18+ years building Bayesian models, Gaussian process emulators, numerical optimisation systems, and petabyte-scale simulations.',
   socialImage: '/images/cosmo-hero.jpg',
   email: 'jaime.salcido@gmail.com',
   scholarUrl: 'https://scholar.google.com/citations?user=YIPgsjcAAAAJ&hl=en',

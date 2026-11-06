@@ -4,30 +4,30 @@ export type ResearchProject = {
 };
 
 export const researchThemes: string[] = [
-  'Baryonic feedback and its impact on cosmological observables.',
-  'Large-scale structure inference from simulations and survey data.',
-  'Simulation-based inference for robust parameter constraints under uncertainty.',
+  'Surrogate modelling (Gaussian processes and JAX neural emulators) for expensive physical simulators.',
+  'High-dimensional Bayesian inference and MCMC calibration under observational and physical systematics.',
+  'Petabyte-scale hydrodynamical simulations of cosmological structure formation and baryonic feedback.',
 ];
 
 export const selectedProjects: ResearchProject[] = [
   {
-    name: 'ANTILLES',
+    name: 'ANTILLES & SP(k)',
     summary:
-      'Simulation and modelling work aimed at improving how baryonic processes are represented when interpreting large-scale structure measurements.',
+      '400-simulation hydrodynamical suite and Gaussian process emulator predicting non-linear baryonic power-spectrum suppression; integrated into official CAMB, CosmoSIS, and LSST-DESC CCL pipelines.',
   },
   {
-    name: 'SP(k)',
+    name: 'FLAMINGO',
     summary:
-      'Methods for understanding how astrophysical effects propagate into power-spectrum level observables and downstream cosmological interpretation.',
+      'Flagship 300-billion-particle cosmological simulation suite calibrated via Gaussian process emulation and MCMC against galaxy and cluster observables (2.3 PB public data release).',
   },
   {
-    name: 'FLAMINGO-related work',
+    name: 'tSZ Cosmic Thermal History',
     summary:
-      'Use of large hydrodynamical simulation suites to test analysis pipelines, compare model choices, and quantify uncertainty.',
+      'Tomographic cross-correlation of Planck thermal Sunyaev–Zel’dovich maps with galaxy surveys across 18 FLAMINGO variants to break the S₈–baryonic feedback degeneracy.',
   },
   {
-    name: 'DES contributions',
+    name: 'The Universe on a Piece of Paper',
     summary:
-      'Contributions to analysis and interpretation workflows supporting robust large-survey cosmology in the presence of realistic systematics.',
+      'Closed-form dynamical framework isolating dark-matter halo assembly from baryonic feedback efficiency, deployed as a real-time interactive browser model.',
   },
 ];

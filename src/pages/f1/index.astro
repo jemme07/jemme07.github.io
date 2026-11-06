@@ -5,19 +5,22 @@ import { siteMeta } from '../../data/site';
 
 <BaseLayout
   title="F1 & Applied ML"
-  description="Formula 1 data science, Bayesian optimisation, physics-informed machine learning, and production decision-support systems at Racing Bulls F1."
+  description="Formula 1 data science, Bayesian optimisation, Gaussian process aerodynamic mapping, physics-informed machine learning, and production decision systems at Racing Bulls F1."
 >
   <p class="section-kicker">Industry · Motorsport &amp; Quantitative Engineering</p>
   <h1>Formula 1 &amp; applied data science</h1>
   <p class="page-intro">
-    At the <strong>Racing Bulls Formula 1 Team</strong> (Milton Keynes), I work as a
-    <strong>Senior Data Scientist</strong> building predictive models, Bayesian optimisation
-    workflows, and statistical inference systems that operate under strict time, physical, and
-    regulatory constraints.
+    Modern Formula 1 is one of the most demanding environments in applied data science. Every race
+    weekend and factory development cycle generates terabytes of multi-rate telemetry, wind-tunnel
+    measurements, and simulation outputs — while FIA cost-cap rules, Aerodynamic Testing Restrictions,
+    and technical regulations impose strict limits on physical experimentation and legal car setup.
   </p>
   <p class="page-intro">
-    Because specific car parameters and competitive workflows are proprietary, this page outlines
-    the underlying mathematical problem classes, modelling architecture, and engineering lifecycle.
+    As a <strong>Senior Data Scientist</strong> at the <strong>Racing Bulls Formula 1 Team</strong>
+    (Milton Keynes), I architect and own end-to-end probabilistic models, surrogate emulators, and
+    numerical optimisation systems that translate noisy physical data into high-confidence engineering
+    decisions. While proprietary car parameters and competitive workflows remain confidential, the
+    sections below detail the mathematical problem classes and system architectures I lead.
   </p>
 
   <figure class="f1-hero-figure">
@@ -27,8 +30,9 @@ import { siteMeta } from '../../data/site';
       loading="eager"
     />
     <figcaption>
-      Racing Bulls Formula 1 car under the Monaco tunnel lights — where high-frequency telemetry,
-      aerodynamic testing, and physical modelling converge under millisecond and sub-millimetre tolerances.
+      Racing Bulls VCARB Formula 1 car under the Monaco tunnel lights — where high-frequency sensor
+      streams, aerodynamic mapping, and physical wear models converge under millisecond and
+      sub-millimetre tolerances.
     </figcaption>
   </figure>
 
@@ -36,8 +40,8 @@ import { siteMeta } from '../../data/site';
     <p class="section-kicker">System Architecture</p>
     <h3>Closed-Loop Quantitative Engineering Pipeline</h3>
     <p>
-      From noisy multi-rate telemetry and wind-tunnel experiments to calibrated surrogate models
-      and real-time engineering decisions.
+      From noisy multi-rate telemetry and wind-tunnel test campaigns to physics-informed surrogates
+      and risk-constrained engineering decisions.
     </p>
     <svg
       class="f1-pipeline-svg"
@@ -69,9 +73,9 @@ import { siteMeta } from '../../data/site';
       <rect x="244" y="20" width="200" height="125" rx="10" fill="url(#boxGrad)" stroke="#334155" stroke-width="1.5" />
       <text x="260" y="46" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">02 / SIGNAL QUALITY</text>
       <text x="260" y="68" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="700">Anomaly &amp; Shift Control</text>
-      <text x="260" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Automated fault detection</text>
-      <text x="260" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Sim-to-track shift handling</text>
-      <text x="260" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Feature conditioning</text>
+      <text x="260" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Automated fault isolation</text>
+      <text x="260" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Tunnel-to-track shift</text>
+      <text x="260" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Non-stationary filtering</text>
 
       <line x1="444" y1="82" x2="472" y2="82" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowHead)" />
 
@@ -79,9 +83,9 @@ import { siteMeta } from '../../data/site';
       <rect x="478" y="20" width="200" height="125" rx="10" fill="url(#boxGrad)" stroke="#0284c7" stroke-width="1.8" />
       <text x="494" y="46" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">03 / INFERENCE &amp; ML</text>
       <text x="494" y="68" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="700">Physics-Informed Models</text>
-      <text x="494" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Gaussian process surrogates</text>
-      <text x="494" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Physical conservation priors</text>
-      <text x="494" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Calibrated uncertainty (UQ)</text>
+      <text x="494" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• GP aerodynamic emulators</text>
+      <text x="494" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Mechanical &amp; wear priors</text>
+      <text x="494" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Calibrated posteriors (UQ)</text>
 
       <line x1="678" y1="82" x2="706" y2="82" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowHead)" />
 
@@ -90,120 +94,135 @@ import { siteMeta } from '../../data/site';
       <text x="728" y="46" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="700">04 / DECISION LOOP</text>
       <text x="728" y="68" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="700">Constrained Optimisation</text>
       <text x="728" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Bayesian optimisation</text>
-      <text x="728" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Sub-mm regulatory margins</text>
+      <text x="728" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Sub-mm legality bounds</text>
       <text x="728" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Production APIs &amp; CI</text>
 
       <!-- Feedback Loop Arrow -->
       <path d="M 810 145 L 810 172 L 110 172 L 110 150" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,5" marker-end="url(#arrowHead)" />
       <text x="460" y="167" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10.5">
-        ACTIVE LEARNING &amp; TRACKSIDE VALIDATION FEEDBACK LOOP
+        SEQUENTIAL EXPERIMENTAL DESIGN &amp; TRACKSIDE VALIDATION LOOP
       </text>
     </svg>
   </div>
 
-  <h2>Core problem areas &amp; methodologies</h2>
+  <h2>Core problem classes &amp; technical ownership</h2>
   <div class="cards" aria-label="Formula 1 data science areas">
     <article class="card">
-      <p class="entry-date">01 · Hybrid Modelling</p>
-      <h3>Physics-informed ML &amp; wear prediction</h3>
+      <p class="entry-date">01 · Hybrid Physics-Statistical Inference</p>
+      <h3>Regulatory margin &amp; component wear modelling</h3>
       <p>
-        Pure black-box models degrade rapidly when extrapolating across new circuit profiles or
-        setup regimes. I design hybrid models that embed physical mechanics and conservation laws
-        directly into statistical learning — including component wear prediction under FIA
-        regulatory constraints, achieving sub-millimetre accuracy with calibrated uncertainty bands.
+        In ground-effect Formula 1 cars, running closer to the track surface unlocks significant
+        aerodynamic performance, but exceeding FIA plank and skid wear limits results in immediate
+        disqualification. Purely empirical machine learning fails when extrapolating to new circuit
+        profiles, bump spectra, or fuel-load regimes. I lead the development of hybrid models that
+        couple physical mechanics and conservation laws with statistical inference — predicting
+        component degradation to sub-millimetre accuracy with calibrated posterior uncertainty so
+        engineers can optimise ride-height margins against explicit risk thresholds.
       </p>
       <div class="timeline-tags">
         <span class="tech-pill">Physics-Informed ML</span>
+        <span class="tech-pill">Bayesian Inference</span>
+        <span class="tech-pill">Risk-Constrained Optimisation</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="entry-date">02 · Surrogate Emulation &amp; Active Learning</p>
+      <h3>Gaussian process aerodynamic mapping &amp; Bayesian optimisation</h3>
+      <p>
+        Wind-tunnel occupancy, CFD compute, and track testing are strictly rationed under sporting
+        regulations. I build Gaussian process emulators and surrogate models that map high-dimensional
+        aerodynamic response surfaces across attitude, ride height, yaw, and steering angles —
+        improving simulation fidelity while cutting evaluation overhead. Coupled with constrained
+        Bayesian optimisation, these surrogates identify high-leverage setup and geometry regions
+        where experimental budget yields maximum performance gain.
+      </p>
+      <div class="timeline-tags">
         <span class="tech-pill">Gaussian Processes</span>
-        <span class="tech-pill">Uncertainty Quantification</span>
-      </div>
-    </article>
-
-    <article class="card">
-      <p class="entry-date">02 · Decision Support</p>
-      <h3>Bayesian optimisation in engineering loops</h3>
-      <p>
-        Physical experiments (wind-tunnel runs, CFD evaluations, and track sessions) are strictly
-        budgeted under Formula 1 regulations. I build Bayesian optimisation and surrogate-assisted
-        search workflows that balance exploration and exploitation under noisy observations and
-        hard safety/legality bounds.
-      </p>
-      <div class="timeline-tags">
         <span class="tech-pill">Bayesian Optimisation</span>
-        <span class="tech-pill">Constrained Opt</span>
-        <span class="tech-pill">Surrogate Models</span>
+        <span class="tech-pill">Aerodynamic Mapping</span>
       </div>
     </article>
 
     <article class="card">
-      <p class="entry-date">03 · High-Frequency Data</p>
-      <h3>Telemetry conditioning &amp; anomaly detection</h3>
+      <p class="entry-date">03 · High-Frequency Time Series &amp; Signal Quality</p>
+      <h3>Non-stationary telemetry conditioning &amp; fault isolation</h3>
       <p>
-        Modern F1 cars stream thousands of channels across aerodynamic, suspension, and powertrain
-        subsystems. I develop automated classification, fault-detection, and quality-control
-        pipelines that distinguish sensor drift or mechanical anomalies from genuine aerodynamic
-        and vehicle-dynamics shifts.
+        Track telemetry is inherently non-stationary: tyre thermal degradation, fuel burn, wind gusts,
+        and track evolution continuously shift the underlying data distribution across thousands of
+        channels. I design automated signal-processing, classification, and anomaly-detection
+        workflows that isolate sensor drift, calibration offsets, and mechanical faults from genuine
+        aerodynamic or vehicle-dynamics changes — ensuring downstream models train on verified physical
+        signals.
       </p>
       <div class="timeline-tags">
-        <span class="tech-pill">Time-Series Analysis</span>
-        <span class="tech-pill">Anomaly Detection</span>
-        <span class="tech-pill">Distribution Shift</span>
+        <span class="tech-pill">Non-Stationary Time Series</span>
+        <span class="tech-pill">Signal Processing</span>
+        <span class="tech-pill">Covariate Shift &amp; Fault Detection</span>
       </div>
     </article>
 
     <article class="card">
-      <p class="entry-date">04 · Production Systems</p>
-      <h3>End-to-end ML pipelines, CI &amp; stakeholder APIs</h3>
+      <p class="entry-date">04 · Production ML Engineering</p>
+      <h3>End-to-end pipelines, CI verification &amp; decision interfaces</h3>
       <p>
-        A mathematical model only creates lap-time value if engineers can trust and query it in
-        minutes. I lead peer review and productionisation of Python ML systems — integrating
-        automated CI checks, reproducible data pipelines, and clean APIs/UIs used directly by
-        Vehicle Performance, Aerodynamics, and Design Office teams.
+        During a race weekend or wind-tunnel session, a model is only useful if its predictions are
+        reproducible, latency-bounded, and immediately interpretable by domain engineers. I own ML
+        systems across their full lifecycle — from data ingestion and feature engineering to deployment
+        and maintenance — and lead peer review, coding standards, automated CI validation, and the
+        design of internal APIs and user interfaces used daily across Vehicle Performance,
+        Aerodynamics, and Design Office teams.
       </p>
       <div class="timeline-tags">
-        <span class="tech-pill">Python Production Pipelines</span>
-        <span class="tech-pill">CI / Automated Testing</span>
-        <span class="tech-pill">APIs &amp; Stakeholder Tooling</span>
+        <span class="tech-pill">End-to-End Python Pipelines</span>
+        <span class="tech-pill">CI / Automated Verification</span>
+        <span class="tech-pill">APIs &amp; Engineering UIs</span>
       </div>
     </article>
   </div>
 
   <section class="research-section">
-    <p class="section-kicker">Cross-Domain Synergy</p>
-    <h2>Why computational cosmology and Formula 1 share the same mathematical core</h2>
+    <p class="section-kicker">Quantitative Foundation</p>
+    <h2>The transferable mathematical core: why HPC cosmology, F1 &amp; quantitative research share the same structure</h2>
     <p>
-      Moving from petabyte-scale cosmological simulations into Formula 1 looks like a large domain
-      shift on the surface, but the underlying quantitative structure is remarkably similar:
+      Across industrial sensor R&amp;D, computational cosmology, and Formula 1, the domain vocabulary
+      changes, but the mathematical structure of the problems is invariant. That shared foundation is
+      what makes these methods directly applicable to high-stakes quantitative research, systematic
+      modelling, and scientific AI:
     </p>
     <ul class="timeline-bullets">
       <li>
-        <strong>Expensive black-box evaluations:</strong> Just as a single hydrodynamical simulation
-        of the Universe costs millions of CPU hours (requiring Gaussian process emulators like
-        <a href="/research/spk">SP(k)</a> and <a href="/research/flamingo">FLAMINGO</a> to interpolate
-        parameter space), wind-tunnel runs, CFD simulations, and track tests are scarce, high-cost
-        evaluations that demand sample-efficient surrogate models.
+        <strong>Sample-efficient learning under expensive evaluations:</strong> In cosmology, a single
+        hydrodynamical simulation costs millions of CPU hours, requiring Gaussian process and neural
+        emulators (<a href="/research/spk">SP(k)</a>, <a href="/research/flamingo">FLAMINGO</a>,
+        <em>GODMAX</em>) to interpolate high-dimensional parameter spaces. In Formula 1 — and in
+        industrial digital twins or quantitative backtesting — experimental and computational budgets
+        similarly demand surrogate models that maximise information gain per evaluation.
       </li>
       <li>
-        <strong>Noisy, biased observations &amp; domain shift:</strong> In cosmology, survey inferences
-        must account for selection biases, baryonic systematics, and calibration offsets. In F1, models
-        must bridge the gap between controlled wind-tunnel/simulator environments and noisy,
-        non-stationary track telemetry.
+        <strong>Signal extraction under low signal-to-noise and regime shift:</strong> Whether
+        separating baryonic systematics from cosmological weak-lensing signals, isolating aerodynamic
+        performance from non-stationary track conditions, or extracting predictive signals from noisy
+        financial time series, the core challenge is modelling structural bias, covariate shift, and
+        correlated noise without overfitting.
       </li>
       <li>
-        <strong>Decision-making under uncertainty:</strong> When tuning setup parameters or designing
-        components close to regulatory thresholds, point predictions are insufficient — engineers need
-        well-calibrated posterior predictive distributions to quantify risk versus performance gain.
+        <strong>Risk-aware optimisation from full posteriors:</strong> When operating near a cliff-edge
+        — such as FIA plank-wear legality limits or strict drawdown/risk constraints — point estimates
+        are dangerous. Optimal decision-making requires well-calibrated posterior predictive
+        distributions that quantify tail risk alongside expected performance.
       </li>
     </ul>
   </section>
 
   <section class="research-section">
     <p class="section-kicker">Contact</p>
-    <h2>Applied ML, quantitative research &amp; engineering discussions</h2>
+    <h2>Senior quantitative, applied AI &amp; motorsport modelling discussions</h2>
     <p>
-      For discussions around quantitative research, Bayesian optimisation, applied machine learning,
-      or speaking invitations, reach me via <a href={`mailto:${siteMeta.email}`}>email</a> or
-      connect on <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>.
+      For discussions regarding leadership or principal roles in quantitative research, applied machine
+      learning, strategy/performance modelling, or technical advisory work, reach me via
+      <a href={`mailto:${siteMeta.email}`}>email</a> or connect on
+      <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>.
     </p>
   </section>
 </BaseLayout>

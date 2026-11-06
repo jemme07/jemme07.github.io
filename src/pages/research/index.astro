@@ -5,116 +5,125 @@ import { siteMeta } from "../../data/site";
 
 <BaseLayout
   title="Research"
-  description="Research in cosmology, hydrodynamical simulations, large-scale structure, and galaxy formation."
+  description="Quantitative research in surrogate modelling, Gaussian process and JAX emulators, Bayesian inference, and petabyte-scale cosmological hydrodynamical simulations."
 >
-  <h1>Research</h1>
+  <p class="section-kicker">Scientific Research &amp; Methodology</p>
+  <h1>Computational cosmology, surrogate modelling &amp; statistical inference</h1>
   <p class="page-intro">
-    My research focuses on computational cosmology and statistical inference. I
-    develop physics-based models and emulators to connect galaxy formation
-    theory with the observational outputs of large-scale structure surveys —
-    weak lensing, CMB secondaries, galaxy clustering — and quantify the role of
-    baryonic physics in shaping those signals.
+    My scientific research addresses a fundamental inverse problem: how to infer the physical laws
+    and parameters governing the Universe from noisy, high-dimensional survey observations when
+    forward multi-physics simulations cost millions of CPU hours per evaluation.
   </p>
   <p class="page-intro">
-    In practice, this means building physically motivated models that are fast
-    enough to use in inference pipelines. Much of this work is now part of the
-    <a href="/research/flamingo">FLAMINGO project</a>, the largest cosmological
-    hydrodynamical simulation suite I have worked on.
+    Solving this requires combining <strong>petabyte-scale C++ and Python hydrodynamical
+    simulations</strong> (as a core developer of the flagship <a href="/research/flamingo">FLAMINGO</a>
+    suite and principal architect of <a href="/research/spk">ANTILLES</a>) with <strong>sample-efficient
+    surrogate models</strong> — including Gaussian process emulators, principal-component basis models,
+    and differentiable probabilistic pipelines in JAX — that accelerate forward predictions by orders
+    of magnitude for MCMC and Bayesian parameter estimation.
   </p>
 
   <section class="section-index" aria-label="Research topic index">
-    <p class="section-kicker">Quick navigation</p>
+    <p class="section-kicker">Research areas</p>
     <div class="topic-pills">
       <a href="#tsz">tSZ thermal history</a>
-      <a href="#flamingo">FLAMINGO</a>
-      <a href="#antilles-spk">ANTILLES and SP(k)</a>
-      <a href="#accessible-research">Interactive models</a>
-      <a href="#black-hole-mergers">Black-hole mergers</a>
-      <a href="#fine-tuning">Fine-tuning and habitability</a>
-      <a href="#visualisation">Visualisation &amp; VR</a>
+      <a href="#flamingo">FLAMINGO (300B particles)</a>
+      <a href="#antilles-spk">ANTILLES, SP(k) &amp; Emulators</a>
+      <a href="#accessible-research">Interactive dynamical model</a>
+      <a href="#black-hole-mergers">LISA black-hole mergers</a>
+      <a href="#fine-tuning">Multiverse &amp; habitability</a>
+      <a href="#visualisation">Ray-tracing &amp; VR</a>
     </div>
   </section>
 
   <section class="research-stack" aria-label="Research areas">
     <article id="tsz" class="research-section">
-      <p class="section-kicker">Thermal energy of the Universe</p>
+      <p class="section-kicker">Tomographic Inference · Salcido et al. 2026</p>
       <h2>The cosmic thermal history from tSZ cross-correlations</h2>
       <p>
-        The thermal Sunyaev–Zel'dovich effect traces the thermal energy of
-        ionised gas across cosmic time. By cross-correlating tSZ maps from <em
-          >Planck</em
-        > with galaxy surveys, we measured the bias-weighted mean electron pressure
-        as a function of redshift using 18 FLAMINGO simulation variants and found
-        that it scales as ~S₈<sup>3</sup> — making it a steep, sensitive probe of
-        the amplitude of matter fluctuations (<a
+        The thermal Sunyaev–Zel'dovich (tSZ) effect measures the integrated thermal pressure of
+        ionised gas across cosmic time. By cross-correlating all-sky tSZ maps from <em>Planck</em>
+        with spectroscopic and photometric galaxy catalogues across 18 <a href="/research/flamingo">FLAMINGO</a>
+        simulation variants, we measured the tomographic bias-weighted mean electron pressure
+        ⟨<em>b</em><sub>h</sub><em>P</em><sub>e</sub>⟩(<em>z</em>) and demonstrated that it scales
+        steeply as ~S₈<sup>3</sup> over 0.1 ≤ <em>z</em> ≤ 1 (<a
           href="https://arxiv.org/abs/2605.11083"
           target="_blank"
           rel="noreferrer">Salcido et al. 2026</a
         >).
       </p>
       <p>
-        A key finding is that stronger AGN feedback <em>boosts</em> the large-scale
-        tSZ signal rather than suppressing it — the opposite of its effect on cosmic
-        shear. At low redshift the signal is nearly independent of feedback, cleanly
-        constraining S₈, while at higher redshifts the growing feedback sensitivity
-        enables joint constraints on cosmology and baryon physics. Existing data favour
-        low S₈ and strong ejective feedback, consistent with recent tSZ power spectrum
-        and kSZ stacking analyses.
+        Crucially, we showed that stronger AGN feedback <em>boosts</em> the large-scale two-halo tSZ
+        signal at higher redshifts by ejecting hot gas into halo outskirts — the exact opposite of its
+        suppression effect on weak-lensing cosmic shear. At low redshift (<em>z</em> ≤ 0.3), the signal
+        is insensitive to feedback (&lt;4% spread across all feedback models), providing a clean anchor
+        for S₈, while higher-redshift slices break the degeneracy between cosmology and baryon physics.
+        We compressed this behaviour into a ~2%-accurate analytical emulator for survey inference
+        pipelines.
       </p>
-      <p><a href="/research/tsz">Full tSZ thermal history analysis →</a></p>
+      <p><a href="/research/tsz">Full tSZ tomographic analysis &amp; MCMC constraints →</a></p>
     </article>
 
     <article id="flamingo" class="research-section">
-      <p class="section-kicker">Flagship simulations</p>
+      <p class="section-kicker">Flagship HPC Simulations · 2.3 Petabytes</p>
       <h2>FLAMINGO and large-scale structure cosmology</h2>
       <p>
-        I am a core developer of the FLAMINGO project — <em
-          >Full-hydro Large-scale structure simulations with All-sky Mapping for
-          the Interpretation of Next Generation Observations</em
-        >
-        — a major suite of cosmological hydrodynamical simulations designed for precision
-        large-scale structure studies. Run by the Virgo Consortium, FLAMINGO combines
-        large volumes (flagship box: 2.8 Gpc, up to 3&thinsp;×&thinsp;10<sup
-          >11</sup
-        > particles) with galaxy formation physics calibrated via Gaussian process
-        emulation against the observed galaxy stellar mass function and cluster gas
-        fractions.
+        I am a core developer of the <strong>FLAMINGO</strong> project — <em>Full-hydro Large-scale
+        structure simulations with All-sky Mapping for the Interpretation of Next Generation
+        Observations</em> — one of the largest cosmological hydrodynamical simulation suites ever
+        executed globally (<a
+          href="https://doi.org/10.1093/mnras/stad2419"
+          target="_blank"
+          rel="noreferrer">Schaye et al. 2023</a
+        >). Run by the Virgo Consortium, FLAMINGO's flagship volume follows <strong>300 billion
+        particles</strong> in a 2.8 Gpc box. Rather than calibrating subgrid galaxy-formation physics
+        by hand, we trained Gaussian process emulators on Latin hypercubes of simulations and used
+        MCMC sampling to fit observed galaxy stellar mass functions and cluster gas fractions while
+        jointly marginalising over observational systematics (<a
+          href="https://doi.org/10.1093/mnras/stad2540"
+          target="_blank"
+          rel="noreferrer">Kugel et al. 2023</a
+        >).
       </p>
       <p>
-        The suite includes systematic model variations spanning a wide range of
-        feedback strengths and four cosmological variants, allowing direct study
-        of how AGN feedback, star formation, and cosmological parameters
-        interact in the S₈ tension between CMB and weak lensing measurements. My
-        specific contributions include the thermal history of the Universe from
-        tSZ cross-correlations (<a
+        The suite spans systematic variations in astrophysical feedback (thermal and collimated kinetic
+        AGN jets) and cosmological models, enabling rigorous quantification of how baryonic physics
+        couples with cosmological parameters in the S₈ tension (<a
+          href="https://doi.org/10.1093/mnras/stad3107"
+          target="_blank"
+          rel="noreferrer">McCarthy et al. 2023</a
+        >). My core contributions include leading the tomographic thermal history study (<a
           href="https://arxiv.org/abs/2605.11083"
           target="_blank"
           rel="noreferrer">Salcido et al. 2026</a
-        >), baryon fraction constraints from feedback models (<a
-          href="https://arxiv.org/abs/2409.05716"
+        >), establishing baryon-fraction limits on feedback solutions to the S₈ tension (<a
+          href="https://doi.org/10.1093/mnras/staf1055"
           target="_blank"
-          rel="noreferrer">Salcido &amp; McCarthy 2024</a
-        >), and the public data release (<a
+          rel="noreferrer">Salcido &amp; McCarthy 2025</a
+        >), and co-authoring the <strong>2.3-petabyte public data release</strong> (<a
           href="https://arxiv.org/abs/2604.24324"
           target="_blank"
           rel="noreferrer">Helly et al. 2026</a
         >).
       </p>
       <p>
-        Prior to FLAMINGO I used the BAHAMAS simulations to study degeneracies
-        between baryonic processes and cosmological models, including dynamical
-        dark energy (<a
+        Prior to FLAMINGO, I developed extensions of the <em>BAHAMAS</em> hydrodynamical suite to
+        quantify parameter degeneracies between baryonic physics, dynamical dark energy (<a
           href="https://arxiv.org/abs/2004.07670"
           target="_blank"
           rel="noreferrer">Pfeifer et al. 2020</a
-        >) and a running spectral index (<a
+        >), running spectral indices (<a
           href="https://arxiv.org/abs/1907.09497"
           target="_blank"
           rel="noreferrer">Stafford et al. 2020</a
-        >). FLAMINGO builds on this methodology at survey-era scale.
+        >), and halo-model non-linear power spectra (<a
+          href="https://arxiv.org/abs/2109.11855"
+          target="_blank"
+          rel="noreferrer">Acuto et al. 2021</a
+        >).
       </p>
       <p>
-        <a href="/research/flamingo">Full FLAMINGO overview and paper list →</a> ·
+        <a href="/research/flamingo">Full FLAMINGO overview, calibration methodology &amp; papers →</a> ·
         <a
           href="https://www.youtube.com/watch?v=RGNLyYGpv8Y"
           target="_blank"
@@ -126,143 +135,135 @@ import { siteMeta } from "../../data/site";
     </article>
 
     <article id="antilles-spk" class="research-section">
-      <p class="section-kicker">Baryonic corrections</p>
-      <h2>ANTILLES and SP(k)</h2>
+      <p class="section-kicker">Surrogate Modelling &amp; Open-Source Inference Tools</p>
+      <h2>ANTILLES, SP(k) &amp; differentiable cosmological emulators</h2>
       <p>
-        Baryonic feedback can suppress the matter power spectrum by up to 30 per
-        cent — enough to dominate the error budget of current and
-        next-generation weak lensing surveys. I built the ANTILLES suite (400
-        hydrodynamical simulations spanning a wide feedback landscape) and
-        trained SP(k), a physically motivated empirical model that predicts the
-        suppression as a function of scale, redshift, and an observable physical
-        quantity: the baryon fraction of group-mass haloes (<a
+        Baryonic feedback suppresses the non-linear matter power spectrum by up to 30% on scales
+        <em>k</em> &gt; 0.1 <em>h</em> Mpc<sup>−1</sup>, dominating the systematic error budget of
+        Stage-III and Stage-IV weak-lensing surveys. To solve this without discarding small-scale data,
+        I designed and ran the <strong>ANTILLES</strong> suite (400 hydrodynamical simulations spanning
+        a wide feedback design space) and built <strong>SP(k)</strong> — a physically anchored surrogate
+        model that predicts power-spectrum suppression as a function of scale, redshift, and the
+        observable baryon fraction of group-mass haloes (<a
           href="https://doi.org/10.1093/mnras/stad1474"
           target="_blank"
           rel="noreferrer">Salcido et al. 2023, MNRAS 523, 2247</a
         >).
       </p>
       <p>
-        SP(k) and the ANTILLES framework have been employed across multiple
-        survey analyses, including DES Y3 weak lensing + ACT kSZ (<a
-          href="https://doi.org/10.1093/mnras/stae2100"
-          target="_blank"
-          rel="noreferrer">Bigwood et al. 2024</a
-        >), DES + Planck 6×2pt constraints (<a
-          href="https://arxiv.org/abs/2510.25596"
-          target="_blank"
-          rel="noreferrer">Xu et al. 2025</a
-        >), and LSST cosmic shear forecasting (<a
-          href="https://arxiv.org/abs/2602.21863"
-          target="_blank"
-          rel="noreferrer">Robertson et al. 2026</a
-        >). By inverting the model, we also showed that baryonic feedback alone
-        cannot resolve the S₈ tension without requiring unrealistically low
-        baryon fractions in galaxy groups (<a
-          href="https://doi.org/10.1093/mnras/staf1055"
-          target="_blank"
-          rel="noreferrer">Salcido &amp; McCarthy 2025</a
-        >). SP(k) is now integrated into standard cosmological analysis
-        software, including the official
-        <a
+        SP(k) is integrated into the community's primary cosmological inference frameworks — including
+        the official <a
           href="https://camb.readthedocs.io/en/latest/spk.html"
           target="_blank"
           rel="noreferrer">CAMB</a
-        > Boltzmann solver and the <a
+        > Boltzmann solver, the <a
           href="https://cosmosis.readthedocs.io/en/latest/reference/standard_library/spk.html"
           target="_blank"
           rel="noreferrer">CosmoSIS standard library</a
-        >.
+        >, and LSST-DESC <strong>CCL</strong> — and has powered multi-probe analyses across DES Y3 +
+        ACT kSZ (<a
+          href="https://doi.org/10.1093/mnras/stae2100"
+          target="_blank"
+          rel="noreferrer">Bigwood et al. 2024</a
+        >), DESI + ACT (<a
+          href="https://arxiv.org/abs/2510.15822"
+          target="_blank"
+          rel="noreferrer">Bigwood et al. 2025</a
+        >), DES Y3 + Planck PR4 6×2pt (<a
+          href="https://arxiv.org/abs/2510.25596"
+          target="_blank"
+          rel="noreferrer">Xu et al. 2025</a
+        >), and LSST forecasting (<a
+          href="https://arxiv.org/abs/2602.21863"
+          target="_blank"
+          rel="noreferrer">Robertson et al. 2026</a
+        >). Alongside SP(k), I have co-developed <strong>GODMAX</strong> (<a
+          href="https://arxiv.org/abs/2401.18072"
+          target="_blank"
+          rel="noreferrer">Pandey, Salcido et al. 2024</a
+        >), a <strong>JAX-based differentiable forward model</strong> of gas thermodynamics and matter
+        clustering for gradient-based Hamiltonian Monte Carlo inference, and <strong>Cosmic-Enu</strong>
+        (<a
+          href="https://arxiv.org/abs/2311.11240"
+          target="_blank"
+          rel="noreferrer">Upadhye et al. 2023</a
+        >) for non-linear massive neutrino power spectra.
       </p>
-      <p><a href="/research/spk">Full SP(k) overview and applications →</a></p>
+      <p><a href="/research/spk">Full ANTILLES &amp; SP(k) architecture and software integrations →</a></p>
     </article>
 
     <article id="accessible-research" class="research-section">
-      <p class="section-kicker">Analytic galaxy-formation models</p>
+      <p class="section-kicker">Closed-Form Dynamical Modelling</p>
       <h2>The Universe on a Piece of Paper</h2>
       <p>
-        Full simulations are essential, but they can make it hard to see which
-        physical ingredient is controlling which result. "The Universe on a
-        Piece of Paper" is a compact analytic galaxy-formation model (<a
+        While petabyte-scale simulations capture full multi-physics complexity, they can obscure which
+        physical mechanism drives which macroscopic observable. In <em>"The Universe on a Piece of
+        Paper"</em> (<a
           href="https://doi.org/10.1093/mnras/stz3156"
           target="_blank"
           rel="noreferrer">Salcido, Bower &amp; Theuns 2020, MNRAS 491, 5083</a
-        >) designed to separate the problem into its two main parts:
-        cosmological halo growth and the efficiency with which haloes convert
-        infalling baryons into stars.
+        >), we formulated an explicit analytical differential framework that factorises galaxy
+        evolution into cosmological dark-matter halo growth and a double-power-law baryonic conversion
+        efficiency regulated by stellar outflows at low mass and black-hole heating at high mass.
       </p>
       <p>
-        In its simplest form, the model uses a double-power-law efficiency that
-        peaks near Milky-Way-scale haloes and already reproduces several
-        observables at once: the stellar-to- halo mass relation, the stellar
-        mass function, the specific star-formation rates of galaxies, and the
-        broad shape of the cosmic star-formation history. The interactive
-        version extends that logic into the browser, making it possible to
-        inspect in real time how changes in feedback assumptions propagate
-        across the whole coupled system.
+        From a handful of physically interpretable parameters, the model simultaneously predicts the
+        stellar-to-halo mass relation, the galaxy stellar mass function (explaining the Schechter
+        exponential cut-off via the onset of AGN feedback), specific star-formation rates, and the
+        cosmic star-formation history. The live browser implementation runs the coupled 5-panel
+        numerical solver client-side in real time.
       </p>
       <p>
         <a href="/research/analytic-model"
-          >Full model description and interactive plots →</a
+          >Launch the interactive 5-panel numerical simulator &amp; read the derivation →</a
         >
       </p>
     </article>
 
     <article id="black-hole-mergers" class="research-section">
-      <p class="section-kicker">Black-hole assembly</p>
-      <h2>Gravitational waves from supermassive black holes</h2>
+      <p class="section-kicker">Multi-Messenger Forecasting · ESA LISA Mission</p>
+      <h2>Gravitational waves from supermassive black-hole mergers</h2>
       <p>
-        One of the hardest questions in black-hole astrophysics is how the first
-        supermassive black holes formed. My doctoral work approached that
-        problem through low-frequency gravitational waves: if galaxy mergers
-        bring central black holes together, their coalescences should encode the
-        mass scale and growth history of the original seed population.
-      </p>
-      <p>
-        Using the <em>EAGLE</em> hydrodynamical simulations and relativistic waveform
-        models, we found that a LISA-class mission should detect a small but highly
-        informative population of mergers, roughly two events per year, dominated
-        by near-seed binaries at redshifts z ∼ 1–2 (<a
+        How the first supermassive black holes assembled within the first billion years after the Big
+        Bang remains unconstrained by electromagnetic observations alone. In my doctoral work (<a
           href="https://doi.org/10.1093/mnras/stw2048"
           target="_blank"
           rel="noreferrer">Salcido et al. 2016, MNRAS 463, 870</a
-        >). Because changing the seed mass shifts the detected frequency
-        distribution by about a decade, the waveforms offer a direct way to
-        constrain black-hole seeding models.
+        >), I coupled merger histories from the <em>EAGLE</em> cosmological hydrodynamical simulations
+        with relativistic inspiral–merger–ringdown waveform models (PhenomC) to forecast the
+        stochastic and resolved gravitational-wave signals detectable by the space-based <strong>ESA
+        LISA</strong> interferometer.
       </p>
       <p>
-        <a href="/research/gws">Full GW and black-hole assembly narrative →</a> ·
+        We demonstrated that LISA will detect a highly diagnostic population of ~2 coalescences per
+        year dominated by near-seed black-hole binaries at <em>z</em> ∼ 1–2, where supernova feedback
+        in low-mass haloes delays early gas accretion. Because shifting the initial black-hole seed
+        mass by an order of magnitude shifts the observed waveform frequency peak by a full decade,
+        LISA gravitational-wave catalogues will directly distinguish between competing physical seeding
+        mechanisms.
+      </p>
+      <p>
+        <a href="/research/gws">Full gravitational-wave modelling &amp; LISA forecasts →</a> ·
         <a
           href="https://www.youtube.com/watch?v=1byJUJMy9cQ"
           target="_blank"
           rel="noreferrer"
         >
-          Watch documentary: <em
-            >Searching for the seeds of supermassive black holes</em
-          > ↗
+          Watch documentary: <em>Searching for the seeds of supermassive black holes</em> ↗
         </a>
       </p>
     </article>
 
     <article id="fine-tuning" class="research-section">
-      <p class="section-kicker">Foundations</p>
-      <h2>The fine-tuning of the Universe for life</h2>
+      <p class="section-kicker">Cosmological Parameter Sensitivity &amp; Astrobiology</p>
+      <h2>Dark energy, cosmic fine-tuning &amp; galactic habitability</h2>
       <p>
-        The cosmological constant is extraordinarily small — over 120 orders of
-        magnitude below what quantum field theory would predict — yet just the
-        right size to allow galaxies to form. If it were much larger, the
-        accelerating expansion of space would dilute matter faster than gravity
-        could pull it together, preventing the formation of galaxies, stars,
-        planets, and ultimately observers. This raises one of the sharpest
-        fine-tuning puzzles in physics: is the smallness of &Lambda; a
-        coincidence, or is it selected for — perhaps by the requirement that
-        observers exist somewhere in a vast multiverse of domains with different
-        physical constants?
-      </p>
-      <p>
-        To move beyond analytic estimates, we used the EAGLE hydrodynamical
-        simulations to actually run universes forward with different values of
-        the cosmological constant — from zero (an Einstein–de Sitter universe)
-        up to three hundred times the observed value (<a
+        The observed cosmological constant (&Lambda;) is ~120 orders of magnitude smaller than naive
+        quantum field theory expectations, prompting anthropic arguments that a much larger &Lambda;
+        would accelerate cosmic expansion too rapidly for galaxies and observers to form. To test this
+        quantitatively beyond simple linear approximations, we ran a suite of <em>EAGLE</em>
+        hydrodynamical simulations varying &Lambda; from zero up to 300× its observed value while
+        holding primordial perturbations fixed (<a
           href="https://doi.org/10.1093/mnras/sty879"
           target="_blank"
           rel="noreferrer">Salcido et al. 2018, MNRAS 477, 3744</a
@@ -271,117 +272,59 @@ import { siteMeta } from "../../data/site";
           href="https://doi.org/10.1093/mnras/sty846"
           target="_blank"
           rel="noreferrer">Barnes et al. 2018, MNRAS 477, 3727</a
-        >). These are full cosmological simulations with gravity, gas dynamics,
-        radiative cooling, star formation, and feedback from both supernovae and
-        accreting supermassive black holes. By keeping the early-universe
-        initial conditions identical and only varying &Lambda;, we isolate the
-        effect of dark energy on the entire subsequent history of galaxy
-        formation.
+        >).
       </p>
       <p>
-        The central result was surprising: galaxy formation is far more
-        resilient to changes in the cosmological constant than simple arguments
-        would suggest. The reason is timing. The cosmic star formation rate
-        peaks around 3.5 billion years after the Big Bang — well before dark
-        energy becomes dynamically important in our Universe. By the time
-        accelerating expansion begins to suppress the growth of structure, most
-        of the stellar mass that will ever form has already been assembled. Even
-        increasing &Lambda; by a factor of ten reduces the total stellar output
-        of the universe by only around 15%. The real throttle on late-time star
-        formation is not the cosmological constant but AGN feedback: energy
-        released by accreting supermassive black holes heats gas in massive
-        haloes and prevents it from cooling into new stars, an effect far
-        stronger than the gentle starvation caused by cosmic acceleration.
+        The simulations revealed that cosmic star formation is remarkably insensitive to dark energy:
+        because the cosmic star-formation rate peaks at <em>t</em> ≈ 3.5 Gyr — well before dark energy
+        dominates the expansion rate — increasing &Lambda; tenfold reduces total stellar mass by only
+        ~15%. Late-time star formation is throttled primarily by internal AGN feedback rather than
+        cosmological acceleration, implying that under standard mass-weighted multiverse measures,
+        astrophysics alone does not sharply select our observed value of &Lambda;.
       </p>
       <p>
-        For anthropic arguments to explain the observed value of &Lambda;, one
-        needs the probability of observers to drop sharply as &Lambda;
-        increases. Our simulations show that this decline is too gradual: in a
-        mass-weighted multiverse measure, a typical observer would expect to see
-        a cosmological constant 50–60 times larger than ours. Whether the
-        prediction improves depends on the choice of multiverse measure — the
-        causal patch and causal diamond geometries give results closer to the
-        observed value, but for geometric reasons rather than astrophysical
-        ones. The physics of galaxy formation alone does not single out our
-        Universe as special.
-      </p>
-      <p>
-        We extended this programme beyond star formation to ask whether
-        observers could actually survive in these universes. Forming stars is
-        necessary but not sufficient — planets need to avoid being sterilised by
-        nearby explosions. In
-        <a
+        In <a
           href="https://doi.org/10.1093/mnras/stag1750"
           target="_blank"
           rel="noreferrer"
-        >
-          Barnes et al. (2026, MNRAS 552, 3352)
-        </a>
-        (<a
-          href="https://arxiv.org/abs/2610.07450"
-          target="_blank"
-          rel="noreferrer">arXiv:2610.07450</a
-        >), we modelled galactic habitable zones within the EAGLE simulations,
-        tracking five classes of threat: core-collapse supernovae, Type Ia
-        supernovae, stellar encounters that eject planets from stable orbits,
-        gamma-ray bursts that can strip atmospheres from hundreds of parsecs
-        away, and quasar radiation that accumulates over millions of years. Each
-        threat operates on different spatial and temporal scales, and each
-        depends on the local stellar environment — metallicity, stellar density,
-        proximity to an active nucleus. We found that the present-day Milky Way
-        is remarkably typical of habitable galaxies: efficient at producing
-        habitable time, and sheltered enough that most planetary systems avoid
-        catastrophic irradiation. Early-universe, newly formed,
-        high-star-formation-rate galaxies are the most dangerous; habitability
-        improves as galaxies mature and their stellar populations settle (see
-        also our explainer in
-        <a
+        >Barnes, Lewis, Salcido et al. (2026, MNRAS 552, 3352)</a>, we extended this quantitative
+        framework to model <strong>galactic habitable zones</strong> inside cosmological simulations,
+        tracking five sterilising radiative and dynamical hazards across cosmic time: core-collapse and
+        Type Ia supernovae, gamma-ray bursts, quasar irradiation, and close stellar encounters. The
+        model demonstrates why mature, Milky-Way-mass disc outskirts maximise long-term planetary
+        survival (featured in <a
           href="https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608"
           target="_blank"
           rel="noreferrer"
-        >
-          <em>The Conversation</em>
-        </a>).
+        ><em>The Conversation</em></a>).
       </p>
       <p>
-        Taken together, this body of work paints a nuanced picture of cosmic
-        fine-tuning. The Universe is not balanced on a knife-edge — there is
-        considerably more room for &Lambda; to vary than previously assumed.
-        What determines whether a universe can host observers is not any single
-        parameter but the interplay of cosmological expansion, gravitational
-        collapse, feedback physics, chemical enrichment, and the local
-        astrophysical environment. The answer depends as much on what happens
-        inside galaxies as on the large-scale geometry of spacetime.
-      </p>
-      <p>
-        <strong>Video feature:</strong> Durham University produced a documentary explainer
-        discussing our findings:
+        <strong>Documentary feature:</strong>
         <a
           href="https://www.youtube.com/watch?v=2Fp_VK-xuKE"
           target="_blank"
           rel="noreferrer"
         >
-          <em>Could a Multiverse be hospitable to life?</em> on YouTube ↗
-        </a>.
+          <em>Could a Multiverse be hospitable to life?</em> (Durham University) ↗
+        </a>
       </p>
     </article>
 
     <article id="visualisation" class="research-section">
-      <p class="section-kicker">Simulation outputs to synthetic observations</p>
+      <p class="section-kicker">Radiative Transfer &amp; Synthetic Observations</p>
       <h2>Scientific visualisation: photorealistic rendering, VR &amp; planetariums</h2>
       <p>
-        Cosmological simulations generate billions of particles encoding mass, thermodynamics, chemical
-        enrichment, and kinematics. Bridging the gap between raw numerical output and physical intuition
-        requires rigorous scientific visualisation — transforming simulation particles into synthetic,
-        photorealistic observations that mimic what modern space observatories would detect.
+        Comparing hydrodynamical simulations directly against space-telescope imagery requires forward
+        modelling the observational pipeline itself: mapping billions of resolution elements encoding
+        age, metallicity, and gas density through stellar population synthesis and dust radiative
+        transfer into synthetic multi-band photometry.
       </p>
       <p>
-        Below is a high-resolution cosmological zoom simulation of the assembly of a Milky Way-mass galaxy
-        from the <strong>ARTEMIS</strong> simulation suite. I post-processed the particle simulation output
-        using stellar population synthesis and dust extinction modeling to generate synthetic three-band
-        optical photometry, mimicking the imaging filters of the <strong>Hubble Space Telescope (HST)</strong>.
-        The animation traces the violent accretion of satellite dwarfs, tidal stripping, stellar halo streams,
-        and the secular emergence of a rotationally supported spiral disc settling into equilibrium by <em>z</em> = 0.
+        Below is a high-resolution cosmological zoom simulation of a Milky-Way-mass galaxy from the
+        <strong>ARTEMIS</strong> suite, which I post-processed with stellar population synthesis and
+        dust-extinction modelling to produce synthetic three-band optical imagery matched to the
+        <strong>Hubble Space Telescope (HST)</strong> filters — capturing hierarchical satellite
+        accretion, tidal streams, dust lanes, and secular disc settling to <em>z</em> = 0.
       </p>
 
       <div class="visualisation-showcase">
@@ -417,35 +360,27 @@ import { siteMeta } from "../../data/site";
 
       <div class="collaboration-callout-card">
         <span class="simulator-badge">Immersive Media &amp; Visualisation</span>
-        <h3>VR, Planetarium Shows, and Production Collaborations</h3>
+        <h3>VR, Fulldome Planetarium Shows &amp; Production Collaborations</h3>
         <p>
-          I have a strong passion for immersive scientific storytelling — including virtual reality (VR)
-          experiences and fulldome planetarium visualisations. I have developed VR tours through the
-          <em>EAGLE</em> simulation for major exhibitions (including the Royal Society Summer Science Exhibition
-          and Galaxy Makers), allowing audiences to explore cosmic web evolution in 3D.
+          Beyond research diagnostics, I build ray-tracing, volumetric projection, and virtual-reality
+          (VR) pipelines that turn supercomputer simulations into immersive 3D environments — including
+          VR cosmic-web tours exhibited at the <strong>Royal Society Summer Science Exhibition</strong>
+          and the <strong>London Science Museum</strong>.
         </p>
         <p>
-          I regularly work on ray-tracing, volumetric projection, and photorealistic pipeline development
-          for fulldome planetarium systems and interactive digital exhibits.
-        </p>
-        <p>
-          <strong>Open for collaborations:</strong> I am actively open to partnering with planetariums,
-          museums, science centres, documentary filmmakers, VFX studios, and academic groups on custom
-          scientific visualisations, immersive VR environments, and fulldome dome shows. If you have a project
-          or visual concept in mind, <a href={`mailto:${siteMeta.email}`}>let’s collaborate</a>.
+          <strong>Open for collaborations:</strong> I partner with planetariums, museums, science
+          centres, documentary producers, and VFX teams on custom simulation visualisations and
+          fulldome shows. <a href={`mailto:${siteMeta.email}`}>Get in touch via email →</a>
         </p>
       </div>
     </article>
   </section>
 
-  <h2>Publications and profiles</h2>
+  <h2>Publications and open-source records</h2>
   <p>
-    30+ peer-reviewed and submitted papers, 2,700+ citations. Full publication
-    list on the
-    <a href="/publications">Publications page</a>, or via
-    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer"
-      >Google Scholar</a
-    > and
+    30+ peer-reviewed and submitted papers (2,700+ citations). Browse the interactive, filterable
+    archive on the <a href="/publications">Publications page</a>, or view full records on
+    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and
     <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS</a>.
   </p>
 </BaseLayout>

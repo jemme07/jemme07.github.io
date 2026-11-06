@@ -4,43 +4,30 @@ import { siteMeta } from "../../data/site";
 
 const exhibitionVenues = [
   {
-    name: "Royal Society Summer Science Exhibition",
+    name: "Royal Society Summer Science Exhibition (London)",
     detail:
-      "Exhibition development and public-facing simulation storytelling for one of the UK’s highest-profile science engagement forums.",
+      "Co-led the flagship Galaxy Makers exhibition, designing the interactive 'Universe Creator' physical hardware console and 3D pyramid hologram display.",
   },
   {
     name: "London Science Museum",
     detail:
-      "Interactive cosmology content designed for broad public audiences in a museum setting.",
+      "Interactive simulation exhibits and virtual-reality cosmic evolution experiences deployed for museum audiences.",
   },
   {
-    name: "STFC Daresbury Laboratory Open Week",
+    name: "UK Parliament — House of Commons",
     detail:
-      "Hands-on demonstrations connecting supercomputing, simulations, and astrophysical discovery.",
+      "Policy and institutional science communication connecting UK supercomputing infrastructure and frontier research with parliamentarians and civic stakeholders.",
   },
   {
-    name: "New Scientist Live",
+    name: "New Scientist Live & STFC Daresbury Laboratory",
     detail:
-      "Large-scale public engagement around galaxy formation, cosmic structure, and the role of computation in modern astronomy.",
+      "Large-scale public demonstrations of high-performance computing, numerical simulation, and statistical inference in modern astrophysics.",
   },
   {
-    name: "Leiden Old Observatory and festival installations",
+    name: "Leiden Old Observatory & European Festivals",
     detail:
-      "Exhibition and event-based formats spanning heritage venues and public-facing science festivals, including Crawick Multiverse and Lumiere-linked activities.",
+      "International public installations spanning historic observatories and arts-science festivals, including Crawick Multiverse and Lumiere Durham.",
   },
-  {
-    name: "Policy and civic venues",
-    detail:
-      "Science communication in institutional settings, including engagement at the House of Commons.",
-  },
-];
-
-const engagementModes = [
-  "Public lectures for both specialist and general audiences",
-  "Interactive school workshops in physics, astronomy, and cosmology",
-  "Online workshops and web-based explainers linked to simulation research",
-  "Media-facing communication, including interview and video formats",
-  "Open public discussions such as AMAs and live event conversations",
 ];
 
 interface MediaStory {
@@ -155,61 +142,46 @@ const featuredVideos: FeaturedVideo[] = [
 ---
 
 <BaseLayout
-  title="Outreach"
-  description="Public engagement work connecting cosmological simulations, galaxy formation, and foundational astrophysics to broad audiences through exhibitions, talks, and interactive experiences."
+  title="Outreach & Media"
+  description="Public engagement, interactive simulation exhibits, global press coverage, and science communication by Dr Jaime Salcido."
 >
   <article class="prose prose-wide">
-    <p class="section-kicker">Public engagement</p>
-    <h1>Outreach</h1>
+    <p class="section-kicker">Technical Communication &amp; Public Impact</p>
+    <h1>Outreach, interactive exhibits &amp; international media</h1>
     <p class="page-intro">
-      Science communication is not separate from my research practice. The same
-      simulations used to study galaxy formation, black-hole growth, and
-      cosmological structure can also be used to build intuition, make abstract
-      physics tangible, and give non-specialist audiences a concrete sense of
-      how modern astrophysics is actually done.
+      Communicating high-dimensional mathematical models clearly — without stripping away their
+      assumptions or uncertainty — is a core part of my professional practice. Whether presenting
+      quantitative trade-offs to Formula 1 engineering leadership, briefing policy audiences at the
+      House of Commons, or designing interactive museum installations, my focus is on making complex
+      models transparent and directly inspectable.
     </p>
     <p class="page-intro">
-      I have taken on leadership and development roles in public engagement
-      projects spanning exhibitions, museum installations, schools activity,
-      public talks, policy-facing events, and online explainers. A recurring
-      theme across this work is to treat simulation not just as a visual asset,
-      but as the core scientific object: something audiences can interrogate,
-      manipulate, and reason about for themselves.
+      Across exhibitions at the <strong>Royal Society</strong> and the <strong>London Science
+      Museum</strong>, public writing in <em>The Conversation</em>, and research covered by
+      <strong>120+ international news outlets</strong>, I have built hardware consoles, VR tours, and
+      browser-based simulators that let audiences interrogate computational physics first-hand.
     </p>
 
     <section class="section-index" aria-label="Outreach index">
       <p class="section-kicker">On this page</p>
       <div class="topic-pills">
-        <a href="#galaxy-makers">Galaxy Makers</a>
-        <a href="#media">Public writing &amp; media</a>
-        <a href="#videos">Documentary videos</a>
-        <a href="#exhibitions">Exhibitions and installations</a>
-        <a href="#talks-media">Talks and workshops</a>
-        <a href="#schools-community">Schools and community</a>
-        <a href="#future-directions">Future directions</a>
+        <a href="#galaxy-makers">Galaxy Makers &amp; Hologram Console</a>
+        <a href="#media">International Press (120+ Outlets)</a>
+        <a href="#videos">Documentaries &amp; Video Features</a>
+        <a href="#exhibitions">Major Venues &amp; Policy</a>
+        <a href="#schools-community">Educational Partnerships</a>
       </div>
     </section>
 
     <article id="galaxy-makers" class="research-section">
-      <p class="section-kicker">Flagship project</p>
-      <h2>Galaxy Makers</h2>
+      <p class="section-kicker">Flagship Interactive Exhibition</p>
+      <h2>Galaxy Makers &amp; the "Universe Creator" console</h2>
       <p>
-        <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer"
-          >Galaxy Makers</a
-        >
-        is the clearest example of the kind of outreach I value most: ambitious, interactive,
-        and tightly coupled to real research. Built around cosmological simulations
-        and galaxy-formation physics, the project invites participants to move beyond
-        passive viewing and instead engage directly with the logic of computational
-        astrophysics.
-      </p>
-      <p>
-        The exhibit combines several complementary modes of engagement: a
-        galaxy-building activity that turns the components of galaxies into
-        something physically legible; a virtual-reality tour through the
-        <em>EAGLE</em> simulation that places visitors inside a model universe evolving
-        across cosmic time; and an interactive web simulator where you can create
-        your own universe or galaxy by dialing in fundamental astrophysical parameters.
+        <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Galaxy Makers</a>
+        was designed for the <strong>Royal Society Summer Science Exhibition</strong> to turn
+        cosmological simulation from a passive spectacle into an interactive parameter-estimation
+        experiment. Rather than simply watching pre-rendered animations, visitors step into the role
+        of a computational physicist calibrating a model universe.
       </p>
 
       <div class="exhibit-feature">
@@ -220,41 +192,37 @@ const featuredVideos: FeaturedVideo[] = [
             loading="lazy"
           />
           <figcaption>
-            With the <strong>Universe Creator</strong> interactive console and 3D
-            pyramid hologram display at the Royal Society Summer Science Exhibition.
+            With the <strong>Universe Creator</strong> hardware console and 3D pyramid hologram
+            display at the Royal Society Summer Science Exhibition in London.
           </figcaption>
         </figure>
         <div class="exhibit-feature-copy">
-          <h3>The "Universe Creator" &amp; 3D Hologram Installation</h3>
+          <h3>Hardware Parameter Console &amp; 3D Pyramid Hologram</h3>
           <p>
-            At high-profile exhibitions like the Royal Society Summer Science
-            Exhibition and the London Science Museum, we built a bespoke
-            physical simulator: the <strong>Universe Creator</strong>. Visitors
-            take the helm at an arcade-style console with tactile dials, meters,
-            and faders controlling the fundamental ingredients of cosmos: <em
-              >Dark Matter</em
-            >, <em>Stars</em>, and <em>Black Hole Power</em>.
+            For the Royal Society and the London Science Museum, we engineered the
+            <strong>Universe Creator</strong>: a physical arcade-style control console equipped with
+            tactile dials, analog meters, and faders governing fundamental cosmological and feedback
+            parameters — <em>Dark Matter density</em>, <em>Supernova Feedback</em>, and <em>AGN
+            Black-Hole Power</em>.
           </p>
           <p>
-            Hitting "GO" projects a 3D hologram of your evolving universe
-            suspended inside an illuminated glass pyramid. Have a go and see how
-            closely your universe matches our own — or create a completely
-            crazy, extreme one! The system scores your creation in real time
-            based on how well its resulting galaxy distribution and
-            star-formation history match our best astronomical observations.
+            Executing a run projects a 3D hologram of the resulting universe inside an illuminated
+            glass pyramid, accompanied by a real-time goodness-of-fit score comparing the visitor's
+            synthetic galaxy mass function and star-formation history against observational data.
+            Alongside the physical console, we deployed immersive virtual-reality (VR) tours through
+            the <em>EAGLE</em> simulation volume.
           </p>
         </div>
       </div>
 
       <div class="simulator-callout-card">
-        <span class="simulator-badge">Interactive Web Activities</span>
-        <h3>Create your own universe or build a galaxy online</h3>
+        <span class="simulator-badge">Interactive Web Simulators</span>
+        <h3>Run the semi-analytic galaxy formation models in your browser</h3>
         <p>
-          You don't need the physical exhibition console to explore: through the online Galaxy
-          Makers suite, anyone can run the simulation models directly in the browser. Take
-          control of real semi-analytic galaxy formation models (GALFORM) to tune supernova
-          feedback, black-hole energetic outflows, and dark energy to test your universe score,
-          or assemble dark matter, gas, and stars in the interactive galaxy builder.
+          The online <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Galaxy Makers</a>
+          platform brings the exhibition's underlying semi-analytic models (<em>GALFORM</em>) into the
+          browser, allowing users to vary supernova feedback, black-hole outflows, and dark energy and
+          immediately inspect the resulting galaxy populations.
         </p>
         <div class="simulator-actions">
           <a
@@ -263,7 +231,7 @@ const featuredVideos: FeaturedVideo[] = [
             rel="noreferrer"
             class="simulator-btn-primary"
           >
-            Create a Universe Simulator →
+            Launch Universe Simulator →
           </a>
           <a
             href="https://www.galaxymakers.org/random.php?random=gal"
@@ -271,7 +239,7 @@ const featuredVideos: FeaturedVideo[] = [
             rel="noreferrer"
             class="simulator-btn-primary"
           >
-            Make a Galaxy →
+            Interactive Galaxy Builder →
           </a>
           <a
             href="https://www.galaxymakers.org/"
@@ -279,35 +247,20 @@ const featuredVideos: FeaturedVideo[] = [
             rel="noreferrer"
             class="simulator-btn-secondary"
           >
-            Visit Galaxy Makers Project →
+            Galaxy Makers Archive →
           </a>
         </div>
       </div>
-
-      <p>
-        That interactive structure matters: it shows not just what astronomers know,
-        but how we test hypotheses, reject poor assumptions, and use simulations as
-        laboratories for problems that cannot be reproduced experimentally.
-      </p>
-      <p>
-        <a
-          href="https://www.galaxymakers.org/about.php"
-          target="_blank"
-          rel="noreferrer">More about the Galaxy Makers exhibition →</a>
-      </p>
     </article>
 
     <article id="media" class="research-section">
-      <p class="section-kicker">Public writing and press</p>
-      <h2>Public science writing &amp; selected media coverage</h2>
+      <p class="section-kicker">Global Press &amp; Public Writing</p>
+      <h2>Selected media coverage &amp; authored features</h2>
       <p>
-        Translating computational physics to the broader public is an essential
-        component of my work. Several research programmes — from habitability
-        and fine-tuning in the multiverse to gravitational waves and survey-era
-        cosmological simulations — have captured public imagination and received
-        sustained international coverage across major news outlets and science
-        media. Below is a selection of feature articles and general-audience
-        writing exploring the physics and simulation results.
+        Several of my simulation programmes — spanning dark-energy fine-tuning in the multiverse,
+        galactic habitable zones, LISA gravitational waves, and the 300-billion-particle FLAMINGO
+        suite — have received sustained international press coverage across more than 120 news
+        organisations worldwide.
       </p>
 
       <div class="media-stats-strip" aria-label="Media impact numbers">
@@ -317,11 +270,11 @@ const featuredVideos: FeaturedVideo[] = [
         </div>
         <div class="media-stat-item">
           <span class="media-stat-number">15+</span>
-          <span class="media-stat-label">Countries with Coverage</span>
+          <span class="media-stat-label">Countries Covered</span>
         </div>
         <div class="media-stat-item">
-          <span class="media-stat-number">2,700+</span>
-          <span class="media-stat-label">Citations Across Papers</span>
+          <span class="media-stat-number">2.5M+</span>
+          <span class="media-stat-label">Documentary Views</span>
         </div>
       </div>
 
@@ -359,15 +312,11 @@ const featuredVideos: FeaturedVideo[] = [
     </article>
 
     <article id="videos" class="research-section">
-      <p class="section-kicker">Video features &amp; documentaries</p>
-      <h2>Documentary features and research videos</h2>
+      <p class="section-kicker">Broadcast &amp; Documentary Features</p>
+      <h2>Documentaries &amp; supercomputing features</h2>
       <p>
-        Video formats offer an intuitive window into how computational
-        astrophysics operates in practice: from touring the supercomputer
-        clusters that simulate billions of years of cosmic history to exploring
-        gravitational-wave signatures and cosmic habitability. Below are
-        selected video features and documentary explainers covering my research
-        and collaborations.
+        Selected documentary features exploring our high-performance computing facilities, black-hole
+        gravitational-wave forecasts, and multiverse hydrodynamical simulations:
       </p>
 
       <div class="video-grid" role="list">
@@ -412,15 +361,11 @@ const featuredVideos: FeaturedVideo[] = [
     </article>
 
     <article id="exhibitions" class="research-section">
-      <p class="section-kicker">Public-facing programmes</p>
-      <h2>Exhibitions and installations</h2>
+      <p class="section-kicker">Institutional &amp; Public Venues</p>
+      <h2>Major exhibitions, policy briefings &amp; invited talks</h2>
       <p>
-        My outreach work has included developing exhibitions and
-        public-engagement experiences for major science venues and large public
-        events. These formats are demanding in a useful way: they require
-        scientific precision, visual clarity, and an experience design that
-        works for audiences with very different backgrounds, ages, and amounts
-        of time.
+        I have delivered invited talks, interactive demonstrations, and policy-facing briefings across
+        leading scientific, civic, and cultural institutions in the UK and Europe:
       </p>
       <div class="entry-list" role="list">
         {
@@ -434,104 +379,37 @@ const featuredVideos: FeaturedVideo[] = [
       </div>
     </article>
 
-    <article id="talks-media" class="research-section">
-      <p class="section-kicker">Communication formats</p>
-      <h2>Talks, media, and broader public engagement</h2>
-      <p>
-        Alongside exhibition work, I regularly contribute to formats that rely
-        more directly on narrative and discussion: public talks, live
-        presentations, online workshops, interviews, and other media-facing
-        appearances. These settings call for a different skill set from museum
-        or installation work. The aim is less to build a self-guided environment
-        and more to compress difficult ideas into a form that remains accurate
-        under time pressure while still inviting curiosity and questions.
-      </p>
-      <p>
-        That has included engagement across broad-audience science media, open
-        online discussions such as AMAs, and institutional settings where the
-        goal is to connect frontier astrophysics with wider public and civic
-        conversations. I treat these as extensions of the same underlying
-        problem: how to communicate uncertainty, scale, modelling assumptions,
-        and physical mechanism without flattening the science into slogans.
-      </p>
-      <ul>
-        {engagementModes.map((item) => <li>{item}</li>)}
-      </ul>
-    </article>
-
     <article id="schools-community" class="research-section">
-      <p class="section-kicker">Education and access</p>
-      <h2>Schools and community-facing work</h2>
-      <p>
-        School workshops and community events remain an important part of this
-        programme. They create space for a slower, more dialogic kind of
-        engagement in which students and families can ask basic but fundamental
-        questions: what a galaxy is, why dark matter matters, how simulations
-        differ from observations, and why supercomputers are now central to
-        astrophysics. These sessions are often where the value of clarity is
-        tested most directly. If the core structure of the science is not
-        understandable there, it usually means the explanation still needs work.
-      </p>
+      <p class="section-kicker">STEM Access &amp; Community Partnerships</p>
+      <h2>Schools programmes &amp; virtual exhibitions</h2>
 
-      <div class="card" style="margin: 1.4rem 0;">
-        <span class="simulator-badge">Schools Partnership &amp; Virtual Exhibition</span>
+      <div class="card" style="margin: 1rem 0;">
+        <span class="simulator-badge">Schools Partnership &amp; 3D Virtual Gallery</span>
         <h3 style="margin: 0.2rem 0 0.5rem; font-size: 1.18rem; color: var(--text-bright);">
           WATMO: What Are Things Made Of?
         </h3>
         <p style="margin-bottom: 0.85rem; font-size: 0.94rem; line-height: 1.6;">
-          In collaboration with the educational charity <strong>4wardfutures</strong> and the
+          In partnership with the educational charity <strong>4wardfutures</strong> and the
           <a href="https://www.sylvesterprimaryschool.co.uk/academy_information/ogden-trust/" target="_blank" rel="noreferrer">
             Knowsley Central Ogden Trust Schools Partnership (Sylvester Primary Academy &amp; Roby Park Primary)
           </a>,
-          I co-led interactive astrophysics workshops introducing young students to galaxy formation, the physics of red and blue stars,
-          and how computational simulations model the cosmos. Following the sessions, pupils created galaxy-inspired artwork displayed physically
-          at The Culture Hub (Huyton Library) and immortalised in an interactive 3D virtual exhibition.
+          I co-led interactive workshops introducing students to computational modelling, stellar
+          physics, and galaxy evolution. Student work from the programme was exhibited physically at
+          The Culture Hub (Huyton Library) and curated into a permanent 3D virtual gallery.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
           <a href="https://4fvirtual.org.uk/watmo/" target="_blank" rel="noreferrer" class="simulator-btn-primary">
             Explore the WATMO 3D Virtual Gallery ↗
           </a>
           <a href="https://www.sylvesterprimaryschool.co.uk/academy_information/ogden-trust/" target="_blank" rel="noreferrer" class="simulator-btn-secondary">
-            Sylvester Primary &amp; Ogden Trust Partnership ↗
+            Ogden Trust Partnership ↗
           </a>
         </div>
       </div>
 
       <p>
-        I want this part of the work to be genuinely educational rather than
-        merely inspirational. The goal is not only to convey excitement, but to
-        give audiences a more durable conceptual framework for thinking about
-        evidence, models, uncertainty, and the physical scales involved in
-        cosmology.
-      </p>
-    </article>
-
-    <article id="future-directions" class="research-section">
-      <p class="section-kicker">Developing themes</p>
-      <h2>Future directions: from galaxy formation to cosmic fine-tuning</h2>
-      <p>
-        I am also interested in extending this outreach work toward more
-        foundational questions, especially the fine-tuning of the Universe for
-        life, the role of dark energy in shaping cosmic structure, and how ideas
-        about habitability and the multiverse can be communicated responsibly to
-        public audiences. These themes are compelling because they connect
-        front-line simulation work to questions people already ask
-        spontaneously: why the Universe has the structure it does, whether it
-        could have been different, and what conditions are required for
-        observers like us to exist at all.
-      </p>
-      <p>
-        That is an area I see as a developing direction rather than a completed
-        outreach programme. The challenge is to present those questions with
-        enough conceptual ambition to be interesting, while keeping the
-        underlying science and its uncertainties fully intact.
-      </p>
-
-      <p>
-        If you would like to discuss an exhibition, workshop, talk, or
-        public-engagement collaboration, the best way to reach me is by <a
-          href={`mailto:${siteMeta.email}`}>email</a
-        >.
+        For speaking invitations, exhibition collaborations, or media enquiries, please reach out via
+        <a href={`mailto:${siteMeta.email}`}>email</a>.
       </p>
     </article>
   </article>
