@@ -1429,6 +1429,30 @@ button:focus-visible {
   color: var(--muted);
 }
 
+.research-hero-figure {
+  margin: 1.5rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.research-hero-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  background: #080d1a;
+}
+
+.research-hero-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .visualisation-showcase {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));

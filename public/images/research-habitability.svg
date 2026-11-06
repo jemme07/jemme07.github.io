@@ -1,118 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
-  <title id="title">Galactic Habitable Zone in the EAGLE Simulations</title>
-  <desc id="desc">A stylized spiral galaxy illustrating the annular galactic habitable zone between dangerous core radiation and sterile outer margins.</desc>
-  <rect width="640" height="420" fill="#0d1522"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Galactic Habitable Zone astrophysical model with radial metallicity and supernova radiation gradients">
   <defs>
-    <!-- Core hazard glow -->
-    <radialGradient id="coreRadiation" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="18%" stop-color="#ffd166" stop-opacity="0.95"/>
-      <stop offset="42%" stop-color="#ff5964" stop-opacity="0.75"/>
-      <stop offset="75%" stop-color="#9d2235" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#0d1522" stop-opacity="0"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a16" />
+      <stop offset="100%" stop-color="#091122" />
+    </linearGradient>
+    <radialGradient id="bulgeRadiation" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="25%" stop-color="#fbbf24" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#ef4444" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#050a16" stop-opacity="0" />
     </radialGradient>
-
-    <!-- Habitable annular zone glow -->
-    <radialGradient id="habitableGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00f6ff" stop-opacity="0"/>
-      <stop offset="58%" stop-color="#00f6ff" stop-opacity="0.05"/>
-      <stop offset="70%" stop-color="#2ec4b6" stop-opacity="0.45"/>
-      <stop offset="82%" stop-color="#00f6ff" stop-opacity="0.25"/>
-      <stop offset="94%" stop-color="#2ec4b6" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#0d1522" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Supernova burst gradient -->
-    <radialGradient id="snBurst" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="35%" stop-color="#ff9f1c"/>
-      <stop offset="70%" stop-color="#e71d36" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#e71d36" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Planet orbit gradient -->
-    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00f6ff" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#2ec4b6" stop-opacity="0.2"/>
+    <linearGradient id="ghzFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.0" />
     </linearGradient>
   </defs>
 
-  <!-- Distant ambient background stars -->
-  <g fill="#f5fbff" opacity="0.65">
-    <circle cx="82" cy="74" r="1.6"/>
-    <circle cx="148" cy="112" r="1.2"/>
-    <circle cx="192" cy="56" r="2.1"/>
-    <circle cx="284" cy="42" r="1.4"/>
-    <circle cx="360" cy="68" r="1.8"/>
-    <circle cx="452" cy="50" r="1.3"/>
-    <circle cx="538" cy="88" r="2.2"/>
-    <circle cx="586" cy="132" r="1.5"/>
-    <circle cx="68" cy="342" r="1.4"/>
-    <circle cx="120" cy="386" r="1.9"/>
-    <circle cx="224" cy="374" r="1.2"/>
-    <circle cx="396" cy="382" r="1.7"/>
-    <circle cx="512" cy="358" r="2.3"/>
-    <circle cx="578" cy="324" r="1.5"/>
+  <!-- Background -->
+  <rect width="640" height="420" fill="url(#bgGrad)" />
+  <rect x="0.5" y="0.5" width="639" height="419" rx="8" fill="none" stroke="#1e293b" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="30" y="30" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">ASTROBIOLOGY &amp; SIMULATIONS · THE CONVERSATION (2026)</text>
+  <text x="30" y="48" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">The Galactic Habitable Zone: Radial Habitability in the Milky Way</text>
+  
+  <g transform="translate(440, 18)">
+    <rect width="170" height="24" rx="4" fill="#0b1b30" stroke="#0284c7" stroke-width="1" />
+    <circle cx="12" cy="12" r="3.5" fill="#10b981" />
+    <text x="22" y="15.5" fill="#a7f3d0" font-family="monospace" font-size="9" font-weight="600">EAGLE Model · R_☉ = 8.2 kpc</text>
   </g>
 
-  <!-- Galaxy Disc Orientation Group (Tilted Disc) -->
-  <g transform="translate(320, 210) rotate(-14)">
-    <!-- Outer faint disc -->
-    <ellipse cx="0" cy="0" rx="270" ry="108" fill="#14213d" fill-opacity="0.32" stroke="#334766" stroke-width="1" stroke-dasharray="3 4"/>
+  <!-- LEFT PANEL: TILTED GALAXY PROJECTION -->
+  <g transform="translate(25, 68)">
+    <rect width="295" height="295" rx="6" fill="#070f1e" stroke="#334155" stroke-width="1.2" />
+    <text x="12" y="20" fill="#7dd3fc" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="0.5">MILKY WAY MORPHOLOGY &amp; GHZ RING</text>
+    <line x1="12" y1="26" x2="283" y2="26" stroke="#1e293b" stroke-width="0.8" />
 
-    <!-- Habitable Zone Ring (Annular Belt) -->
-    <ellipse cx="0" cy="0" rx="210" ry="84" fill="url(#habitableGlow)"/>
-    <ellipse cx="0" cy="0" rx="216" ry="86" fill="none" stroke="#2ec4b6" stroke-width="1.8" stroke-dasharray="6 4" stroke-opacity="0.75"/>
-    <ellipse cx="0" cy="0" rx="156" ry="62" fill="none" stroke="#00f6ff" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+    <!-- Ambient outer disk -->
+    <ellipse cx="145" cy="140" rx="135" ry="60" fill="#0a172e" fill-opacity="0.4" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3" />
 
-    <!-- Spiral Arm Tracks (Mathematical Logarithmic Arcs) -->
-    <g fill="none" stroke-linecap="round">
-      <!-- Arm 1 -->
-      <path d="M 0,0 C 40,-20 90,-45 150,-42 C 205,-38 245,-10 258,24" stroke="#79c4ff" stroke-width="2.6" stroke-opacity="0.6"/>
-      <path d="M 12,-4 C 55,-26 108,-50 166,-44 C 220,-36 254,-6 264,30" stroke="#f1f6ff" stroke-width="1.2" stroke-opacity="0.4"/>
+    <!-- Habitable Annular Zone (GHZ Belt) -->
+    <ellipse cx="145" cy="140" rx="95" ry="42" fill="none" stroke="#10b981" stroke-width="20" stroke-opacity="0.18" />
+    <ellipse cx="145" cy="140" rx="105" ry="46.5" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.6" />
+    <ellipse cx="145" cy="140" rx="85" ry="37.5" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.6" />
 
-      <!-- Arm 2 (Counter) -->
-      <path d="M 0,0 C -40,20 -90,45 -150,42 C -205,38 -245,10 -258,-24" stroke="#79c4ff" stroke-width="2.6" stroke-opacity="0.6"/>
-      <path d="M -12,4 C -55,26 -108,50 -166,44 C -220,36 -254,6 -264,-30" stroke="#f1f6ff" stroke-width="1.2" stroke-opacity="0.4"/>
+    <!-- Spiral Arms -->
+    <g transform="translate(-35, -45)">
+      <path d="M 196.1 184.1 L 196.1 184.7 L 196.1 185.4 L 196.0 186.2 L 195.7 187.0 L 195.3 187.8 L 194.8 188.7 L 194.2 189.6 L 193.4 190.6 L 192.5 191.6 L 191.4 192.6 L 190.2 193.6 L 188.8 194.7 L 187.3 195.7 L 185.6 196.8 L 183.8 197.9 L 181.8 199.0 L 179.6 200.0 L 177.3 201.0 L 174.9 202.0 L 172.3 203.0 L 169.6 203.9 L 166.7 204.7 L 163.8 205.5 L 160.7 206.2 L 157.5 206.8 L 154.3 207.3 L 151.0 207.7 L 147.6 208.0 L 144.3 208.1 L 140.9 208.1 L 137.5 208.0 L 134.2 207.7 L 130.9 207.2 L 127.7 206.6 L 124.7 205.7 L 121.8 204.7 L 119.0 203.4 L 116.5 202.0 L 114.2 200.3" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-opacity="0.65" stroke-linecap="round" /><path d="M 163.9 185.9 L 163.9 185.3 L 163.9 184.6 L 164.0 183.8 L 164.3 183.0 L 164.7 182.2 L 165.2 181.3 L 165.8 180.4 L 166.6 179.4 L 167.5 178.4 L 168.6 177.4 L 169.8 176.4 L 171.2 175.3 L 172.7 174.3 L 174.4 173.2 L 176.2 172.1 L 178.2 171.0 L 180.4 170.0 L 182.7 169.0 L 185.1 168.0 L 187.7 167.0 L 190.4 166.1 L 193.3 165.3 L 196.2 164.5 L 199.3 163.8 L 202.5 163.2 L 205.7 162.7 L 209.0 162.3 L 212.4 162.0 L 215.7 161.9 L 219.1 161.9 L 222.5 162.0 L 225.8 162.3 L 229.1 162.8 L 232.3 163.4 L 235.3 164.3 L 238.2 165.3 L 241.0 166.6 L 243.5 168.0 L 245.8 169.7" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-opacity="0.65" stroke-linecap="round" /><path d="M 192.4 187.7 L 191.9 188.5 L 191.4 189.2 L 190.6 190.1 L 189.8 190.9 L 188.9 191.7 L 187.8 192.6 L 186.6 193.5 L 185.3 194.4 L 183.8 195.3 L 182.2 196.1 L 180.5 197.0 L 178.6 197.9 L 176.7 198.7 L 174.6 199.5 L 172.4 200.3 L 170.1 201.0 L 167.7 201.7 L 165.2 202.3 L 162.6 202.8 L 159.9 203.3 L 157.2 203.6 L 154.5 203.9 L 151.7 204.1 L 148.9 204.1 L 146.1 204.0 L 143.4 203.9 L 140.6 203.5 L 138.0 203.0 L 135.4 202.4 L 133.0 201.6 L 130.6 200.7 L 128.5 199.5 L 126.5 198.2 L 124.7 196.7 L 123.2 195.1 L 121.9 193.2 L 120.9 191.2 L 120.2 189.0 L 119.9 186.6" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-opacity="0.35" stroke-linecap="round" /><path d="M 167.6 182.3 L 168.1 181.5 L 168.6 180.8 L 169.4 179.9 L 170.2 179.1 L 171.1 178.3 L 172.2 177.4 L 173.4 176.5 L 174.7 175.6 L 176.2 174.7 L 177.8 173.9 L 179.5 173.0 L 181.4 172.1 L 183.3 171.3 L 185.4 170.5 L 187.6 169.7 L 189.9 169.0 L 192.3 168.3 L 194.8 167.7 L 197.4 167.2 L 200.1 166.7 L 202.8 166.4 L 205.5 166.1 L 208.3 165.9 L 211.1 165.9 L 213.9 166.0 L 216.6 166.1 L 219.4 166.5 L 222.0 167.0 L 224.6 167.6 L 227.0 168.4 L 229.4 169.3 L 231.5 170.5 L 233.5 171.8 L 235.3 173.3 L 236.8 174.9 L 238.1 176.8 L 239.1 178.8 L 239.8 181.0 L 240.1 183.4" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-opacity="0.35" stroke-linecap="round" />
     </g>
 
-    <!-- Dangerous Galactic Core (Supermassive BH + Quasar radiation zone) -->
-    <ellipse cx="0" cy="0" rx="88" ry="36" fill="url(#coreRadiation)"/>
-    <ellipse cx="0" cy="0" rx="32" ry="13" fill="#ffffff" fill-opacity="0.95"/>
-    <circle cx="0" cy="0" r="7" fill="#06090f"/>
+    <!-- Sterilization Zone: Central Galactic Bulge & SMBH -->
+    <ellipse cx="145" cy="140" rx="38" ry="18" fill="url(#bulgeRadiation)" />
+    <circle cx="145" cy="140" r="3.5" fill="#ffffff" />
+    <text x="145" y="112" fill="#ef4444" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">SN &amp; AGN STERILIZATION</text>
+    <text x="145" y="122" fill="#fca5a5" font-family="monospace" font-size="7.5" text-anchor="middle">R &lt; 4.5 kpc · Deadly radiation</text>
 
-    <!-- Quasar / AGN Relativistic Bipolar Jets -->
-    <line x1="0" y1="-7" x2="0" y2="-120" stroke="#ff5964" stroke-width="2" stroke-opacity="0.7"/>
-    <polygon points="-8,-100 0,-130 8,-100 0,-90" fill="#ffffff" fill-opacity="0.8"/>
-    <line x1="0" y1="7" x2="0" y2="120" stroke="#ff5964" stroke-width="2" stroke-opacity="0.7"/>
-    <polygon points="-8,100 0,130 8,100 0,90" fill="#ffffff" fill-opacity="0.8"/>
-
-    <!-- Supernova Catastrophe Event in high-density inner region -->
-    <g transform="translate(-104, -28)">
-      <circle cx="0" cy="0" r="22" fill="url(#snBurst)"/>
-      <polygon points="0,-14 3,-3 14,0 3,3 0,14 -3,3 -14,0 -3,-3" fill="#ffffff"/>
-      <text x="18" y="-8" fill="#ff758f" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="0.5">SN / GRB Hazard</text>
+    <!-- Habitable Zone Callout / Sun Position -->
+    <g transform="translate(212.2, 110.3)">
+      <circle cx="0" cy="0" r="4.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="9" fill="none" stroke="#fbbf24" stroke-width="0.8" stroke-dasharray="2,2" />
+      <path d="M 0 0 L 25 -25 L 55 -25" fill="none" stroke="#fbbf24" stroke-width="0.9" />
+      <text x="28" y="-29" fill="#f8fafc" font-family="monospace" font-size="9" font-weight="700">SOLAR SYSTEM ☉</text>
+      <text x="28" y="-17" fill="#10b981" font-family="monospace" font-size="8">R = 8.2 kpc (Safe Refuge)</text>
     </g>
 
-    <!-- Habitable System in the Safe Annular Zone (The Solar System analogue) -->
-    <g transform="translate(182, 14)">
-      <!-- Local stellar habitat marker -->
-      <circle cx="0" cy="0" r="16" fill="none" stroke="url(#orbitGrad)" stroke-width="1.5" stroke-dasharray="3 2"/>
-      <circle cx="0" cy="0" r="4.5" fill="#ffd166"/>
-      <circle cx="11" cy="-4" r="2.2" fill="#00f6ff"/>
-      <text x="20" y="5" fill="#2ec4b6" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6">Habitable Zone</text>
-      <text x="20" y="19" fill="#8ac0eb" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" opacity="0.9">Milky Way analogue (z ≈ 0)</text>
-    </g>
-
-    <!-- Core Hazard Label -->
-    <text x="-80" y="68" fill="#ff9f1c" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" opacity="0.95">Sterilising Core Radiation</text>
+    <!-- Outer margin annotation -->
+    <text x="145" y="222" fill="#94a3b8" font-family="monospace" font-size="8" text-anchor="middle">SUB-SOLAR METALLICITY MARGIN (R &gt; 12 kpc)</text>
+    <text x="145" y="232" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" text-anchor="middle">Insufficient heavy elements to assemble terrestrial planets</text>
   </g>
 
-  <!-- Descriptive legend pill -->
-  <g transform="translate(40, 362)">
-    <rect width="250" height="32" rx="6" fill="#101828" stroke="#243145" stroke-width="1" fill-opacity="0.88"/>
-    <circle cx="16" cy="16" r="4.5" fill="#2ec4b6"/>
-    <text x="28" y="20" fill="#d3e9ff" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">EAGLE: Galactic Habitable Zones</text>
+  <!-- RIGHT PANEL: QUANTITATIVE RADIAL PROFILES -->
+  <g>
+    <rect x="350" y="80" width="250" height="250" fill="#081122" stroke="#334155" stroke-width="1.2" />
+
+    <!-- Habitable Zone radial band highlight (6.5 to 10 kpc) -->
+    <rect x="451.6" y="80" width="54.7" height="250" fill="#10b981" fill-opacity="0.10" />
+    <text x="478.9" y="96" fill="#10b981" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">GALACTIC HABITABLE ZONE</text>
+
+    <!-- Grid lines -->
+    <line x1="381.2" y1="80" x2="381.2" y2="330" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="none" /><line x1="412.5" y1="80" x2="412.5" y2="330" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="none" /><text x="412.5" y="346" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">4 kpc</text><line x1="443.8" y1="80" x2="443.8" y2="330" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="none" /><line x1="475.0" y1="80" x2="475.0" y2="330" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,3" /><text x="475.0" y="346" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">8 kpc</text><line x1="506.2" y1="80" x2="506.2" y2="330" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="none" /><line x1="537.5" y1="80" x2="537.5" y2="330" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="none" /><text x="537.5" y="346" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">12 kpc</text><line x1="568.8" y1="80" x2="568.8" y2="330" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="none" /><line x1="600.0" y1="80" x2="600.0" y2="330" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="none" /><text x="600.0" y="346" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">16 kpc</text><line x1="350" y1="267.5" x2="600" y2="267.5" stroke="#1e293b" stroke-width="0.7" /><text x="344" y="271.0" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="end">0.25</text><line x1="350" y1="205.0" x2="600" y2="205.0" stroke="#1e293b" stroke-width="0.7" /><text x="344" y="208.5" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="end">0.50</text><line x1="350" y1="142.5" x2="600" y2="142.5" stroke="#1e293b" stroke-width="0.7" /><text x="344" y="146.0" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="end">0.75</text><line x1="350" y1="80.0" x2="600" y2="80.0" stroke="#1e293b" stroke-width="0.7" /><text x="344" y="83.5" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="end">1.00</text>
+
+    <!-- GHZ Fill -->
+    <path d="M 350.0 330.0 L 354.2 285.8 L 358.5 246.7 L 362.7 212.2 L 366.9 181.8 L 371.2 155.0 L 375.4 131.4 L 379.7 110.8 L 383.9 92.7 L 388.1 92.5 L 392.4 92.5 L 396.6 92.5 L 400.8 92.5 L 405.1 92.5 L 409.3 92.5 L 413.6 92.5 L 417.8 92.5 L 422.0 92.5 L 426.3 92.5 L 430.5 92.5 L 434.7 92.5 L 439.0 92.5 L 443.2 92.5 L 447.5 92.5 L 451.7 92.5 L 455.9 92.5 L 460.2 92.5 L 464.4 92.5 L 468.6 92.5 L 472.9 92.5 L 477.1 92.5 L 481.4 92.5 L 485.6 98.0 L 489.8 111.1 L 494.1 124.7 L 498.3 138.5 L 502.5 152.4 L 506.8 166.3 L 511.0 179.9 L 515.3 193.2 L 519.5 205.9 L 523.7 218.0 L 528.0 229.4 L 532.2 240.0 L 536.4 249.8 L 540.7 258.8 L 544.9 267.1 L 549.2 274.5 L 553.4 281.2 L 557.6 287.2 L 561.9 292.6 L 566.1 297.3 L 570.3 301.5 L 574.6 305.2 L 578.8 308.4 L 583.1 311.3 L 587.3 313.7 L 591.5 315.9 L 595.8 317.8 L 600.0 319.4 L 600.0 330.0 L 350.0 330.0 Z" fill="url(#ghzFillGrad)" />
+
+    <!-- Curves -->
+    <path d="M 350.0 80.0 L 354.2 108.7 L 358.5 134.1 L 362.7 156.6 L 366.9 176.6 L 371.2 194.2 L 375.4 209.8 L 379.7 223.6 L 383.9 235.8 L 388.1 246.6 L 392.4 256.2 L 396.6 264.7 L 400.8 272.2 L 405.1 278.8 L 409.3 284.7 L 413.6 289.9 L 417.8 294.5 L 422.0 298.6 L 426.3 302.2 L 430.5 305.4 L 434.7 308.2 L 439.0 310.7 L 443.2 312.9 L 447.5 314.9 L 451.7 316.6 L 455.9 318.2 L 460.2 319.5 L 464.4 320.7 L 468.6 321.8 L 472.9 322.7 L 477.1 323.6 L 481.4 324.3 L 485.6 325.0 L 489.8 325.5 L 494.1 326.1 L 498.3 326.5 L 502.5 326.9 L 506.8 327.3 L 511.0 327.6 L 515.3 327.9 L 519.5 328.1 L 523.7 328.3 L 528.0 328.5 L 532.2 328.7 L 536.4 328.8 L 540.7 329.0 L 544.9 329.1 L 549.2 329.2 L 553.4 329.3 L 557.6 329.4 L 561.9 329.4 L 566.1 329.5 L 570.3 329.6 L 574.6 329.6 L 578.8 329.7 L 583.1 329.7 L 587.3 329.7 L 591.5 329.8 L 595.8 329.8 L 600.0 329.8" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,3" />
+    <path d="M 350.0 81.3 L 354.2 81.6 L 358.5 81.8 L 362.7 82.1 L 366.9 82.4 L 371.2 82.8 L 375.4 83.2 L 379.7 83.8 L 383.9 84.4 L 388.1 85.0 L 392.4 85.8 L 396.6 86.8 L 400.8 87.8 L 405.1 89.0 L 409.3 90.4 L 413.6 92.0 L 417.8 93.8 L 422.0 95.9 L 426.3 98.3 L 430.5 101.0 L 434.7 104.0 L 439.0 107.4 L 443.2 111.3 L 447.5 115.6 L 451.7 120.4 L 455.9 125.7 L 460.2 131.6 L 464.4 138.0 L 468.6 144.9 L 472.9 152.3 L 477.1 160.2 L 481.4 168.5 L 485.6 177.2 L 489.8 186.2 L 494.1 195.4 L 498.3 204.7 L 502.5 214.0 L 506.8 223.2 L 511.0 232.2 L 515.3 241.0 L 519.5 249.3 L 523.7 257.2 L 528.0 264.7 L 532.2 271.6 L 536.4 278.0 L 540.7 283.9 L 544.9 289.2 L 549.2 294.1 L 553.4 298.4 L 557.6 302.3 L 561.9 305.8 L 566.1 308.9 L 570.3 311.6 L 574.6 314.0 L 578.8 316.1 L 583.1 317.9 L 587.3 319.5 L 591.5 320.9 L 595.8 322.1 L 600.0 323.2" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,2" />
+    <path d="M 350.0 330.0 L 354.2 285.8 L 358.5 246.7 L 362.7 212.2 L 366.9 181.8 L 371.2 155.0 L 375.4 131.4 L 379.7 110.8 L 383.9 92.7 L 388.1 92.5 L 392.4 92.5 L 396.6 92.5 L 400.8 92.5 L 405.1 92.5 L 409.3 92.5 L 413.6 92.5 L 417.8 92.5 L 422.0 92.5 L 426.3 92.5 L 430.5 92.5 L 434.7 92.5 L 439.0 92.5 L 443.2 92.5 L 447.5 92.5 L 451.7 92.5 L 455.9 92.5 L 460.2 92.5 L 464.4 92.5 L 468.6 92.5 L 472.9 92.5 L 477.1 92.5 L 481.4 92.5 L 485.6 98.0 L 489.8 111.1 L 494.1 124.7 L 498.3 138.5 L 502.5 152.4 L 506.8 166.3 L 511.0 179.9 L 515.3 193.2 L 519.5 205.9 L 523.7 218.0 L 528.0 229.4 L 532.2 240.0 L 536.4 249.8 L 540.7 258.8 L 544.9 267.1 L 549.2 274.5 L 553.4 281.2 L 557.6 287.2 L 561.9 292.6 L 566.1 297.3 L 570.3 301.5 L 574.6 305.2 L 578.8 308.4 L 583.1 311.3 L 587.3 313.7 L 591.5 315.9 L 595.8 317.8 L 600.0 319.4" fill="none" stroke="#10b981" stroke-width="2.6" />
+    <path d="M 350.0 330.0 L 354.2 285.8 L 358.5 246.7 L 362.7 212.2 L 366.9 181.8 L 371.2 155.0 L 375.4 131.4 L 379.7 110.8 L 383.9 92.7 L 388.1 92.5 L 392.4 92.5 L 396.6 92.5 L 400.8 92.5 L 405.1 92.5 L 409.3 92.5 L 413.6 92.5 L 417.8 92.5 L 422.0 92.5 L 426.3 92.5 L 430.5 92.5 L 434.7 92.5 L 439.0 92.5 L 443.2 92.5 L 447.5 92.5 L 451.7 92.5 L 455.9 92.5 L 460.2 92.5 L 464.4 92.5 L 468.6 92.5 L 472.9 92.5 L 477.1 92.5 L 481.4 92.5 L 485.6 98.0 L 489.8 111.1 L 494.1 124.7 L 498.3 138.5 L 502.5 152.4 L 506.8 166.3 L 511.0 179.9 L 515.3 193.2 L 519.5 205.9 L 523.7 218.0 L 528.0 229.4 L 532.2 240.0 L 536.4 249.8 L 540.7 258.8 L 544.9 267.1 L 549.2 274.5 L 553.4 281.2 L 557.6 287.2 L 561.9 292.6 L 566.1 297.3 L 570.3 301.5 L 574.6 305.2 L 578.8 308.4 L 583.1 311.3 L 587.3 313.7 L 591.5 315.9 L 595.8 317.8 L 600.0 319.4" fill="none" stroke="#ffffff" stroke-width="1.0" />
+
+    <!-- Sun Marker on Profile -->
+    <circle cx="478.1" cy="76.3" r="4" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5" />
+    <text x="484.1" y="68.3" fill="#f8fafc" font-family="monospace" font-size="8.5" font-weight="700">R_☉ = 8.2 kpc</text>
+
+    <!-- Axis Labels -->
+    <text x="475.0" y="364" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" text-anchor="middle">
+      Galactocentric Radius R [kpc]
+    </text>
+    <text x="318" y="205.0" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" text-anchor="middle" transform="rotate(-90 318 205.0)">
+      Normalized Probability Density
+    </text>
+
+    <!-- Legend -->
+    <g transform="translate(360, 262)">
+      <rect width="180" height="58" rx="4" fill="#040814" fill-opacity="0.9" stroke="#1e293b" stroke-width="0.8" />
+      <line x1="8" y1="14" x2="22" y2="14" stroke="#10b981" stroke-width="2.5" />
+      <text x="28" y="17" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600">Net Habitability Index P_GHZ(R)</text>
+      <line x1="8" y1="28" x2="22" y2="28" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2" />
+      <text x="28" y="31" fill="#93c5fd" font-family="system-ui, -apple-system, sans-serif" font-size="8.5">Planet Formation Prob (Metallicity Z)</text>
+      <line x1="8" y1="42" x2="22" y2="42" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2" />
+      <text x="28" y="45" fill="#fca5a5" font-family="system-ui, -apple-system, sans-serif" font-size="8.5">Sterilization Hazard (SN / AGN Flux)</text>
+    </g>
   </g>
+
+  <!-- Footer -->
+  <text x="30" y="395" fill="#64748b" font-family="monospace" font-size="9.5">
+    SALCIDO ET AL. · GALACTIC HABITABLE ZONE IN COSMOLOGICAL HYDRODYNAMICAL SIMULATIONS
+  </text>
 </svg>

@@ -45,63 +45,142 @@ import { siteMeta } from '../../data/site';
     </p>
     <svg
       class="f1-pipeline-svg"
-      viewBox="0 0 920 190"
+      viewBox="0 0 920 222"
       role="img"
-      aria-label="Four-stage Formula 1 data science pipeline: 1. Telemetry and Wind Tunnel Data, 2. Conditioning and Anomaly Detection, 3. Physics-Informed Surrogates, 4. Constrained Bayesian Optimisation"
+      aria-label="Four-stage Formula 1 data science closed-loop architecture: 1. Multi-Rate Sensor Ingestion, 2. Signal Quality & Shift Control, 3. Physics-Informed Surrogates, 4. Risk-Constrained Bayesian Optimisation"
     >
       <defs>
-        <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0f172a" />
-          <stop offset="100%" stop-color="#1e293b" />
+        <linearGradient id="f1BoxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#091122" />
+          <stop offset="100%" stop-color="#0f1b32" />
         </linearGradient>
-        <marker id="arrowHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
+        <linearGradient id="f1HeroBoxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0c1d3a" />
+          <stop offset="100%" stop-color="#0a162c" />
+        </linearGradient>
+        <linearGradient id="f1AcqGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#191307" />
+          <stop offset="100%" stop-color="#0d1424" />
+        </linearGradient>
+        <marker id="f1Arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
         </marker>
+        <linearGradient id="gpBandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#0284c7" stop-opacity="0.10" />
+        </linearGradient>
       </defs>
 
-      <!-- Stage 1 -->
-      <rect x="10" y="20" width="200" height="125" rx="10" fill="url(#boxGrad)" stroke="#334155" stroke-width="1.5" />
-      <text x="26" y="46" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">01 / DATA INGESTION</text>
-      <text x="26" y="68" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="700">Telemetry &amp; Wind Tunnel</text>
-      <text x="26" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• High-frequency car sensors</text>
-      <text x="26" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Aero &amp; rig test campaigns</text>
-      <text x="26" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Multi-rate synchronization</text>
+      <!-- STAGE 1: DATA INGESTION -->
+      <g>
+        <rect x="12" y="16" width="206" height="162" rx="8" fill="url(#f1BoxGrad)" stroke="#334155" stroke-width="1.2" />
+        <circle cx="28" cy="32" r="3" fill="#38bdf8" />
+        <text x="37" y="35" fill="#38bdf8" font-family="monospace" font-size="9" font-weight="700" letter-spacing="0.5">01 / SENSOR INGESTION</text>
+        <text x="28" y="54" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Multi-Rate Telemetry</text>
+        
+        <text x="28" y="70" fill="#94a3b8" font-family="monospace" font-size="8.5">• 1 kHz Ride-Height Lasers</text>
+        <text x="28" y="83" fill="#94a3b8" font-family="monospace" font-size="8.5">• Wind-tunnel aero polars</text>
+        <text x="28" y="96" fill="#94a3b8" font-family="monospace" font-size="8.5">• Multi-rate CAN bus sync</text>
 
-      <line x1="210" y1="82" x2="238" y2="82" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowHead)" />
+        <!-- Sparkline Background Frame -->
+        <rect x="24" y="106" width="182" height="60" rx="4" fill="#050a16" stroke="#1e293b" stroke-width="0.8" />
+        <text x="30" y="118" fill="#64748b" font-family="monospace" font-size="7.5">FR_RH_LASER · 1000 Hz</text>
+        <line x1="24" y1="136" x2="206" y2="136" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="2,2" />
+        <path d="M 28.0 158.0 L 32.5 164.6 L 36.9 167.0 L 41.4 164.8 L 45.8 161.2 L 50.3 159.3 L 54.8 158.9 L 59.2 157.2 L 63.7 152.1 L 68.2 145.2 L 72.6 140.8 L 77.1 141.7 L 81.5 146.7 L 86.0 151.7 L 90.5 153.6 L 94.9 153.3 L 99.4 153.7 L 103.8 156.4 L 108.3 159.6 L 112.8 159.5 L 117.2 154.8 L 121.7 148.3 L 126.2 144.4 L 130.6 145.3 L 135.1 149.2 L 139.5 152.2 L 144.0 153.0 L 148.5 153.6 L 152.9 156.9 L 157.4 163.0 L 161.8 168.4 L 166.3 169.1 L 170.8 164.6 L 175.2 158.3 L 179.7 154.1 L 184.2 153.0 L 188.6 152.6 L 193.1 150.1 L 197.5 146.2 L 202.0 144.2" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+      </g>
 
-      <!-- Stage 2 -->
-      <rect x="244" y="20" width="200" height="125" rx="10" fill="url(#boxGrad)" stroke="#334155" stroke-width="1.5" />
-      <text x="260" y="46" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">02 / SIGNAL QUALITY</text>
-      <text x="260" y="68" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="700">Anomaly &amp; Shift Control</text>
-      <text x="260" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Automated fault isolation</text>
-      <text x="260" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Tunnel-to-track shift</text>
-      <text x="260" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Non-stationary filtering</text>
+      <!-- Inter-stage Connector 1 -> 2 -->
+      <line x1="218" y1="97" x2="242" y2="97" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#f1Arrow)" />
 
-      <line x1="444" y1="82" x2="472" y2="82" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowHead)" />
+      <!-- STAGE 2: SIGNAL QUALITY & ANOMALY DETECTION -->
+      <g>
+        <rect x="242" y="16" width="206" height="162" rx="8" fill="url(#f1BoxGrad)" stroke="#334155" stroke-width="1.2" />
+        <circle cx="258" cy="32" r="3" fill="#38bdf8" />
+        <text x="267" y="35" fill="#38bdf8" font-family="monospace" font-size="9" font-weight="700" letter-spacing="0.5">02 / SIGNAL CONDITIONING</text>
+        <text x="258" y="54" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Anomaly &amp; Shift Control</text>
+        
+        <text x="258" y="70" fill="#94a3b8" font-family="monospace" font-size="8.5">• Automated outlier clipping</text>
+        <text x="258" y="83" fill="#94a3b8" font-family="monospace" font-size="8.5">• Tunnel-to-track transfer</text>
+        <text x="258" y="96" fill="#94a3b8" font-family="monospace" font-size="8.5">• Non-stationary filtering</text>
 
-      <!-- Stage 3 -->
-      <rect x="478" y="20" width="200" height="125" rx="10" fill="url(#boxGrad)" stroke="#0284c7" stroke-width="1.8" />
-      <text x="494" y="46" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">03 / INFERENCE &amp; ML</text>
-      <text x="494" y="68" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="700">Physics-Informed Models</text>
-      <text x="494" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• GP aerodynamic emulators</text>
-      <text x="494" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Mechanical &amp; wear priors</text>
-      <text x="494" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Calibrated posteriors (UQ)</text>
+        <!-- Sparkline Frame -->
+        <rect x="254" y="106" width="182" height="60" rx="4" fill="#050a16" stroke="#1e293b" stroke-width="0.8" />
+        <text x="260" y="118" fill="#64748b" font-family="monospace" font-size="7.5">FAULT ISOLATION (Δ &gt; 3σ)</text>
+        <path d="M 258.0 159.0 L 262.5 163.5 L 266.9 164.6 L 271.4 162.7 L 275.8 161.6 L 280.3 163.6 L 284.8 166.9 L 289.2 167.5 L 293.7 164.2 L 298.2 159.7 L 302.6 157.8 L 307.1 158.7 L 311.5 159.0 L 316.0 155.8 L 320.5 150.3 L 324.9 146.6 L 329.4 146.8 L 333.8 148.7 L 338.3 148.5 L 342.8 145.4 L 347.2 142.6 L 351.7 159.4 L 356.2 163.4 L 360.6 166.8 L 365.1 150.9 L 369.5 149.1 L 374.0 149.2 L 378.5 152.7 L 382.9 157.0 L 387.4 158.1 L 391.8 155.7 L 396.3 153.2 L 400.8 153.5 L 405.2 156.0 L 409.7 156.8 L 414.2 153.9 L 418.6 149.2 L 423.1 146.7 L 427.5 147.8 L 432.0 149.5" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" stroke-opacity="0.7" />
+        <path d="M 258.0 159.0 L 262.5 160.7 L 266.9 162.3 L 271.4 163.6 L 275.8 164.6 L 280.3 165.1 L 284.8 165.1 L 289.2 164.6 L 293.7 163.6 L 298.2 162.2 L 302.6 160.4 L 307.1 158.4 L 311.5 156.1 L 316.0 153.8 L 320.5 151.6 L 324.9 149.6 L 329.4 147.9 L 333.8 146.6 L 338.3 145.7 L 342.8 145.2 L 347.2 145.3 L 351.7 145.8 L 356.2 146.6 L 360.6 147.8 L 365.1 149.2 L 369.5 150.7 L 374.0 152.2 L 378.5 153.5 L 382.9 154.6 L 387.4 155.5 L 391.8 155.9 L 396.3 156.0 L 400.8 155.6 L 405.2 154.9 L 409.7 153.8 L 414.2 152.5 L 418.6 151.1 L 423.1 149.6 L 427.5 148.2 L 432.0 146.9" fill="none" stroke="#22c55e" stroke-width="1.6" />
+        <!-- Outlier Flag -->
+        <circle cx="355.44" cy="140" r="3.5" fill="none" stroke="#ef4444" stroke-width="1.2" />
+        <text x="361.44" y="142" fill="#ef4444" font-family="monospace" font-size="7" font-weight="700">SPIKE REJECTED</text>
+      </g>
 
-      <line x1="678" y1="82" x2="706" y2="82" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowHead)" />
+      <!-- Inter-stage Connector 2 -> 3 -->
+      <line x1="448" y1="97" x2="472" y2="97" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#f1Arrow)" />
 
-      <!-- Stage 4 -->
-      <rect x="712" y="20" width="198" height="125" rx="10" fill="url(#boxGrad)" stroke="#f59e0b" stroke-width="1.8" />
-      <text x="728" y="46" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="700">04 / DECISION LOOP</text>
-      <text x="728" y="68" fill="#f8fafc" font-family="sans-serif" font-size="13.5" font-weight="700">Constrained Optimisation</text>
-      <text x="728" y="90" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Bayesian optimisation</text>
-      <text x="728" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Sub-mm legality bounds</text>
-      <text x="728" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11.5">• Production APIs &amp; CI</text>
+      <!-- STAGE 3: PHYSICS-INFORMED SURROGATES -->
+      <g>
+        <rect x="472" y="16" width="206" height="162" rx="8" fill="url(#f1HeroBoxGrad)" stroke="#0284c7" stroke-width="1.5" />
+        <circle cx="488" cy="32" r="3" fill="#38bdf8" />
+        <text x="497" y="35" fill="#38bdf8" font-family="monospace" font-size="9" font-weight="700" letter-spacing="0.5">03 / INFERENCE &amp; SURROGATES</text>
+        <text x="488" y="54" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Gaussian Process Emulators</text>
+        
+        <text x="488" y="70" fill="#bae6fd" font-family="monospace" font-size="8.5">• Posterior UQ: μ ± 2σ ribbon</text>
+        <text x="488" y="83" fill="#bae6fd" font-family="monospace" font-size="8.5">• Mechanical stiffness prior</text>
+        <text x="488" y="96" fill="#bae6fd" font-family="monospace" font-size="8.5">• Aerodynamic mapping</text>
 
-      <!-- Feedback Loop Arrow -->
-      <path d="M 810 145 L 810 172 L 110 172 L 110 150" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,5" marker-end="url(#arrowHead)" />
-      <text x="460" y="167" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10.5">
-        SEQUENTIAL EXPERIMENTAL DESIGN &amp; TRACKSIDE VALIDATION LOOP
-      </text>
+        <!-- Sparkline Frame -->
+        <rect x="484" y="106" width="182" height="60" rx="4" fill="#040b18" stroke="#0284c7" stroke-width="0.8" />
+        <text x="490" y="118" fill="#38bdf8" font-family="monospace" font-size="7.5">C_L(RH_f, RH_r) POSTERIOR</text>
+        <!-- GP Band -->
+        <path d="M 488.0 165.1 L 492.5 164.5 L 496.9 163.8 L 501.4 163.2 L 505.8 162.7 L 510.3 162.2 L 514.8 161.7 L 519.2 161.2 L 523.7 160.8 L 528.2 160.3 L 532.6 159.9 L 537.1 159.6 L 541.5 159.2 L 546.0 158.9 L 550.5 158.6 L 554.9 158.3 L 559.4 158.0 L 563.8 157.8 L 568.3 157.5 L 572.8 157.3 L 577.2 157.1 L 581.7 156.9 L 586.2 156.7 L 590.6 156.5 L 595.1 156.3 L 599.5 156.2 L 604.0 156.0 L 608.5 155.9 L 612.9 155.8 L 617.4 155.6 L 621.8 155.5 L 626.3 155.4 L 630.8 155.3 L 635.2 155.2 L 639.7 155.1 L 644.2 155.0 L 648.6 154.9 L 653.1 154.8 L 657.5 154.8 L 662.0 154.7 L 662.0 162.6 L 657.5 162.4 L 653.1 162.2 L 648.6 161.9 L 644.2 161.7 L 639.7 161.6 L 635.2 161.4 L 630.8 161.2 L 626.3 161.1 L 621.8 161.0 L 617.4 160.9 L 612.9 160.9 L 608.5 160.8 L 604.0 160.8 L 599.5 160.8 L 595.1 160.9 L 590.6 160.9 L 586.2 161.0 L 581.7 161.1 L 577.2 161.2 L 572.8 161.4 L 568.3 161.6 L 563.8 161.8 L 559.4 162.0 L 554.9 162.3 L 550.5 162.6 L 546.0 163.0 L 541.5 163.3 L 537.1 163.7 L 532.6 164.2 L 528.2 164.7 L 523.7 165.2 L 519.2 165.7 L 514.8 166.3 L 510.3 167.0 L 505.8 167.7 L 501.4 168.4 L 496.9 169.2 L 492.5 170.0 L 488.0 170.9 Z" fill="url(#gpBandGrad)" />
+        <path d="M 488.0 168.0 L 492.5 167.2 L 496.9 166.5 L 501.4 165.8 L 505.8 165.2 L 510.3 164.6 L 514.8 164.0 L 519.2 163.5 L 523.7 163.0 L 528.2 162.5 L 532.6 162.1 L 537.1 161.7 L 541.5 161.3 L 546.0 160.9 L 550.5 160.6 L 554.9 160.3 L 559.4 160.0 L 563.8 159.8 L 568.3 159.5 L 572.8 159.3 L 577.2 159.2 L 581.7 159.0 L 586.2 158.8 L 590.6 158.7 L 595.1 158.6 L 599.5 158.5 L 604.0 158.4 L 608.5 158.4 L 612.9 158.3 L 617.4 158.3 L 621.8 158.3 L 626.3 158.3 L 630.8 158.3 L 635.2 158.3 L 639.7 158.3 L 644.2 158.4 L 648.6 158.4 L 653.1 158.5 L 657.5 158.6 L 662.0 158.7" fill="none" stroke="#38bdf8" stroke-width="2" />
+        <path d="M 488.0 168.0 L 492.5 167.2 L 496.9 166.5 L 501.4 165.8 L 505.8 165.2 L 510.3 164.6 L 514.8 164.0 L 519.2 163.5 L 523.7 163.0 L 528.2 162.5 L 532.6 162.1 L 537.1 161.7 L 541.5 161.3 L 546.0 160.9 L 550.5 160.6 L 554.9 160.3 L 559.4 160.0 L 563.8 159.8 L 568.3 159.5 L 572.8 159.3 L 577.2 159.2 L 581.7 159.0 L 586.2 158.8 L 590.6 158.7 L 595.1 158.6 L 599.5 158.5 L 604.0 158.4 L 608.5 158.4 L 612.9 158.3 L 617.4 158.3 L 621.8 158.3 L 626.3 158.3 L 630.8 158.3 L 635.2 158.3 L 639.7 158.3 L 644.2 158.4 L 648.6 158.4 L 653.1 158.5 L 657.5 158.6 L 662.0 158.7" fill="none" stroke="#ffffff" stroke-width="0.8" />
+      </g>
+
+      <!-- Inter-stage Connector 3 -> 4 -->
+      <line x1="678" y1="97" x2="702" y2="97" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#f1Arrow)" />
+
+      <!-- STAGE 4: CONSTRAINED BAYESIAN OPTIMISATION -->
+      <g>
+        <rect x="702" y="16" width="206" height="162" rx="8" fill="url(#f1AcqGrad)" stroke="#f59e0b" stroke-width="1.5" />
+        <circle cx="718" cy="32" r="3" fill="#fbbf24" />
+        <text x="727" y="35" fill="#fbbf24" font-family="monospace" font-size="9" font-weight="700" letter-spacing="0.5">04 / DECISION LOOP</text>
+        <text x="718" y="54" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Constrained Optimisation</text>
+        
+        <text x="718" y="70" fill="#fed7aa" font-family="monospace" font-size="8.5">• Sub-mm legality margin</text>
+        <text x="718" y="83" fill="#fed7aa" font-family="monospace" font-size="8.5">• Risk-budget acquisition</text>
+        <text x="718" y="96" fill="#fed7aa" font-family="monospace" font-size="8.5">• CI/CD model deployment</text>
+
+        <!-- Sparkline Frame -->
+        <rect x="714" y="106" width="182" height="60" rx="4" fill="#090d18" stroke="#d97706" stroke-width="0.8" />
+        <text x="720" y="118" fill="#fbbf24" font-family="monospace" font-size="7.5">ACQUISITION α(x) · FIA BOUND</text>
+        
+        <!-- FIA Legal Boundary Line -->
+        <line x1="867.6" y1="108" x2="867.6" y2="164" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="864.6" y="160" fill="#ef4444" font-family="monospace" font-size="6.5" text-anchor="end">FIA LIMIT</text>
+
+        <!-- Acquisition Function Curve -->
+        <path d="M 718.0 166.0 L 722.5 165.9 L 726.9 165.8 L 731.4 165.8 L 735.8 165.7 L 740.3 165.6 L 744.8 165.5 L 749.2 165.5 L 753.7 165.4 L 758.2 165.3 L 762.6 165.2 L 767.1 165.2 L 771.5 165.1 L 776.0 165.0 L 780.5 164.9 L 784.9 164.8 L 789.4 164.7 L 793.8 164.6 L 798.3 164.4 L 802.8 164.1 L 807.2 163.5 L 811.7 162.6 L 816.2 161.0 L 820.6 158.7 L 825.1 155.7 L 829.5 152.4 L 834.0 149.2 L 838.5 146.9 L 842.9 145.9 L 847.4 146.5 L 851.8 148.5 L 856.3 151.4 L 860.8 154.6 L 865.2 157.5 L 869.7 159.8 L 874.2 161.3 L 878.6 162.2 L 883.1 162.7 L 887.5 162.9 L 892.0 162.9" fill="none" stroke="#fbbf24" stroke-width="2" />
+        <!-- Optimum Point -->
+        <circle cx="843.3" cy="145.8" r="3.5" fill="#22c55e" stroke="#ffffff" stroke-width="1.2" />
+        <text x="839.3" y="140.8" fill="#22c55e" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="end">OPTIMUM</text>
+      </g>
+
+      <!-- FEEDBACK LOOP -->
+      <path
+        d="M 805.0 178 L 805.0 204 L 115.0 204 L 115.0 186"
+        fill="none"
+        stroke="#64748b"
+        stroke-width="1.4"
+        stroke-dasharray="4,3"
+        marker-end="url(#f1Arrow)"
+      />
+
+      <g transform="translate(460.0, 204)">
+        <rect x="-195" y="-10" width="390" height="20" rx="4" fill="#070d18" stroke="#334155" stroke-width="0.8" />
+        <text x="0" y="3.5" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9" font-weight="600" letter-spacing="0.5">
+          SEQUENTIAL EXPERIMENTAL DESIGN &amp; TRACKSIDE FEEDBACK LOOP (&lt; 50 ms)
+        </text>
+      </g>
     </svg>
   </div>
 
