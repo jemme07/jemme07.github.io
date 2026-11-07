@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteMeta } from '../../data/site';
+import { Image } from 'astro:assets';
+import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
 ---
 
 <BaseLayout
@@ -24,10 +26,11 @@ import { siteMeta } from '../../data/site';
   </p>
 
   <figure class="f1-hero-figure">
-    <img
-      src="/images/f1-vcarb-monaco.jpg"
+    <Image
+      src={f1MonacoImg}
       alt="Visa Cash App RB Formula 1 car in the Monaco tunnel"
       loading="eager"
+      fetchpriority="high"
     />
     <figcaption>
       Racing Bulls VCARB Formula 1 car under the Monaco tunnel lights — where high-frequency sensor

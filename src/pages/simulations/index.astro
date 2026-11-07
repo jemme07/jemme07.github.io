@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteMeta } from '../../data/site';
+import { Image } from 'astro:assets';
+import artemisImg from '../../assets/images/artemis-galaxy-z0.png';
 ---
 
 <BaseLayout
@@ -72,8 +74,8 @@ import { siteMeta } from '../../data/site';
         </p>
       </div>
       <div class="visualisation-media">
-        <img
-          src="/images/artemis-galaxy-z0.png"
+        <Image
+          src={artemisImg}
           alt="Photorealistic synthetic HST observation of a Milky Way-mass galaxy from the ARTEMIS simulations at z=0"
           loading="lazy"
           class="visualisation-img"

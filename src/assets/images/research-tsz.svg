@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Thermal Sunyaev-Zeldovich effect tomographic cross-correlation with Planck and FLAMINGO simulations">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a16" />
+      <stop offset="100%" stop-color="#0a1224" />
+    </linearGradient>
+    <linearGradient id="lightconeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.05" />
+    </linearGradient>
+    <radialGradient id="plasmaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="20%" stop-color="#fbbf24" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#f97316" stop-opacity="0.45" />
+      <stop offset="85%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="envGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.12" />
+    </linearGradient>
+    <marker id="cmbArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="420" fill="url(#bgGrad)" />
+  <rect x="0.5" y="0.5" width="639" height="419" rx="8" fill="none" stroke="#1e293b" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="35" y="30" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">TOMOGRAPHIC INFERENCE · SALCIDO ET AL. (2026)</text>
+  <text x="35" y="48" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Cosmic Thermal History: Planck tSZ × Galaxy Survey Tomography</text>
+  
+  <g transform="translate(440, 18)">
+    <rect width="165" height="24" rx="4" fill="#0c1a32" stroke="#0284c7" stroke-width="1" />
+    <circle cx="12" cy="12" r="3.5" fill="#38bdf8" />
+    <text x="22" y="15.5" fill="#bae6fd" font-family="monospace" font-size="9" font-weight="600">Planck HFI × FLAMINGO</text>
+  </g>
+
+  <!-- LEFT PANEL: PHYSICAL MECHANISM & LIGHTCONE -->
+  <g transform="translate(35, 68)">
+    <rect width="275" height="295" rx="6" fill="#081020" stroke="#334155" stroke-width="1.2" />
+    <text x="14" y="22" fill="#7dd3fc" font-family="monospace" font-size="10" font-weight="700" letter-spacing="0.5">COMPTON-y INVERSE SCATTERING</text>
+    <line x1="14" y1="28" x2="261" y2="28" stroke="#1e293b" stroke-width="1" />
+
+    <!-- Lightcone ray-tracing diagram -->
+    <path d="M 18 110 L 255 60 L 255 170 Z" fill="url(#lightconeGrad)" stroke="#1e293b" stroke-width="0.8" />
+    
+    <!-- Incoming CMB photon rays -->
+    <path d="M 255 85 Q 160 100 18 110" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#cmbArrow)" />
+    <path d="M 255 145 Q 160 120 18 110" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#cmbArrow)" />
+
+    <!-- Galaxy Cluster Hot Gas Halo (P_e) -->
+    <circle cx="145" cy="112" r="36" fill="url(#plasmaGlow)" />
+    <circle cx="145" cy="112" r="36" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.6" />
+    <circle cx="145" cy="112" r="18" fill="none" stroke="#f97316" stroke-width="1" stroke-opacity="0.8" />
+    <circle cx="145" cy="112" r="3" fill="#ffffff" />
+
+    <!-- Callouts on diagram -->
+    <text x="250" y="52" fill="#94a3b8" font-family="monospace" font-size="8.5" text-anchor="end">CMB z ≈ 1100 (2.73 K)</text>
+    <text x="18" y="128" fill="#38bdf8" font-family="monospace" font-size="8.5">Observer (z=0)</text>
+    
+    <text x="145" y="160" fill="#f8fafc" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">HOT CLUSTER PLASMA</text>
+    <text x="145" y="171" fill="#fbbf24" font-family="monospace" font-size="8.5" text-anchor="middle">T_e &gt; 10⁷ K · P_e(r)</text>
+
+    <!-- Formula Box -->
+    <g transform="translate(14, 186)">
+      <rect width="247" height="48" rx="4" fill="#050c18" stroke="#1e293b" stroke-width="1" />
+      <text x="10" y="16" fill="#7dd3fc" font-family="monospace" font-size="9" font-weight="700">COMPTON-y FORMULATION</text>
+      <text x="10" y="32" fill="#f8fafc" font-family="monospace" font-size="10">y = (σ_T / m_e c²) ∫ P_e dl</text>
+      <text x="10" y="42" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="7.5">Integrated electron pressure along line of sight</text>
+    </g>
+
+    <!-- Spectral Null Point Badge -->
+    <g transform="translate(14, 242)">
+      <rect width="247" height="42" rx="4" fill="#0f1f38" stroke="#0284c7" stroke-width="1" />
+      <text x="10" y="16" fill="#38bdf8" font-family="monospace" font-size="9" font-weight="700">CHARACTERISTIC SPECTRUM</text>
+      <text x="10" y="30" fill="#f8fafc" font-family="monospace" font-size="9.5">Null at ν₀ = 217 GHz · ΔT/T &lt; 0 for ν &lt; ν₀</text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: TOMOGRAPHIC CURVE <b P_e>(z) -->
+  <g>
+    <rect x="335" y="82" width="265" height="250" fill="#081020" stroke="#334155" stroke-width="1.2" />
+
+    <!-- Convergence highlight window -->
+    <rect x="335" y="82" width="66.2" height="250" fill="#38bdf8" fill-opacity="0.08" />
+    <text x="368.1" y="100" fill="#38bdf8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">CONVERGENCE</text>
+    <text x="368.1" y="110" fill="#94a3b8" font-family="monospace" font-size="7.5" text-anchor="middle">z &lt; 0.3 Window</text>
+
+    <!-- Grid lines -->
+    <line x1="379.2" y1="82" x2="379.2" y2="332" stroke="#1e293b" stroke-width="0.8" /><text x="379.2" y="348" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">z=0.2</text><line x1="423.3" y1="82" x2="423.3" y2="332" stroke="#1e293b" stroke-width="0.8" /><text x="423.3" y="348" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">z=0.4</text><line x1="467.5" y1="82" x2="467.5" y2="332" stroke="#1e293b" stroke-width="0.8" /><text x="467.5" y="348" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">z=0.6</text><line x1="511.7" y1="82" x2="511.7" y2="332" stroke="#1e293b" stroke-width="0.8" /><text x="511.7" y="348" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">z=0.8</text><line x1="555.8" y1="82" x2="555.8" y2="332" stroke="#1e293b" stroke-width="0.8" /><text x="555.8" y="348" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">z=1.0</text><line x1="335" y1="276.4" x2="600" y2="276.4" stroke="#1e293b" stroke-width="0.8" /><text x="329" y="279.9" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="end">0.4</text><line x1="335" y1="220.9" x2="600" y2="220.9" stroke="#1e293b" stroke-width="0.8" /><text x="329" y="224.4" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="end">0.8</text><line x1="335" y1="165.3" x2="600" y2="165.3" stroke="#1e293b" stroke-width="0.8" /><text x="329" y="168.8" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="end">1.2</text><line x1="335" y1="109.8" x2="600" y2="109.8" stroke="#1e293b" stroke-width="0.8" /><text x="329" y="113.3" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="end">1.6</text>
+
+    <!-- FLAMINGO Prediction Envelope -->
+    <path d="M 335.0 123.7 L 340.4 130.6 L 345.8 137.2 L 351.2 143.5 L 356.6 149.4 L 362.0 155.1 L 367.4 160.4 L 372.9 165.6 L 378.3 170.5 L 383.7 175.1 L 389.1 179.6 L 394.5 183.8 L 399.9 187.9 L 405.3 191.8 L 410.7 195.6 L 416.1 199.2 L 421.5 202.6 L 426.9 205.9 L 432.3 209.1 L 437.8 212.1 L 443.2 215.1 L 448.6 217.9 L 454.0 220.6 L 459.4 223.2 L 464.8 225.8 L 470.2 228.2 L 475.6 230.6 L 481.0 232.8 L 486.4 235.0 L 491.8 237.1 L 497.2 239.2 L 502.7 241.2 L 508.1 243.1 L 513.5 244.9 L 518.9 246.7 L 524.3 248.5 L 529.7 250.1 L 535.1 251.8 L 540.5 253.4 L 545.9 254.9 L 551.3 256.4 L 556.7 257.8 L 562.1 259.2 L 567.6 260.6 L 573.0 261.9 L 578.4 263.2 L 583.8 264.5 L 589.2 265.7 L 594.6 266.9 L 600.0 268.0 L 600.0 289.9 L 594.6 289.1 L 589.2 288.2 L 583.8 287.3 L 578.4 286.4 L 573.0 285.4 L 567.6 284.4 L 562.1 283.4 L 556.7 282.3 L 551.3 281.2 L 545.9 280.1 L 540.5 278.9 L 535.1 277.6 L 529.7 276.4 L 524.3 275.0 L 518.9 273.6 L 513.5 272.2 L 508.1 270.7 L 502.7 269.1 L 497.2 267.5 L 491.8 265.8 L 486.4 264.0 L 481.0 262.1 L 475.6 260.2 L 470.2 258.2 L 464.8 256.0 L 459.4 253.8 L 454.0 251.4 L 448.6 249.0 L 443.2 246.4 L 437.8 243.6 L 432.3 240.7 L 426.9 237.7 L 421.5 234.5 L 416.1 231.0 L 410.7 227.4 L 405.3 223.6 L 399.9 219.5 L 394.5 215.1 L 389.1 210.4 L 383.7 205.4 L 378.3 200.1 L 372.9 194.3 L 367.4 188.1 L 362.0 181.3 L 356.6 174.1 L 351.2 166.1 L 345.8 157.5 L 340.4 148.0 L 335.0 137.6 Z" fill="url(#envGrad)" />
+    <path d="M 335.0 123.7 L 340.4 130.6 L 345.8 137.2 L 351.2 143.5 L 356.6 149.4 L 362.0 155.1 L 367.4 160.4 L 372.9 165.6 L 378.3 170.5 L 383.7 175.1 L 389.1 179.6 L 394.5 183.8 L 399.9 187.9 L 405.3 191.8 L 410.7 195.6 L 416.1 199.2 L 421.5 202.6 L 426.9 205.9 L 432.3 209.1 L 437.8 212.1 L 443.2 215.1 L 448.6 217.9 L 454.0 220.6 L 459.4 223.2 L 464.8 225.8 L 470.2 228.2 L 475.6 230.6 L 481.0 232.8 L 486.4 235.0 L 491.8 237.1 L 497.2 239.2 L 502.7 241.2 L 508.1 243.1 L 513.5 244.9 L 518.9 246.7 L 524.3 248.5 L 529.7 250.1 L 535.1 251.8 L 540.5 253.4 L 545.9 254.9 L 551.3 256.4 L 556.7 257.8 L 562.1 259.2 L 567.6 260.6 L 573.0 261.9 L 578.4 263.2 L 583.8 264.5 L 589.2 265.7 L 594.6 266.9 L 600.0 268.0" fill="none" stroke="#34d399" stroke-width="1.4" stroke-dasharray="3,2" />
+    <path d="M 335.0 137.6 L 340.4 148.0 L 345.8 157.5 L 351.2 166.1 L 356.6 174.1 L 362.0 181.3 L 367.4 188.1 L 372.9 194.3 L 378.3 200.1 L 383.7 205.4 L 389.1 210.4 L 394.5 215.1 L 399.9 219.5 L 405.3 223.6 L 410.7 227.4 L 416.1 231.0 L 421.5 234.5 L 426.9 237.7 L 432.3 240.7 L 437.8 243.6 L 443.2 246.4 L 448.6 249.0 L 454.0 251.4 L 459.4 253.8 L 464.8 256.0 L 470.2 258.2 L 475.6 260.2 L 481.0 262.1 L 486.4 264.0 L 491.8 265.8 L 497.2 267.5 L 502.7 269.1 L 508.1 270.7 L 513.5 272.2 L 518.9 273.6 L 524.3 275.0 L 529.7 276.4 L 535.1 277.6 L 540.5 278.9 L 545.9 280.1 L 551.3 281.2 L 556.7 282.3 L 562.1 283.4 L 567.6 284.4 L 573.0 285.4 L 578.4 286.4 L 583.8 287.3 L 589.2 288.2 L 594.6 289.1 L 600.0 289.9" fill="none" stroke="#fb923c" stroke-width="1.4" stroke-dasharray="3,2" />
+    <path d="M 335.0 130.6 L 340.4 139.2 L 345.8 147.1 L 351.2 154.6 L 356.6 161.5 L 362.0 168.0 L 367.4 174.1 L 372.9 179.8 L 378.3 185.2 L 383.7 190.3 L 389.1 195.1 L 394.5 199.6 L 399.9 203.9 L 405.3 208.0 L 410.7 211.8 L 416.1 215.5 L 421.5 219.0 L 426.9 222.3 L 432.3 225.5 L 437.8 228.5 L 443.2 231.4 L 448.6 234.1 L 454.0 236.8 L 459.4 239.3 L 464.8 241.7 L 470.2 244.0 L 475.6 246.3 L 481.0 248.4 L 486.4 250.4 L 491.8 252.4 L 497.2 254.3 L 502.7 256.1 L 508.1 257.9 L 513.5 259.6 L 518.9 261.2 L 524.3 262.8 L 529.7 264.3 L 535.1 265.8 L 540.5 267.2 L 545.9 268.6 L 551.3 269.9 L 556.7 271.2 L 562.1 272.4 L 567.6 273.6 L 573.0 274.8 L 578.4 275.9 L 583.8 277.0 L 589.2 278.1 L 594.6 279.1 L 600.0 280.1" fill="none" stroke="#38bdf8" stroke-width="2.6" />
+    <path d="M 335.0 130.6 L 340.4 139.2 L 345.8 147.1 L 351.2 154.6 L 356.6 161.5 L 362.0 168.0 L 367.4 174.1 L 372.9 179.8 L 378.3 185.2 L 383.7 190.3 L 389.1 195.1 L 394.5 199.6 L 399.9 203.9 L 405.3 208.0 L 410.7 211.8 L 416.1 215.5 L 421.5 219.0 L 426.9 222.3 L 432.3 225.5 L 437.8 228.5 L 443.2 231.4 L 448.6 234.1 L 454.0 236.8 L 459.4 239.3 L 464.8 241.7 L 470.2 244.0 L 475.6 246.3 L 481.0 248.4 L 486.4 250.4 L 491.8 252.4 L 497.2 254.3 L 502.7 256.1 L 508.1 257.9 L 513.5 259.6 L 518.9 261.2 L 524.3 262.8 L 529.7 264.3 L 535.1 265.8 L 540.5 267.2 L 545.9 268.6 L 551.3 269.9 L 556.7 271.2 L 562.1 272.4 L 567.6 273.6 L 573.0 274.8 L 578.4 275.9 L 583.8 277.0 L 589.2 278.1 L 594.6 279.1 L 600.0 280.1" fill="none" stroke="#ffffff" stroke-width="1.0" />
+
+    <!-- Observational data points -->
+    <line x1="361.5" y1="134.8" x2="361.5" y2="157.0" stroke="#f8fafc" stroke-width="1.3" /><line x1="358.5" y1="134.8" x2="364.5" y2="134.8" stroke="#f8fafc" stroke-width="1.3" /><line x1="358.5" y1="157.0" x2="364.5" y2="157.0" stroke="#f8fafc" stroke-width="1.3" /><circle cx="361.5" cy="145.9" r="3.4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" /><line x1="396.8" y1="183.4" x2="396.8" y2="208.4" stroke="#f8fafc" stroke-width="1.3" /><line x1="393.8" y1="183.4" x2="399.8" y2="183.4" stroke="#f8fafc" stroke-width="1.3" /><line x1="393.8" y1="208.4" x2="399.8" y2="208.4" stroke="#f8fafc" stroke-width="1.3" /><circle cx="396.8" cy="195.9" r="3.4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" /><line x1="441.0" y1="219.5" x2="441.0" y2="241.7" stroke="#f8fafc" stroke-width="1.3" /><line x1="438.0" y1="219.5" x2="444.0" y2="219.5" stroke="#f8fafc" stroke-width="1.3" /><line x1="438.0" y1="241.7" x2="444.0" y2="241.7" stroke="#f8fafc" stroke-width="1.3" /><circle cx="441.0" cy="230.6" r="3.4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" /><line x1="489.6" y1="250.1" x2="489.6" y2="269.5" stroke="#f8fafc" stroke-width="1.3" /><line x1="486.6" y1="250.1" x2="492.6" y2="250.1" stroke="#f8fafc" stroke-width="1.3" /><line x1="486.6" y1="269.5" x2="492.6" y2="269.5" stroke="#f8fafc" stroke-width="1.3" /><circle cx="489.6" cy="259.8" r="3.4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" /><line x1="544.8" y1="269.5" x2="544.8" y2="288.9" stroke="#f8fafc" stroke-width="1.3" /><line x1="541.8" y1="269.5" x2="547.8" y2="269.5" stroke="#f8fafc" stroke-width="1.3" /><line x1="541.8" y1="288.9" x2="547.8" y2="288.9" stroke="#f8fafc" stroke-width="1.3" /><circle cx="544.8" cy="279.2" r="3.4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+
+    <!-- S8 scaling callout -->
+    <g transform="translate(440, 137)">
+      <path d="M 0 0 L 20 -15 L 60 -15" fill="none" stroke="#94a3b8" stroke-width="0.8" />
+      <circle cx="0" cy="0" r="2" fill="#38bdf8" />
+      <text x="22" y="-19" fill="#f8fafc" font-family="monospace" font-size="8.5" font-weight="700">⟨b P_e⟩ ∝ S₈³</text>
+      <text x="22" y="-9" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="7.5">Steep amplitude scaling</text>
+    </g>
+
+    <!-- Axis Labels -->
+    <text x="467.5" y="366" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">
+      Redshift z (Cosmic Lookback Time →)
+    </text>
+    <text x="301" y="207.0" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" transform="rotate(-90 301 207.0)">
+      ⟨b P_e⟩ [meV · cm⁻³] (Electron Pressure)
+    </text>
+
+    <!-- Legend -->
+    <g transform="translate(420, 277)">
+      <rect width="170" height="46" rx="4" fill="#040814" fill-opacity="0.9" stroke="#1e293b" stroke-width="0.8" />
+      <circle cx="14" cy="14" r="3" fill="#38bdf8" stroke="#ffffff" stroke-width="1" />
+      <text x="24" y="17" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="8.5">Planck × Survey Tomography</text>
+      <line x1="8" y1="28" x2="20" y2="28" stroke="#38bdf8" stroke-width="2" />
+      <text x="24" y="31" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="8.5">FLAMINGO Fiducial Model</text>
+      <rect x="8" y="36" width="12" height="6" fill="#0284c7" fill-opacity="0.4" />
+      <text x="24" y="42" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="8">18 Simulation Variants Envelope</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="35" y="395" fill="#64748b" font-family="monospace" font-size="9.5">
+    BREAKING THE COSMOLOGY-BARYON DEGENERACY VIA LOW-REDSHIFT TOMOGRAPHY · SALCIDO ET AL. (2026)
+  </text>
+</svg>

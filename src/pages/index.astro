@@ -1,6 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { siteMeta } from "../data/site";
+import { Image } from "astro:assets";
+import f1MonacoImg from "../assets/images/f1-vcarb-monaco.jpg";
+import analyticModelSvg from "../assets/images/research-analytic-model.svg";
+import spkSvg from "../assets/images/research-spk.svg";
+import flamingoSvg from "../assets/images/research-flamingo.svg";
+import tszSvg from "../assets/images/research-tsz.svg";
 ---
 
 <BaseLayout
@@ -155,8 +161,8 @@ import { siteMeta } from "../data/site";
         </div>
 
         <figure style="margin: 0;">
-          <img
-            src="/images/f1-vcarb-monaco.jpg"
+          <Image
+            src={f1MonacoImg}
             alt="Visa Cash App RB Formula 1 car in the Monaco tunnel"
             loading="lazy"
           />
@@ -182,8 +188,8 @@ import { siteMeta } from "../data/site";
       </div>
 
       <article class="home-pillar">
-        <img
-          src="/images/research-analytic-model.svg"
+        <Image
+          src={analyticModelSvg}
           alt="Interactive analytic galaxy-formation model curves"
           loading="lazy"
         />
@@ -204,7 +210,11 @@ import { siteMeta } from "../data/site";
       </article>
 
       <article class="home-pillar">
-        <img src="/images/research-spk.svg" alt="ANTILLES and SP(k) baryonic power spectrum suppression" loading="lazy" />
+        <Image
+          src={spkSvg}
+          alt="ANTILLES and SP(k) baryonic power spectrum suppression"
+          loading="lazy"
+        />
         <div class="home-pillar-copy">
           <p class="home-pillar-number">Surrogate Modelling · 400 Hydrodynamical Simulations</p>
           <h3>ANTILLES &amp; SP(k): Baryonic Power Spectrum Emulator</h3>
@@ -223,7 +233,11 @@ import { siteMeta } from "../data/site";
       </article>
 
       <article class="home-pillar">
-        <img src="/images/research-flamingo.svg" alt="FLAMINGO cosmological simulation cosmic web" loading="lazy" />
+        <Image
+          src={flamingoSvg}
+          alt="FLAMINGO cosmological simulation cosmic web"
+          loading="lazy"
+        />
         <div class="home-pillar-copy">
           <p class="home-pillar-number">Flagship HPC · 300 Billion Particles · 2.3 PB</p>
           <h3>The FLAMINGO Simulation Suite</h3>
@@ -242,7 +256,11 @@ import { siteMeta } from "../data/site";
       </article>
 
       <article class="home-pillar">
-        <img src="/images/research-tsz.svg" alt="Cosmic thermal history from tSZ cross-correlations" loading="lazy" />
+        <Image
+          src={tszSvg}
+          alt="Cosmic thermal history from tSZ cross-correlations"
+          loading="lazy"
+        />
         <div class="home-pillar-copy">
           <p class="home-pillar-number">Tomographic Inference · Salcido et al. 2026</p>
           <h3>The Cosmic Thermal History from tSZ Cross-Correlations</h3>

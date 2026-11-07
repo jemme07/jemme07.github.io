@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import flamingoSvg from '../../assets/images/research-flamingo.svg';
 ---
 
 <BaseLayout
@@ -18,11 +20,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </p>
 
     <figure class="research-hero-figure">
-      <img
-        src="/images/research-flamingo.svg"
+      <Image
+        src={flamingoSvg}
         alt="FLAMINGO cosmological hydrodynamical simulation cosmic web density and plasma temperature slice"
         loading="eager"
-        decoding="async"
       />
       <figcaption>
         Figure 1: Cosmic web large-scale structure and baryonic plasma temperature distribution in a

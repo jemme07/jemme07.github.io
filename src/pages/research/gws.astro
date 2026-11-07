@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import gwsSvg from '../../assets/images/research-gws.svg';
 ---
 
 <BaseLayout
@@ -19,11 +21,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </p>
 
     <figure class="research-hero-figure">
-      <img
-        src="/images/research-gws.svg"
+      <Image
+        src={gwsSvg}
         alt="Gravitational waves from supermassive black hole mergers in EAGLE and LISA sensitivity"
         loading="eager"
-        decoding="async"
       />
       <figcaption>
         Figure 1: Relativistic binary inspiral and gravitational wave strain <em>h</em><sub>+</sub>(<em>t</em>)

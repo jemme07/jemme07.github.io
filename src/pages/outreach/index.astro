@@ -1,6 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { siteMeta } from "../../data/site";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+import creatorImg from "../../assets/images/galaxy-makers-universe-creator.jpg";
+import mediaMultiverseSvg from "../../assets/images/media-multiverse.svg";
+import habitabilitySvg from "../../assets/images/research-habitability.svg";
+import flamingoSvg from "../../assets/images/research-flamingo.svg";
+import ytEagleImg from "../../assets/images/yt-eagle-tom-scott.jpg";
+import ytBlackHolesImg from "../../assets/images/yt-black-holes-seeds.jpg";
+import ytMultiverseImg from "../../assets/images/yt-multiverse-life.jpg";
 
 const exhibitionVenues = [
   {
@@ -36,7 +46,7 @@ interface MediaStory {
   date: string;
   description: string;
   url: string;
-  image: string;
+  image: ImageMetadata;
 }
 
 const mediaStories: MediaStory[] = [
@@ -48,7 +58,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Senior contributor Ethan Siegel covers our EAGLE cosmological constant research, examining how simulated universes with 300× our dark energy still form galaxies, stars, and potentially habitable worlds.",
     url: "https://www.forbes.com/sites/startswithabang/2018/05/16/aliens-in-the-multiverse-heres-why-dark-energy-doesnt-tell-you-anything/",
-    image: "/images/media-multiverse.svg",
+    image: mediaMultiverseSvg,
   },
   {
     outlet: "The Conversation",
@@ -58,7 +68,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Our team-authored feature explaining how supercomputer simulations map galactic habitable zones, demonstrating why our solar system sits in an exceptionally tranquil cosmic refuge.",
     url: "https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608",
-    image: "/images/research-habitability.svg",
+    image: habitabilitySvg,
   },
   {
     outlet: "NBC News",
@@ -68,7 +78,7 @@ const mediaStories: MediaStory[] = [
     description:
       "NBC MACH coverage of our simulation findings showing that dark energy does not aggressively choke off cosmic star formation, widening the parameters under which observers might emerge.",
     url: "http://www.nbcnews.com/mach/science/could-alien-life-exist-parallel-universes-ncna876896",
-    image: "/images/media-multiverse.svg",
+    image: mediaMultiverseSvg,
   },
   {
     outlet: "Astronomy Magazine",
@@ -77,7 +87,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Feature on the FLAMINGO simulation project, highlighting how petabyte-scale hydrodynamical modeling connects galaxy formation with cosmological survey precision.",
     url: "https://www.astronomy.com/science/watch-the-universe-evolve-in-the-deepest-simulation-ever/",
-    image: "/images/research-flamingo.svg",
+    image: flamingoSvg,
   },
   {
     outlet: "SciTechDaily",
@@ -87,7 +97,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Reporting on our MNRAS study modeling five catastrophic threats across galaxies, revealing why the outskirts of mature spiral galaxies offer optimal conditions for long-term habitability.",
     url: "https://scitechdaily.com/scientists-simulated-the-universe-and-discovered-the-milky-way-may-be-one-of-the-best-places-for-life/",
-    image: "/images/research-habitability.svg",
+    image: habitabilitySvg,
   },
   {
     outlet: "The Conversation",
@@ -97,7 +107,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Public explainer on our pair of EAGLE cosmological constant papers showing that galaxy formation is surprisingly robust to dark energy, challenging conventional multiverse fine-tuning arguments.",
     url: "https://theconversation.com/we-discovered-that-life-may-be-billions-of-times-more-common-in-the-multiverse-96565",
-    image: "/images/media-multiverse.svg",
+    image: mediaMultiverseSvg,
   },
 ];
 
@@ -107,7 +117,7 @@ interface FeaturedVideo {
   badge: string;
   description: string;
   url: string;
-  thumbnail: string;
+  thumbnail: ImageMetadata;
 }
 
 const featuredVideos: FeaturedVideo[] = [
@@ -118,7 +128,7 @@ const featuredVideos: FeaturedVideo[] = [
     description:
       "Popular science presenter Tom Scott tours the COSMA and Hamilton supercomputer facility at Durham University, exploring how the EAGLE simulation models 13.8 billion years of cosmic evolution from the Big Bang to the present day.",
     url: "https://www.youtube.com/watch?v=RGNLyYGpv8Y",
-    thumbnail: "/images/yt-eagle-tom-scott.jpg",
+    thumbnail: ytEagleImg,
   },
   {
     title: "Searching for the seeds of supermassive black holes",
@@ -127,7 +137,7 @@ const featuredVideos: FeaturedVideo[] = [
     description:
       "Durham University documentary detailing our simulation research (Salcido et al. 2016) on supermassive black-hole assembly, showing how low-frequency gravitational-wave detectors like LISA can reveal the elusive seeds of primordial black holes.",
     url: "https://www.youtube.com/watch?v=1byJUJMy9cQ",
-    thumbnail: "/images/yt-black-holes-seeds.jpg",
+    thumbnail: ytBlackHolesImg,
   },
   {
     title: "Could a Multiverse be hospitable to life?",
@@ -136,7 +146,7 @@ const featuredVideos: FeaturedVideo[] = [
     description:
       "Video feature breaking down our EAGLE simulation findings on the cosmological constant (Salcido et al. 2018), explaining why simulated universes with up to 300 times more dark energy can still form stars and hospitable conditions for life.",
     url: "https://www.youtube.com/watch?v=2Fp_VK-xuKE",
-    thumbnail: "/images/yt-multiverse-life.jpg",
+    thumbnail: ytMultiverseImg,
   },
 ];
 ---
@@ -186,10 +196,11 @@ const featuredVideos: FeaturedVideo[] = [
 
       <div class="exhibit-feature">
         <figure class="exhibit-photo-figure">
-          <img
-            src="/images/galaxy-makers-universe-creator.jpg"
-            alt="Dr. Jaime Salcido with the Universe Creator physical console and 3D hologram display at the Royal Society Summer Science Exhibition"
+          <Image
+            src={creatorImg}
+            alt="Dr Jaime Salcido with the Universe Creator physical console and 3D hologram display at the Royal Society Summer Science Exhibition"
             loading="lazy"
+            class="exhibit-photo"
           />
           <figcaption>
             With the <strong>Universe Creator</strong> hardware console and 3D pyramid hologram
@@ -282,7 +293,7 @@ const featuredVideos: FeaturedVideo[] = [
         {
           mediaStories.map((story) => (
             <article class="media-card" role="listitem">
-              <img
+              <Image
                 class="media-card-img"
                 src={story.image}
                 alt={story.title}
@@ -330,7 +341,7 @@ const featuredVideos: FeaturedVideo[] = [
                 class="video-thumbnail-wrap"
                 aria-label={`Watch ${video.title} on YouTube`}
               >
-                <img src={video.thumbnail} alt={video.title} loading="lazy" />
+                <Image src={video.thumbnail} alt={video.title} loading="lazy" />
                 <span class="video-play-badge" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z" />

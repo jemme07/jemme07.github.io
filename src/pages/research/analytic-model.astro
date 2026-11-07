@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlotlyAnalyticEmbed from '../../components/PlotlyAnalyticEmbed.astro';
+import { Image } from 'astro:assets';
+import analyticModelSvg from '../../assets/images/research-analytic-model.svg';
 ---
 
 <BaseLayout
@@ -21,11 +23,10 @@ import PlotlyAnalyticEmbed from '../../components/PlotlyAnalyticEmbed.astro';
     </p>
 
     <figure class="research-hero-figure">
-      <img
-        src="/images/research-analytic-model.svg"
+      <Image
+        src={analyticModelSvg}
         alt="Analytical model of galaxy formation dynamical system architecture and star formation efficiency phase space"
         loading="eager"
-        decoding="async"
       />
       <figcaption>
         Figure 1: Coupled nonlinear dynamical formulation (left) and analytical attractor solution for star-formation
