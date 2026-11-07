@@ -188,19 +188,21 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
   </div>
 
   <h2>Core problem classes &amp; technical ownership</h2>
-  <div class="cards" aria-label="Formula 1 data science areas">
-    <article class="card">
-      <p class="entry-date">01 · Hybrid Physics-Statistical Inference</p>
-      <h3>Regulatory margin &amp; component wear modelling</h3>
-      <p>
-        In ground-effect Formula 1 cars, running closer to the track surface unlocks significant
-        aerodynamic performance, but exceeding FIA plank and skid wear limits results in immediate
-        disqualification. Purely empirical machine learning fails when extrapolating to new circuit
-        profiles, bump spectra, or fuel-load regimes. I lead the development of hybrid models that
-        couple physical mechanics and conservation laws with statistical inference — predicting
-        component degradation to sub-millimetre accuracy with calibrated posterior uncertainty so
-        engineers can optimise ride-height margins against explicit risk thresholds.
-      </p>
+  <div class="cards f1-problem-grid" aria-label="Formula 1 data science areas">
+    <article class="card f1-problem-card">
+      <div>
+        <p class="entry-date">01 · Hybrid Physics-Statistical Inference</p>
+        <h3>Regulatory margin &amp; component wear modelling</h3>
+        <p>
+          In ground-effect Formula 1 cars, running closer to the track surface unlocks significant
+          aerodynamic performance, but exceeding FIA plank and skid wear limits results in immediate
+          disqualification. Purely empirical machine learning fails when extrapolating to new circuit
+          profiles, bump spectra, or fuel-load regimes. I lead the development of hybrid models that
+          couple physical mechanics and conservation laws with statistical inference — predicting
+          component degradation to sub-millimetre accuracy with calibrated posterior uncertainty so
+          engineers can optimise ride-height margins against explicit risk thresholds.
+        </p>
+      </div>
       <div class="timeline-tags">
         <span class="tech-pill">Physics-Informed ML</span>
         <span class="tech-pill">Bayesian Inference</span>
@@ -208,17 +210,19 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
       </div>
     </article>
 
-    <article class="card">
-      <p class="entry-date">02 · Surrogate Emulation &amp; Active Learning</p>
-      <h3>Gaussian process aerodynamic mapping &amp; Bayesian optimisation</h3>
-      <p>
-        Wind-tunnel occupancy, CFD compute, and track testing are strictly rationed under sporting
-        regulations. I build Gaussian process emulators and surrogate models that map high-dimensional
-        aerodynamic response surfaces across attitude, ride height, yaw, and steering angles —
-        improving simulation fidelity while cutting evaluation overhead. Coupled with constrained
-        Bayesian optimisation, these surrogates identify high-leverage setup and geometry regions
-        where experimental budget yields maximum performance gain.
-      </p>
+    <article class="card f1-problem-card">
+      <div>
+        <p class="entry-date">02 · Surrogate Emulation &amp; Active Learning</p>
+        <h3>Gaussian process aerodynamic mapping &amp; Bayesian optimisation</h3>
+        <p>
+          Wind-tunnel occupancy, CFD compute, and track testing are strictly rationed under sporting
+          regulations. I build Gaussian process emulators and surrogate models that map high-dimensional
+          aerodynamic response surfaces across attitude, ride height, yaw, and steering angles —
+          improving simulation fidelity while cutting evaluation overhead. Coupled with constrained
+          Bayesian optimisation, these surrogates identify high-leverage setup and geometry regions
+          where experimental budget yields maximum performance gain.
+        </p>
+      </div>
       <div class="timeline-tags">
         <span class="tech-pill">Gaussian Processes</span>
         <span class="tech-pill">Bayesian Optimisation</span>
@@ -226,17 +230,19 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
       </div>
     </article>
 
-    <article class="card">
-      <p class="entry-date">03 · High-Frequency Time Series &amp; Signal Quality</p>
-      <h3>Non-stationary telemetry conditioning &amp; fault isolation</h3>
-      <p>
-        Track telemetry is inherently non-stationary: tyre thermal degradation, fuel burn, wind gusts,
-        and track evolution continuously shift the underlying data distribution across thousands of
-        channels. I design automated signal-processing, classification, and anomaly-detection
-        workflows that isolate sensor drift, calibration offsets, and mechanical faults from genuine
-        aerodynamic or vehicle-dynamics changes — ensuring downstream models train on verified physical
-        signals.
-      </p>
+    <article class="card f1-problem-card">
+      <div>
+        <p class="entry-date">03 · High-Frequency Time Series &amp; Signal Quality</p>
+        <h3>Non-stationary telemetry conditioning &amp; fault isolation</h3>
+        <p>
+          Track telemetry is inherently non-stationary: tyre thermal degradation, fuel burn, wind gusts,
+          and track evolution continuously shift the underlying data distribution across thousands of
+          channels. I design automated signal-processing, classification, and anomaly-detection
+          workflows that isolate sensor drift, calibration offsets, and mechanical faults from genuine
+          aerodynamic or vehicle-dynamics changes — ensuring downstream models train on verified physical
+          signals.
+        </p>
+      </div>
       <div class="timeline-tags">
         <span class="tech-pill">Non-Stationary Time Series</span>
         <span class="tech-pill">Signal Processing</span>
@@ -244,17 +250,19 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
       </div>
     </article>
 
-    <article class="card">
-      <p class="entry-date">04 · Production ML Engineering</p>
-      <h3>End-to-end pipelines, CI verification &amp; decision interfaces</h3>
-      <p>
-        During a race weekend or wind-tunnel session, a model is only useful if its predictions are
-        reproducible, latency-bounded, and immediately interpretable by domain engineers. I own ML
-        systems across their full lifecycle — from data ingestion and feature engineering to deployment
-        and maintenance — and lead peer review, coding standards, automated CI validation, and the
-        design of internal APIs and user interfaces used daily across Vehicle Performance,
-        Aerodynamics, and Design Office teams.
-      </p>
+    <article class="card f1-problem-card">
+      <div>
+        <p class="entry-date">04 · Production ML Engineering</p>
+        <h3>End-to-end pipelines, CI verification &amp; decision interfaces</h3>
+        <p>
+          During a race weekend or wind-tunnel session, a model is only useful if its predictions are
+          reproducible, latency-bounded, and immediately interpretable by domain engineers. I own ML
+          systems across their full lifecycle — from data ingestion and feature engineering to deployment
+          and maintenance — and lead peer review, coding standards, automated CI validation, and the
+          design of internal APIs and user interfaces used daily across Vehicle Performance,
+          Aerodynamics, and Design Office teams.
+        </p>
+      </div>
       <div class="timeline-tags">
         <span class="tech-pill">End-to-End Python Pipelines</span>
         <span class="tech-pill">CI / Automated Verification</span>

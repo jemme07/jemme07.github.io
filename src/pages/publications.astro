@@ -311,14 +311,16 @@ function buildBibtex(p: Paper): string {
 
   <section aria-label="Selected first-author papers">
     <h2>Selected first-author papers</h2>
-    <div class="cards">
+    <div class="cards cards-2col">
       {featuredPapers.map((paper) => (
-        <article class="card">
-          <p class="entry-date">{paper.year} · First Author</p>
-          <h3>{paper.title}</h3>
-          <p>{paper.authors}</p>
-          <p class="pub-meta">{paper.journal ?? 'arXiv e-print'}</p>
-          <p>
+        <article class="card pub-featured-card">
+          <div>
+            <p class="entry-date">{paper.year} · First Author</p>
+            <h3>{paper.title}</h3>
+            <p>{paper.authors}</p>
+            <p class="pub-meta">{paper.journal ?? 'arXiv e-print'}</p>
+          </div>
+          <p class="pub-card-link">
             <a href={`https://arxiv.org/abs/${paper.arxiv}`} target="_blank" rel="noreferrer">
               Read on arXiv →
             </a>

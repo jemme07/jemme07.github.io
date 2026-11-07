@@ -1092,6 +1092,51 @@ button:focus-visible {
   font-weight: 600;
 }
 
+.f1-problem-grid,
+.cards-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.2rem 0 1.8rem;
+}
+
+@media (max-width: 52rem) {
+  .f1-problem-grid,
+  .cards-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pub-featured-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pub-featured-card .pub-card-link {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.f1-problem-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem 1.4rem;
+}
+
+.f1-problem-card h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+  margin-bottom: 0.65rem;
+}
+
+.f1-problem-card .timeline-tags {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
 /* ─── Media Highlights & Press Styling ──────────────────────────────────── */
 
 .home-media-strip {
