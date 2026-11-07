@@ -229,6 +229,7 @@ body {
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
 .site-title:hover {
@@ -237,15 +238,17 @@ body {
 
 .site-role-badge {
   margin: 0.42rem 0 0;
-  padding: 0.18rem 0.62rem;
+  padding: 0.2rem 0.58rem;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.14);
   border: 1px solid rgba(56, 189, 248, 0.35);
   color: #e0f2fe;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: clamp(0.63rem, 0.8vw, 0.72rem);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  text-align: center;
 }
 
 .site-subtitle {
@@ -255,6 +258,8 @@ body {
   font-size: 0.8rem;
   line-height: 1.4;
   max-width: 17rem;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .rail-nav-wrap {
@@ -445,6 +450,8 @@ h4 {
   line-height: 1.22;
   letter-spacing: -0.02em;
   margin-top: 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 h1 {
@@ -503,6 +510,7 @@ button:focus-visible {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .section-nav {
@@ -568,6 +576,7 @@ button:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .status-dot {
@@ -678,6 +687,7 @@ button:focus-visible {
   font-weight: 700;
   color: var(--text-bright);
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .metric-label {
@@ -685,6 +695,7 @@ button:focus-visible {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--muted);
+  text-wrap: balance;
 }
 
 @media (max-width: 44rem) {
@@ -744,6 +755,7 @@ button:focus-visible {
   font-size: 0.74rem;
   font-weight: 500;
   line-height: 1.35;
+  white-space: nowrap;
 }
 
 /* ─── Experience Timeline (Astro-Sphere / Codefolio style) ──────────────── */
@@ -964,6 +976,7 @@ button:focus-visible {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 /* ─── F1 Showcase & Pipeline Diagram ────────────────────────────────────── */
@@ -1287,6 +1300,7 @@ button:focus-visible {
   letter-spacing: 0.07em;
   color: var(--accent);
   margin-bottom: 0.35rem;
+  white-space: nowrap;
 }
 
 .simulator-callout-card h3,
@@ -1620,6 +1634,7 @@ button:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .video-title {
