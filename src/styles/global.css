@@ -1,3 +1,5 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource/michroma/400.css';
 
 @font-face {
@@ -23,9 +25,9 @@
   --radius: 0.65rem;
   --shadow-soft: 0 4px 16px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
   --shadow-hover: 0 10px 25px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Segoe UI', Roboto, Helvetica, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Segoe UI', Roboto, Helvetica, sans-serif;
   --font-serif: Charter, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root[data-theme='dark'] {

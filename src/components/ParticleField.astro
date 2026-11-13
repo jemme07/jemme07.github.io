@@ -26,10 +26,10 @@
   const particlesConfig = {
     particles: {
       number: {
-        value: 58,
+        value: 92,
         density: {
           enable: true,
-          value_area: 750,
+          value_area: 800,
         },
       },
       color: {
@@ -42,10 +42,7 @@
         value: 0.62,
         random: true,
         anim: {
-          enable: true,
-          speed: 0.4,
-          opacity_min: 0.18,
-          sync: false,
+          enable: false,
         },
       },
       size: {
@@ -57,7 +54,7 @@
       },
       line_linked: {
         enable: true,
-        distance: 135,
+        distance: 120,
         color: "#93c5fd",
         opacity: 0.22,
         width: 0.9,
@@ -94,7 +91,7 @@
         },
       },
     },
-    retina_detect: true,
+    retina_detect: false,
   };
 
   const hasLibrary = () => typeof window.particlesJS === "function";
@@ -146,7 +143,13 @@
     window.setTimeout(waitForLibraryThenStart, 32);
   };
 
-  window.addEventListener("resize", start);
+  let resizeTimer;
+  const onResize = () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(start, 150);
+  };
+
+  window.addEventListener("resize", onResize);
   window.addEventListener("particles:toggle", start);
   window.addEventListener("storage", start);
   window.addEventListener("load", startAfterLayout, { once: true });
