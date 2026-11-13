@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import gwsSvg from '../../assets/images/research-gws.svg';
+import gwsImg from '../../assets/images/research-gws.png';
+import gwsRatesImg from '../../assets/images/research-gws-rates.png';
 ---
 
 <BaseLayout
@@ -20,14 +21,16 @@ import gwsSvg from '../../assets/images/research-gws.svg';
 
     <figure class="research-hero-figure">
       <Image
-        src={gwsSvg}
-        alt="Gravitational waves from supermassive black hole mergers in EAGLE and LISA sensitivity"
+        src={gwsImg}
+        alt="Characteristic gravitational-wave strain amplitude versus observed merger frequency for EAGLE supermassive black-hole coalescences compared with LISA sensitivity (Salcido et al. 2016)"
         loading="eager"
       />
       <figcaption>
-        Figure 1: Relativistic binary inspiral and gravitational wave strain <em>h</em><sub>+</sub>(<em>t</em>)
-        through coalescence and ringdown (left), alongside seed supermassive black hole merger tracks
-        evaluated against the space-based LISA characteristic strain sensitivity threshold (right).
+        <strong>Salcido et al. (2016), Fig. 7:</strong> 2D comoving number density distribution of
+        characteristic strain amplitude <em>h</em><sub>c</sub> versus observed merger transition
+        frequency <em>f</em><sub>mer,obs</sub> for all supermassive black-hole coalescences in the
+        100 Mpc <em>EAGLE</em> simulation, overlaid with constant-mass/redshift tracks (grey) and the
+        eLISA sensitivity threshold (red curve).
       </figcaption>
     </figure>
 
@@ -78,6 +81,22 @@ import gwsSvg from '../../assets/images/research-gws.svg';
         competing physical black-hole seeding mechanisms (such as Population III stellar remnants vs.
         direct-collapse black holes).
       </p>
+
+      <figure class="paper-figure-card" style="margin: 1.35rem 0 1.6rem;">
+        <Image
+          src={gwsRatesImg}
+          alt="Resolved LISA black-hole merger event rates across redshift, primary black-hole mass, and binary mass ratio for two seed mass models in Salcido et al. (2016)"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Discriminating seed masses (Salcido et al. 2016, Fig. 10):</strong> Resolved LISA
+          detection rate per year as a function of redshift (left, with dotted curves showing the BH
+          seeding rate), primary black-hole mass <em>M</em><sub>1</sub> (middle, peaking sharply at
+          the respective 10<sup>4</sup> vs. 10<sup>5</sup> M<sub>&odot;</sub> <em>h</em><sup>−1</sup>
+          seed mass thresholds), and binary mass ratio <em>M</em><sub>1</sub> / <em>M</em><sub>2</sub> (right).
+        </figcaption>
+      </figure>
+
       <p>
         <strong>Documentary feature:</strong> Durham University produced a research documentary on
         these LISA predictions:

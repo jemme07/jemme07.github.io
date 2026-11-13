@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlotlyAnalyticEmbed from '../../components/PlotlyAnalyticEmbed.astro';
 import { Image } from 'astro:assets';
-import analyticModelSvg from '../../assets/images/research-analytic-model.svg';
+import analyticModelImg from '../../assets/images/research-analytic-model.png';
+import analyticSmfImg from '../../assets/images/research-analytic-smf.png';
+import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
 ---
 
 <BaseLayout
@@ -24,14 +26,18 @@ import analyticModelSvg from '../../assets/images/research-analytic-model.svg';
 
     <figure class="research-hero-figure">
       <Image
-        src={analyticModelSvg}
-        alt="Analytical model of galaxy formation dynamical system architecture and star formation efficiency phase space"
+        src={analyticModelImg}
+        alt="Predicted cosmic star-formation rate history decomposed by dark-matter halo mass from Salcido, Bower & Theuns (2020)"
         loading="eager"
       />
       <figcaption>
-        Figure 1: Coupled nonlinear dynamical formulation (left) and analytical attractor solution for star-formation
-        efficiency &epsilon;<sub>&star;</sub>(<em>M</em><sub>h</sub>) across cosmological redshifts (right), illustrating
-        the characteristic turnover at 10<sup>12</sup> M<sub>&odot;</sub> governed by supernova ejection and AGN quenching.
+        <strong>Salcido, Bower &amp; Theuns (2020), Fig. 13:</strong> Predicted cosmic star-formation
+        rate density &rho;&#775;<sub>SFR</sub> as a function of cosmic age and redshift for the
+        halo-mass-dependent (&epsilon;<sub>&star;</sub>(<em>M</em><sub>h</sub>), orange) and virial
+        temperature-dependent (&epsilon;<sub>&star;</sub>(<em>T</em><sub>vir</sub>), blue) efficiency
+        models compared against the <em>EAGLE</em> simulation (green) and observational compilations.
+        Coloured dashed curves decompose the total history into contributions from individual
+        dark-matter halo mass bins (<em>M</em><sub>h</sub> = 10<sup>9</sup>–10<sup>14</sup> M<sub>&odot;</sub>).
       </figcaption>
     </figure>
 
@@ -70,6 +76,35 @@ import analyticModelSvg from '../../assets/images/research-analytic-model.svg';
         potentials of early haloes and recovers high-redshift galaxy abundances, pinpointing where
         time-dependent gas retention physics enters the governing dynamics.
       </p>
+
+      <div class="paper-figures-grid">
+        <figure class="paper-figure-card">
+          <Image
+            src={analyticSmfImg}
+            alt="Redshift z=0.1 galaxy stellar mass function from Salcido, Bower & Theuns (2020)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Present-day GSMF (Fig. 10):</strong> Best-fit analytical galaxy stellar mass
+            function at <em>z</em> = 0.1 compared with <em>EAGLE</em> and SDSS/GAMA observations,
+            showing the exponential Schechter knee emerging at the 10<sup>12</sup> M<sub>&odot;</sub>
+            feedback transition.
+          </figcaption>
+        </figure>
+        <figure class="paper-figure-card">
+          <Image
+            src={analyticEvolImg}
+            alt="Redshift evolution of the galaxy stellar mass function from z=0 to z=8.5 in Salcido, Bower & Theuns (2020)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Redshift evolution out to <em>z</em> = 8.5 (Fig. 11):</strong> Comparison between a
+            time-independent halo-mass efficiency &epsilon;<sub>&star;</sub>(<em>M</em><sub>h</sub>)
+            (dashed) and a virial-temperature scaling &epsilon;<sub>&star;</sub>(<em>T</em><sub>vir</sub>)
+            (solid) across twelve redshift bins.
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="research-section" aria-labelledby="interactive-model-heading">

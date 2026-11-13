@@ -3,6 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { siteMeta } from "../../data/site";
 import { Image } from "astro:assets";
 import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
+import multiverseImg from "../../assets/images/media-multiverse.png";
+import habitabilityImg from "../../assets/images/research-habitability.png";
 ---
 
 <BaseLayout
@@ -297,6 +299,34 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
           rel="noreferrer"
         ><em>The Conversation</em></a>).
       </p>
+
+      <div class="paper-figures-grid">
+        <figure class="paper-figure-card">
+          <Image
+            src={multiverseImg}
+            alt="Cosmic star-formation rate density across LambdaCDM and Einstein-de Sitter EAGLE simulations with and without AGN feedback (Salcido et al. 2018)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Insensitivity to Dark Energy (Salcido et al. 2018, Fig. 8):</strong> Cosmic
+            star-formation rate density from <em>t</em> = 0.5 to 20 Gyr comparing &Lambda;CDM and
+            &Lambda; = 0 (EdS) simulations with and without AGN feedback.
+          </figcaption>
+        </figure>
+        <figure class="paper-figure-card">
+          <Image
+            src={habitabilityImg}
+            alt="Habitable time per unit baryonic mass as a function of galaxy total mass and cosmic time in the EAGLE simulations (Barnes, Lewis, Salcido et al. 2026)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Galactic Habitable Zones (Barnes, Lewis, Salcido et al. 2026, Fig. 3):</strong>
+            Habitable time per unit baryonic mass across galaxy halo mass and redshift, with the Milky
+            Way (MW) at Solar birth marked inside the 10<sup>11</sup>–10<sup>12</sup> M<sub>&odot;</sub> peak.
+          </figcaption>
+        </figure>
+      </div>
+
       <p>
         <strong>Documentary feature:</strong>
         <a

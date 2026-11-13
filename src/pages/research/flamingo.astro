@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import flamingoSvg from '../../assets/images/research-flamingo.svg';
+import flamingoBoxImg from '../../assets/images/research-flamingo-box.png';
+import flamingoCalImg from '../../assets/images/research-flamingo-calibration.png';
+import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.png';
 ---
 
 <BaseLayout
@@ -21,14 +23,16 @@ import flamingoSvg from '../../assets/images/research-flamingo.svg';
 
     <figure class="research-hero-figure">
       <Image
-        src={flamingoSvg}
-        alt="FLAMINGO cosmological hydrodynamical simulation cosmic web density and plasma temperature slice"
+        src={flamingoBoxImg}
+        alt="Multi-scale projection through the 2.8 Gpc FLAMINGO simulation showing gas temperature, dark matter surface density, and cluster X-ray emission (Schaye et al. 2023)"
         loading="eager"
       />
       <figcaption>
-        Figure 1: Cosmic web large-scale structure and baryonic plasma temperature distribution in a
-        comoving slice of the flagship FLAMINGO simulation (<em>L</em> = 2.8 Gpc, 3 &times; 10<sup>11</sup> particles),
-        resolving massive galaxy cluster shocks (<em>T</em> &gt; 10<sup>7.5</sup> K) and connecting filamentary bridges.
+        <strong>Schaye et al. (2023), Fig. 1:</strong> A 40 Mpc thick slice through the fiducial
+        2.8 Gpc FLAMINGO simulation (<em>L2p8_m9</em>, 3 &times; 10<sup>11</sup> particles). Background
+        shows dark-matter density; zoom-in insets display gas temperature (50 Mpc scale), cold dark
+        matter surface density (10 Mpc scale), and X-ray surface brightness (5 Mpc scale) around a
+        massive galaxy cluster of <em>M</em><sub>200m</sub> = 6.7 &times; 10<sup>15</sup> M<sub>&odot;</sub>.
       </figcaption>
     </figure>
 
@@ -83,6 +87,34 @@ import flamingoSvg from '../../assets/images/research-flamingo.svg';
         providing halo/galaxy catalogues, merger trees, and full-sky HEALPix lightcone maps for
         thermal/kinetic SZ, X-ray emission, CMB lensing, and weak lensing.
       </p>
+
+      <div class="paper-figures-grid">
+        <figure class="paper-figure-card">
+          <Image
+            src={flamingoCalImg}
+            alt="Gaussian process emulator calibration of FLAMINGO simulations against observed galaxy stellar mass function and cluster gas fractions (Kugel et al. 2023)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Gaussian process emulator calibration (Kugel et al. 2023, Fig. 6):</strong>
+            Best-fitting GP emulator predictions and hydrodynamical runs across three resolution tiers
+            (<em>m8</em>, <em>m9</em>, <em>m10</em>) calibrated jointly to the <em>z</em> = 0 galaxy
+            stellar mass function (left) and X-ray/weak-lensing cluster gas fractions (right).
+          </figcaption>
+        </figure>
+        <figure class="paper-figure-card">
+          <Image
+            src={flamingoShellsImg}
+            alt="Full-sky HEALPix lightcone shells of the thermal Sunyaev-Zel'dovich Compton-y parameter in FLAMINGO (Schaye et al. 2023)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Full-sky tSZ lightcone shells (Schaye et al. 2023, Fig. 7):</strong> All-sky
+            HEALPix projections of the thermal Sunyaev–Zel'dovich Compton-<em>y</em> parameter
+            integrated across consecutive redshift shells from <em>z</em> = 0 to <em>z</em> = 5.0.
+          </figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="research-section">

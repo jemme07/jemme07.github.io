@@ -3,10 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { siteMeta } from "../data/site";
 import { Image } from "astro:assets";
 import f1MonacoImg from "../assets/images/f1-vcarb-monaco.jpg";
-import analyticModelSvg from "../assets/images/research-analytic-model.svg";
-import spkSvg from "../assets/images/research-spk.svg";
-import flamingoSvg from "../assets/images/research-flamingo.svg";
-import tszSvg from "../assets/images/research-tsz.svg";
+import analyticModelImg from "../assets/images/research-analytic-model.png";
+import spkImg from "../assets/images/research-spk.png";
+import flamingoImg from "../assets/images/research-flamingo.png";
+import tszImg from "../assets/images/research-tsz.png";
 ---
 
 <BaseLayout
@@ -188,8 +188,8 @@ import tszSvg from "../assets/images/research-tsz.svg";
 
       <article class="home-pillar">
         <Image
-          src={analyticModelSvg}
-          alt="Interactive analytic galaxy-formation model curves"
+          src={analyticModelImg}
+          alt="Cosmic star-formation history decomposed by dark-matter halo mass from Salcido, Bower & Theuns (2020)"
           loading="lazy"
         />
         <div class="home-pillar-copy">
@@ -210,8 +210,8 @@ import tszSvg from "../assets/images/research-tsz.svg";
 
       <article class="home-pillar">
         <Image
-          src={spkSvg}
-          alt="ANTILLES and SP(k) baryonic power spectrum suppression"
+          src={spkImg}
+          alt="Fractional baryonic impact on the total matter power spectrum across 400 ANTILLES models from Salcido et al. (2023)"
           loading="lazy"
         />
         <div class="home-pillar-copy">
@@ -233,8 +233,8 @@ import tszSvg from "../assets/images/research-tsz.svg";
 
       <article class="home-pillar">
         <Image
-          src={flamingoSvg}
-          alt="FLAMINGO cosmological simulation cosmic web"
+          src={flamingoImg}
+          alt="Multi-scale projection of dark matter, gas temperature, and X-ray surface brightness in the 2.8 Gpc FLAMINGO simulation"
           loading="lazy"
         />
         <div class="home-pillar-copy">
@@ -256,8 +256,8 @@ import tszSvg from "../assets/images/research-tsz.svg";
 
       <article class="home-pillar">
         <Image
-          src={tszSvg}
-          alt="Cosmic thermal history from tSZ cross-correlations"
+          src={tszImg}
+          alt="Joint posterior constraints on S8 and halo baryon fraction from tomographic tSZ cross-correlations in Salcido et al. (2026)"
           loading="lazy"
         />
         <div class="home-pillar-copy">

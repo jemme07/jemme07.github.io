@@ -928,11 +928,11 @@ button:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 640 / 420;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
   border: 1px solid var(--line);
   border-radius: 0.45rem;
-  background: #0d1522;
+  background: #ffffff;
 }
 
 .home-pillar-copy {
@@ -1245,10 +1245,10 @@ button:focus-visible {
 .media-card-img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10.5;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
   border-bottom: 1px solid var(--line);
-  background: #0d1522;
+  background: #ffffff;
 }
 
 .media-card-body {
@@ -1520,13 +1520,13 @@ button:focus-visible {
 
 .research-hero-figure img {
   width: 100%;
+  max-width: 48rem;
   height: auto;
-  aspect-ratio: 640 / 420;
-  object-fit: contain;
+  display: block;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-soft);
-  background: #080d1a;
+  background: #ffffff;
 }
 
 .research-hero-figure figcaption {
@@ -1534,6 +1534,44 @@ button:focus-visible {
   font-size: 0.8rem;
   line-height: 1.45;
   color: var(--muted);
+  max-width: 48rem;
+}
+
+.paper-figures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
+  margin: 1.35rem 0 1.85rem;
+  align-items: start;
+}
+
+.paper-figure-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.paper-figure-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+}
+
+.paper-figure-card figcaption {
+  padding: 0.7rem 0.95rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--muted);
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--line);
 }
 
 .visualisation-showcase {

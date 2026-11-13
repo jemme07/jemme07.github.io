@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import tszSvg from '../../assets/images/research-tsz.svg';
+import tszImg from '../../assets/images/research-tsz.png';
+import tszTomographyImg from '../../assets/images/research-tsz-tomography.png';
+import tszS8Img from '../../assets/images/research-tsz-s8.png';
 ---
 
 <BaseLayout
@@ -20,15 +22,16 @@ import tszSvg from '../../assets/images/research-tsz.svg';
 
     <figure class="research-hero-figure">
       <Image
-        src={tszSvg}
-        alt="Thermal Sunyaev-Zeldovich effect tomographic cross-correlation with Planck and FLAMINGO simulations"
+        src={tszTomographyImg}
+        alt="Tomographic evolution of bias-weighted electron pressure from z=0 to z=3 across 18 FLAMINGO simulations compared with Planck cross-correlation data (Salcido et al. 2026)"
         loading="eager"
       />
       <figcaption>
-        Figure 1: Tomographic cross-correlation mechanism (left: inverse Compton scattering of CMB photons
-        through cluster electron pressure) and tomographic evolution of bias-weighted electron pressure
-        &lang;<em>b P</em><sub>e</sub>&rang;(<em>z</em>) (right: Planck &times; galaxy surveys vs FLAMINGO models),
-        isolating the low-redshift feedback-insensitive window.
+        <strong>Salcido et al. (2026), Fig. 2:</strong> Redshift evolution of the bias-weighted mean
+        electron pressure &lang;<em>b</em><sub>h</sub><em>P</em><sub>e</sub>&rang;(<em>z</em>) from
+        <em>z</em> = 0 to <em>z</em> = 3 across resolution, box-size, cosmology (top right), cluster
+        gas-fraction (bottom left), and jet/stellar-mass feedback variations (bottom right) in FLAMINGO,
+        compared against tomographic <em>Planck</em> &times; galaxy cross-correlation measurements.
       </figcaption>
     </figure>
 
@@ -95,6 +98,34 @@ import tszSvg from '../../assets/images/research-tsz.svg';
         with independent tSZ power-spectrum and kinetic SZ stacking constraints
         (<a href="https://doi.org/10.1093/mnras/stad3107" target="_blank" rel="noreferrer">McCarthy et al. 2023</a>).
       </p>
+
+      <div class="paper-figures-grid">
+        <figure class="paper-figure-card">
+          <Image
+            src={tszImg}
+            alt="Posterior constraints on S8 and halo baryon fraction from tomographic tSZ fits in Salcido et al. (2026)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Breaking the S₈–feedback degeneracy (Fig. 5):</strong> Joint MCMC posteriors on
+            <em>S</em><sub>8</sub> and halo baryon fraction <em>f</em><sub>b</sub>(<em>z</em> = 0.1)
+            showing how conditioning on the feedback-insensitive <em>z</em> ≤ 0.3 window + high-<em>z</em>
+            tomography (black contours) breaks the all-<em>z</em> degeneracy.
+          </figcaption>
+        </figure>
+        <figure class="paper-figure-card">
+          <Image
+            src={tszS8Img}
+            alt="Comparison of S8 constraints from tomographic tSZ cross-correlations with CMB and weak lensing surveys (Salcido et al. 2026)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Multi-probe S₈ comparison (Fig. 6):</strong> Posterior medians and 68% credible
+            intervals for <em>S</em><sub>8</sub> from our tomographic tSZ analysis (blue) compared
+            against <em>Planck</em> CMB, KiDS-Legacy, DES Y6, DESI full-shape, and cluster counts.
+          </figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="research-section">
