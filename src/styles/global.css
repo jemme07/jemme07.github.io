@@ -907,8 +907,8 @@ button:focus-visible {
 
 .home-pillar {
   display: grid;
-  grid-template-columns: minmax(10.5rem, 13.5rem) 1fr;
-  gap: 1.25rem;
+  grid-template-columns: minmax(14rem, 17.5rem) 1fr;
+  gap: 1.35rem;
   align-items: center;
   padding: 1.15rem 1.25rem;
   border: 1px solid var(--line);
@@ -928,7 +928,7 @@ button:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10.5;
+  aspect-ratio: 640 / 420;
   object-fit: contain;
   border: 1px solid var(--line);
   border-radius: 0.45rem;
@@ -1150,10 +1150,11 @@ button:focus-visible {
 }
 
 .media-quote {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-weight: 500;
   font-style: italic;
-  font-size: clamp(1.02rem, 1.5vw, 1.16rem);
-  line-height: 1.5;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.55;
   color: var(--text-bright);
   margin: 0.3rem 0 0.55rem;
 }

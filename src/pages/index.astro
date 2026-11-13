@@ -26,16 +26,16 @@ import tszSvg from "../assets/images/research-tsz.svg";
 
       <div class="home-intro-text">
         <p>
-          Across eighteen years in motorsport, academic research, and industrial R&amp;D, my work has
-          centred on a single class of problems: <strong>extracting reliable signal and making optimal
-          decisions when observations are noisy, physical experiments are expensive, and constraints
-          are unforgiving</strong>.
+          Across eighteen years in Formula 1, academic research, and industrial R&amp;D, my work has
+          focused on a consistent mathematical problem: <strong>extracting reliable signal and making
+          optimal decisions when observations are noisy, physical evaluations are expensive, and
+          operating margins are tight</strong>.
         </p>
         <p>
-          As a <strong>Senior Data Scientist at Racing Bulls Formula 1 Team</strong>, I design and own
+          As a <strong>Senior Data Scientist at Racing Bulls Formula 1 Team</strong>, I develop and own
           Bayesian optimisation workflows, physics-informed machine learning models, and production
-          telemetry pipelines that guide aerodynamic and vehicle-performance decisions under tight
-          regulatory margins. Before entering Formula 1, I was a <strong>Lecturer in Physics</strong> at
+          telemetry pipelines that support aerodynamic and vehicle-performance decisions under strict
+          regulatory constraints. Before joining Formula 1, I was a <strong>Lecturer in Physics</strong> at
           the University of Liverpool and <strong>Research Lecturer</strong> at Liverpool John Moores
           University (where I remain a Research Visitor), building Gaussian process emulators and
           petabyte-scale cosmological simulations following my PhD in Computational Astrophysics and
@@ -131,28 +131,27 @@ import tszSvg from "../assets/images/research-tsz.svg";
       <div class="f1-feature-box">
         <div>
           <p style="margin-top: 0;">
-            Modern Formula 1 is a high-frequency, resource-capped quantitative laboratory. Under strict
-            FIA Aerodynamic Testing Restrictions and cost-cap limits, teams cannot brute-force car
-            development through unlimited wind-tunnel testing or track mileage. Competitive advantage
-            depends on how much information can be extracted from every sensor channel, simulation run,
-            and physical test.
+            In modern Formula 1, FIA Aerodynamic Testing Restrictions, cost-cap limits, and limited track
+            time severely constrain physical experimentation. Extracting competitive performance from
+            multi-rate car telemetry, wind-tunnel campaigns, and CFD requires sample-efficient statistical
+            models that respect underlying vehicle physics.
           </p>
           <ul class="timeline-bullets">
             <li>
               <strong>Hybrid physics-statistical inference:</strong> Embedding mechanical laws and
               physical priors into statistical models so predictions remain calibrated when extrapolating
               to unseen circuit profiles, ride heights, and setup regimes — including sub-millimetre
-              component wear modelling near FIA legality limits.
+              component wear modelling under FIA legality rules.
             </li>
             <li>
-              <strong>Sample-efficient optimisation &amp; aero mapping:</strong> Using Gaussian process
-              emulators and constrained Bayesian optimisation to navigate high-dimensional aerodynamic
-              and vehicle-dynamics parameter spaces under noisy observations.
+              <strong>Surrogate aerodynamic mapping &amp; optimisation:</strong> Building Gaussian process
+              emulators and constrained Bayesian optimisation workflows to navigate high-dimensional
+              aerodynamic and vehicle-dynamics parameter spaces under noisy observations.
             </li>
             <li>
-              <strong>End-to-end production ownership:</strong> Architecting automated real-time and
+              <strong>End-to-end production ownership:</strong> Developing automated real-time and
               post-session Python pipelines, leading ML code reviews and CI verification, and delivering
-              APIs and interactive tools directly into engineering workflows.
+              internal APIs and interactive tools directly into engineering workflows.
             </li>
           </ul>
           <p class="section-nav">
@@ -168,7 +167,7 @@ import tszSvg from "../assets/images/research-tsz.svg";
           />
           <figcaption style="font-size: 0.76rem; color: var(--muted); margin-top: 0.4rem;">
             Racing Bulls VCARB Formula 1 car in the Monaco tunnel — where high-rate telemetry and
-            aerodynamic modelling operate under millisecond and sub-millimetre margins.
+            aerodynamic modelling operate under millisecond and sub-millimetre tolerances.
           </figcaption>
         </figure>
       </div>
@@ -179,11 +178,11 @@ import tszSvg from "../assets/images/research-tsz.svg";
         <p class="section-kicker">Scientific research &amp; open-source software</p>
         <h2>Surrogate modelling, HPC simulation &amp; cosmological inference</h2>
         <p>
-          Before Formula 1, I led computational cosmology research tackling an analogous quantitative
-          challenge: how to infer fundamental parameters from noisy survey data when forward physical
-          simulations cost millions of CPU hours. My work spans analytical dynamical models, Gaussian
-          process and JAX-based emulators deployed in international survey pipelines, and the largest
-          hydrodynamical simulations ever run.
+          My academic research addresses an analogous quantitative problem: inferring fundamental
+          parameters from noisy observational surveys when forward multi-physics simulations cost
+          millions of CPU hours. This work spans analytical dynamical models, Gaussian process and
+          JAX-based emulators deployed in international survey pipelines, and the largest hydrodynamical
+          simulations ever run.
         </p>
       </div>
 
@@ -197,11 +196,11 @@ import tszSvg from "../assets/images/research-tsz.svg";
           <p class="home-pillar-number">Interactive Dynamical System · Live in Browser</p>
           <h3>The Universe on a Piece of Paper</h3>
           <p>
-            Complex simulations often obscure which physical mechanism controls which observable. In
-            <em>Salcido, Bower &amp; Theuns (2020)</em>, we reduced galaxy formation to an explicit
-            coupled system separating gravitational halo assembly from feedback-regulated star-formation
-            efficiency. Explore the live 5-panel numerical solver in your browser to see how feedback
-            slopes and dark energy propagate across cosmological observables in real time.
+            In <em>Salcido, Bower &amp; Theuns (2020)</em>, we formulated a reduced-order analytical
+            system that separates gravitational halo assembly from feedback-regulated star-formation
+            efficiency, exposing which physical mechanisms control key galaxy observables. Run the
+            coupled 5-panel numerical solver directly in your browser to inspect how feedback slopes and
+            dark energy reshape cosmic star-formation history in real time.
           </p>
           <p>
             <a href="/research/analytic-model">Launch interactive simulator &amp; mathematical formulation →</a>
@@ -245,9 +244,9 @@ import tszSvg from "../assets/images/research-tsz.svg";
             As a core developer of the Virgo Consortium's <strong>FLAMINGO</strong> project — the
             largest cosmological hydrodynamical simulation suite to date (up to 2.8 Gpc boxes and
             3×10<sup>11</sup> particles) — I contributed to simulation calibration and large-scale
-            structure inference. Rather than hand-tuning subgrid physics, FLAMINGO uses Gaussian process
-            emulators trained on Latin hypercubes and MCMC sampling to calibrate feedback and
-            observational systematics simultaneously.
+            structure inference. FLAMINGO uses Gaussian process emulators trained on Latin hypercubes
+            and MCMC sampling to calibrate subgrid feedback parameters and observational systematics
+            jointly against galaxy and cluster data.
           </p>
           <p>
             <a href="/research/flamingo">Read about FLAMINGO calibration, data release &amp; S₈ cosmology →</a>
@@ -286,21 +285,21 @@ import tszSvg from "../assets/images/research-tsz.svg";
       <p class="section-kicker">Track Record</p>
       <h2>Career progression</h2>
       <p>
-        Every transition in my career has deepened the same quantitative core — moving from physical
-        sensor R&amp;D and statistical quality engineering into doctoral mathematics, petabyte-scale
-        simulation and surrogate modelling, and high-stakes machine learning in Formula 1.
+        A continuous progression across physical sensor R&amp;D and statistical quality engineering,
+        doctoral mathematics, petabyte-scale simulation and surrogate modelling, and machine learning
+        in Formula 1.
       </p>
 
       <div class="timeline">
         <article class="timeline-item timeline-current">
           <div class="timeline-header">
-            <h3 class="timeline-role">Senior Data Scientist (Promoted Jan 2026 · Data Scientist 2025)</h3>
-            <span class="timeline-date">2025 – Present</span>
+            <h3 class="timeline-role">Senior Data Scientist</h3>
+            <span class="timeline-date">2025 – Present (Promoted Jan 2026)</span>
           </div>
           <p class="timeline-org">Racing Bulls Formula 1 Team · Milton Keynes, UK</p>
           <p class="timeline-desc">
             Technical lead for Bayesian optimisation, physics-informed wear and performance modelling,
-            Gaussian process aerodynamic mapping, and automated real-time Python pipelines across
+            Gaussian process aerodynamic mapping, and automated real-time Python pipelines supporting
             Vehicle Performance, Aerodynamics, and Design Office groups.
           </p>
         </article>
@@ -359,12 +358,11 @@ import tszSvg from "../assets/images/research-tsz.svg";
       <p class="section-kicker">Communication &amp; Impact</p>
       <h2>Translating complex models for broad audiences</h2>
       <p>
-        Whether briefing non-specialist engineering leadership, presenting at the House of Commons, or
-        designing interactive exhibits for the <strong>Royal Society</strong> and the
-        <strong>London Science Museum</strong>, I place a premium on making abstract mathematical models
-        transparent and inspectable. My simulation and habitability research has been covered by
-        <strong>120+ international news outlets</strong> and featured in documentaries reaching millions
-        of viewers.
+        From briefing engineering leadership and presenting at the House of Commons to designing
+        interactive exhibits for the <strong>Royal Society</strong> and the <strong>London Science
+        Museum</strong>, a core part of my work is making mathematical models transparent and
+        inspectable. My simulation and habitability research has been covered by <strong>120+
+        international news outlets</strong> and featured in documentaries reaching millions of viewers.
       </p>
 
       <div class="home-media-strip" aria-label="Selected media and public science writing">

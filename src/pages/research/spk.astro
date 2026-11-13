@@ -5,17 +5,18 @@ import spkSvg from '../../assets/images/research-spk.svg';
 ---
 
 <BaseLayout
-  title="SP(k) — Baryonic Power Spectrum Corrections"
-  description="SP(k): a Gaussian process emulator for the baryonic suppression of the matter power spectrum, based on the ANTILLES simulations. Applications across DES, LSST, kSZ, and CMB lensing."
+  title="SP(k) — Baryonic Power Spectrum Emulator"
+  description="ANTILLES and SP(k): a 400-simulation hydrodynamical suite and surrogate emulator for baryonic suppression of the non-linear matter power spectrum, integrated into CAMB, CosmoSIS, and CCL."
 >
   <article class="prose prose-wide">
-    <p class="section-kicker">Baryonic corrections</p>
+    <p class="section-kicker">Surrogate Modelling &amp; Survey Inference</p>
     <h1>ANTILLES and SP(k)</h1>
     <p class="page-intro">
-      SP(k) is a simulation-based emulator for the suppression of the matter power spectrum
-      due to baryonic feedback. Built on 400 ANTILLES hydrodynamical simulations, it provides
-      physically grounded corrections anchored to an observable quantity — the baryon fraction
-      of galaxy groups — rather than treating feedback as a blind nuisance parameter.
+      <strong>SP(k)</strong> is a simulation-calibrated surrogate model predicting the suppression of
+      the non-linear matter power spectrum caused by baryonic feedback. Built on the 400-simulation
+      <strong>ANTILLES</strong> hydrodynamical suite, it parameterises baryonic back-reaction directly
+      in terms of an observable physical quantity — the baryon fraction of group- and cluster-mass
+      haloes — enabling joint astrophysical and cosmological inference in weak-lensing and CMB pipelines.
     </p>
 
     <figure class="research-hero-figure">
@@ -25,142 +26,140 @@ import spkSvg from '../../assets/images/research-spk.svg';
         loading="eager"
       />
       <figcaption>
-        Figure 1: SP(k) Gaussian process emulator predictions for matter power spectrum suppression
-        <em>P</em><sub>hydro</sub>(<em>k</em>) / <em>P</em><sub>DMO</sub>(<em>k</em>) calibrated against 400 ANTILLES
-        simulations, highlighting the cosmic shear sensitivity window probed by Euclid and Rubin LSST.
+        Figure 1: SP(k) surrogate predictions for matter power spectrum suppression
+        <em>P</em><sub>hydro</sub>(<em>k</em>) / <em>P</em><sub>DMO</sub>(<em>k</em>) calibrated across 400 ANTILLES
+        hydrodynamical simulations, highlighting the non-linear waveband probed by Euclid and Rubin LSST.
       </figcaption>
     </figure>
 
     <article class="research-section">
-      <p class="section-kicker">The problem</p>
-      <h2>Baryonic feedback as the limiting systematic</h2>
+      <p class="section-kicker">The Inverse Problem</p>
+      <h2>Baryonic feedback as the limiting systematic in weak lensing</h2>
       <p>
-        Weak gravitational lensing surveys measure the projected matter distribution to
-        percent-level precision, but the theoretical predictions they compare against are
-        almost always computed from gravity-only simulations. On scales below ~10 Mpc,
-        astrophysical processes — primarily AGN feedback ejecting gas from galaxy groups —
-        redistribute matter in ways that suppress the power spectrum by up to 30 per cent.
-        If this suppression is ignored or mischaracterised, the resulting cosmological
-        constraints are biased, particularly for S₈. Forecasts for LSST show that without
-        tight priors on baryonic effects, the S₈ uncertainty nearly doubles and a decade of
-        additional data barely improves on the first year's constraints
+        Stage-III and Stage-IV weak gravitational lensing surveys measure the projected matter
+        distribution to percent-level precision, whereas standard theoretical predictions rely on
+        collisionless dark-matter-only simulations. On comoving scales below ~10 Mpc
+        (<em>k</em> &gt; 0.1 <em>h</em> Mpc<sup>−1</sup>), AGN and stellar outflows eject gas from
+        galaxy groups, redistributing mass and suppressing the matter power spectrum by up to 30%.
+        Unmodelled baryonic suppression severely biases inferred cosmological parameters, particularly
+        S₈ = &sigma;₈(&Omega;<sub>m</sub>/0.3)<sup>0.5</sup>. Forecasts for Rubin LSST demonstrate that
+        without informative physical priors on baryonic feedback, S₈ uncertainties nearly double and ten
+        years of survey integration barely improve upon Year-1 constraints
         (<a href="https://arxiv.org/abs/2602.21863" target="_blank" rel="noreferrer">Robertson et al. 2026</a>).
-        The question is not whether to account for baryons, but how to do so without
-        discarding the small-scale information that carries much of the cosmological signal.
+        Extracting the cosmological information encoded on small scales requires a fast, physically
+        grounded forward model of baryonic suppression.
       </p>
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">The physical anchor</p>
-      <h2>Why group baryon fractions predict power spectrum suppression</h2>
+      <p class="section-kicker">Physical Parameterisation &amp; Training Suite</p>
+      <h2>Mapping the feedback manifold with 400 ANTILLES simulations</h2>
       <p>
-        The key insight behind SP(k) is that the suppression of the matter power spectrum
-        correlates extremely tightly with a single, observable quantity: the baryon fraction
-        of group-mass haloes (~10<sup>13–14</sup> M<sub>☉</sub>). These haloes sit at a
-        "Goldilocks" mass scale — heavy enough to have originally accreted most of the
-        cosmic baryon budget, but light enough that AGN feedback can eject a significant
-        fraction of that gas. The amount of gas they have lost encodes, to approaching
-        percent-level accuracy, how much the power spectrum is suppressed on the scales
-        that matter for weak lensing. I designed and ran the ANTILLES simulation suite —
-        400 cosmological hydrodynamical simulations spanning a wide range of feedback
-        strengths — to map out this relationship systematically and train a Gaussian process
-        emulator that predicts the suppression ratio
-        P(k)<sub>hydro</sub>/P(k)<sub>DMO</sub> as a function of wavenumber, redshift,
-        and normalised baryon fraction
+        The physical foundation of SP(k) is that non-linear matter power spectrum suppression on scales
+        relevant to weak lensing is governed by the baryon fraction retained within group- and
+        cluster-scale haloes (~10<sup>13</sup>–10<sup>14</sup> M<sub>☉</sub>). These haloes dominate
+        the one- and two-halo variance on scales <em>k</em> ∼ 0.1–10 <em>h</em> Mpc<sup>−1</sup> and
+        lie at the gravitational potential threshold where AGN feedback efficiently expels gas without
+        completely unbinding the halo.
+      </p>
+      <p>
+        To map this relationship across a wide space of subgrid physics and hydrodynamical solvers, I
+        designed and executed the <strong>ANTILLES</strong> suite — 400 cosmological hydrodynamical
+        simulations spanning systematic variations in supermassive black-hole and stellar feedback,
+        coupled with both smoothed-particle hydrodynamics (Anarchy-SPH) and gizmo meshless finite-mass
+        (MFM) schemes. From this training ensemble, we constructed <strong>SP(k)</strong> to predict the
+        suppression ratio <em>P</em><sub>hydro</sub>(<em>k</em>) / <em>P</em><sub>DMO</sub>(<em>k</em>)
+        to ~1–2% accuracy across wavenumber and redshift as a function of the halo baryon fraction
         (<a href="https://doi.org/10.1093/mnras/stad1474" target="_blank" rel="noreferrer">Salcido et al. 2023, MNRAS 523, 2247</a>).
       </p>
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">Deployment</p>
-      <h2>From emulator to survey pipelines</h2>
+      <p class="section-kicker">Multi-Probe Survey Deployment</p>
+      <h2>Joint cosmological &amp; astrophysical inference across DES, ACT, and Planck</h2>
       <p>
-        Because SP(k) parameterises baryonic effects in terms of an observable — the baryon
-        fraction — it can be constrained by independent data rather than simply marginalised
-        away. This has enabled a series of increasingly powerful multi-probe analyses. A
-        joint DES Year 3 weak lensing + ACT kinetic SZ analysis used SP(k) to simultaneously
-        constrain cosmology and feedback, finding that the data prefer more extreme baryon
-        redistribution than most hydrodynamical simulations predict
-        (<a href="https://doi.org/10.1093/mnras/stae2100" target="_blank" rel="noreferrer">Bigwood et al. 2024, MNRAS 534, 655</a>).
-        A DES Y3 + Planck PR4 6×2pt analysis used principal components derived from the
-        ANTILLES suite to model feedback, combined with independent baryon fraction
-        measurements as priors, yielding S₈ = 0.807 ± 0.009 with a strong preference for
-        weak feedback and ruling out aggressive-feedback simulations at 3–6σ
-        (<a href="https://arxiv.org/abs/2510.25596" target="_blank" rel="noreferrer">Xu et al. 2025</a>).
-        For CMB lensing, the SP(k) correction is integrated into fast non-linear power
-        spectrum calculations, achieving 4 per cent accuracy to multipole L = 5000 including
-        massive neutrinos — with the neutrino and baryonic suppressions approximately
-        factorising, simplifying marginalisation
-        (<a href="https://doi.org/10.1093/mnras/stae663" target="_blank" rel="noreferrer">Upadhye et al. 2024, MNRAS 529, 1862</a>).
+        Parameterising power-spectrum suppression through observable halo baryon fractions allows
+        cosmological pipelines to incorporate external X-ray, Sunyaev–Zel'dovich, and weak-lensing mass
+        calibrations directly as priors:
       </p>
+      <ul>
+        <li>
+          <strong>DES Year 3 Weak Lensing × ACT Kinetic SZ:</strong> Joint analysis using SP(k) to
+          simultaneously constrain cosmology and feedback, demonstrating a preference for stronger gas
+          ejection than standard fiducial simulations predict
+          (<a href="https://doi.org/10.1093/mnras/stae2100" target="_blank" rel="noreferrer">Bigwood et al. 2024, MNRAS 534, 655</a>).
+        </li>
+        <li>
+          <strong>DES Y3 + Planck PR4 6×2pt Constraints:</strong> Principal-component basis vectors
+          derived from the 400 ANTILLES simulations combined with baryon-fraction priors yielded tight
+          constraints of S₈ = 0.807 ± 0.009 while excluding extreme-feedback models at 3–6σ
+          (<a href="https://arxiv.org/abs/2510.25596" target="_blank" rel="noreferrer">Xu et al. 2025</a>).
+        </li>
+        <li>
+          <strong>Non-linear CMB Lensing with Massive Neutrinos:</strong> Integrating SP(k) with fast
+          non-linear neutrino power spectrum methods achieved 4% accuracy out to multipole
+          <em>L</em> = 5000, confirming that baryonic and massive-neutrino suppressions approximately
+          factorise (<a href="https://doi.org/10.1093/mnras/stae663" target="_blank" rel="noreferrer">Upadhye et al. 2024, MNRAS 529, 1862</a>).
+        </li>
+      </ul>
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">The S₈ tension</p>
-      <h2>Can baryons solve the S₈ discrepancy?</h2>
+      <p class="section-kicker">Model Inversion &amp; the S₈ Tension</p>
+      <h2>Testing feedback solutions to the S₈ discrepancy</h2>
       <p>
-        A natural question is whether stronger feedback could reconcile the persistent
-        tension between CMB-derived and low-redshift measurements of S₈. By inverting
-        the SP(k) model — asking what baryon fractions are required for a given power
-        spectrum suppression — we showed that studies which fix cosmology to Planck values
-        and attribute the tension entirely to baryonic effects imply group-scale baryon
-        fractions that are 3–6σ below what X-ray and weak lensing observations actually
-        measure. Unless those observations are systematically biased high by a factor
-        of several, baryonic physics alone cannot explain the discrepancy; something
-        else must be modifying or slowing the growth of structure
+        By inverting the SP(k) mapping — solving for the halo baryon fractions required to produce a
+        given level of small-scale power suppression — we tested whether unmodelled AGN feedback alone
+        can reconcile Planck CMB cosmology with low-redshift cosmic shear measurements. We showed that
+        attributing the entire S₈ tension to baryonic feedback requires group-scale baryon fractions
+        3–6σ lower than measured by X-ray and weak-lensing observations, demonstrating that baryonic
+        feedback under standard observational calibrations cannot resolve the tension in isolation
         (<a href="https://doi.org/10.1093/mnras/staf1055" target="_blank" rel="noreferrer">Salcido &amp; McCarthy 2025, MNRAS 541, 899</a>).
       </p>
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">New benchmarks</p>
-      <h2>The kSZ effect as an independent test of feedback models</h2>
+      <p class="section-kicker">Kinetic SZ Benchmarks</p>
+      <h2>Calibrating feedback models with DESI + ACT kinetic SZ</h2>
       <p>
-        The kinetic SZ effect — the Doppler shift of CMB photons off moving electrons —
-        provides a complementary probe of the gas distribution around haloes. Using the
-        ANTILLES suite alongside FLAMINGO, BAHAMAS, SIMBA, and FABLE, we established
-        the first systematic comparison of kSZ predictions across simulations and showed
-        that the amplitude of the kSZ signal is a strong predictor of matter power spectrum
-        suppression — competitive with baryon fraction metrics for high-mass haloes and
-        significantly better at lower masses. Measured against DESI Year 1 + ACT data,
-        fiducial feedback models are disfavoured at >3σ, while strong-feedback variants
-        reproduce the observations within 2σ
-        (<a href="https://arxiv.org/abs/2510.15822" target="_blank" rel="noreferrer">Bigwood et al. 2025</a>).
-        This establishes the kSZ as a new benchmark for calibrating feedback physics in
-        cosmological simulations — one that probes the gas at lower halo masses than
-        traditional X-ray or tSZ observables can reach.
+        Combining the ANTILLES suite with FLAMINGO, BAHAMAS, SIMBA, and FABLE, we established the first
+        systematic cross-simulation benchmark of the kinetic Sunyaev–Zel'dovich (kSZ) effect — showing
+        that kSZ radial profiles tightly predict matter power-spectrum suppression down to lower halo
+        masses than X-ray or tSZ measurements probe. Confronting these predictions with DESI Year 1 +
+        ACT data rules out weak-feedback models at &gt;3σ while favouring stronger ejective feedback
+        within 2σ (<a href="https://arxiv.org/abs/2510.15822" target="_blank" rel="noreferrer">Bigwood et al. 2025</a>).
       </p>
     </article>
 
-    <h2>Software and integrations</h2>
+    <h2>Open-source software &amp; emulator ecosystem</h2>
     <p>
-      SP(k) is now integrated into standard cosmological analysis frameworks used across
-      weak lensing and CMB survey pipelines:
+      SP(k) and related surrogate models from our programme are deployed across standard cosmological
+      inference libraries:
     </p>
     <ul>
       <li>
         <strong><a href="https://camb.readthedocs.io/en/latest/spk.html" target="_blank" rel="noreferrer">CAMB (Code for Anisotropies in the Microwave Background)</a></strong>
-        — officially supported nonlinear baryonic feedback module in CAMB
+        — officially integrated non-linear baryonic feedback model in CAMB
         (<a href="https://doi.org/10.1088/1475-7516/2026/10/013" target="_blank" rel="noreferrer">Lewis et al. 2026, JCAP</a>).
       </li>
       <li>
         <strong><a href="https://cosmosis.readthedocs.io/en/latest/reference/standard_library/spk.html" target="_blank" rel="noreferrer">CosmoSIS Standard Library</a></strong>
-        — officially available as a standard-library module for parameter estimation and multi-probe inference.
+        — official standard-library module for multi-probe MCMC parameter estimation.
       </li>
       <li>
         <strong><a href="https://github.com/jemme07/CCL/tree/feature/spk-baryons" target="_blank" rel="noreferrer">CCL (Core Cosmology Library)</a></strong>
-        — baryonic power spectrum correction module for the LSST Dark Energy Science Collaboration (DESC) pipeline.
+        — baryonic power-spectrum correction module for the Rubin LSST Dark Energy Science Collaboration (DESC).
       </li>
       <li>
         <strong><a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK</a></strong>
-        — standalone Python package and API for custom analysis pipelines.
+        — standalone Python package and API (`pip install pyspk`).
       </li>
       <li>
-        <strong>Cobaya</strong> — natively accessible for MCMC sampling via the CAMB Boltzmann solver integration.
+        <strong>Cobaya</strong> — natively accessible for Bayesian sampling via the CAMB Boltzmann solver interface.
       </li>
       <li>
         <strong><a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">GODMAX (JAX Differentiable Forward Model)</a></strong>
-        — co-developed differentiable probabilistic halo model of gas thermodynamics and matter clustering written in <strong>JAX</strong> for gradient-based inference (<a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">Pandey, Salcido et al. 2024</a>).
+        — co-developed differentiable probabilistic halo model of gas thermodynamics and matter clustering in <strong>JAX</strong> for gradient-based inference (<a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">Pandey, Salcido et al. 2024</a>).
       </li>
       <li>
         <strong><a href="https://arxiv.org/abs/2311.11240" target="_blank" rel="noreferrer">Cosmic-Enu</a></strong>

@@ -6,17 +6,17 @@ import flamingoSvg from '../../assets/images/research-flamingo.svg';
 
 <BaseLayout
   title="FLAMINGO"
-  description="The FLAMINGO project: cosmological hydrodynamical simulations for large-scale structure and galaxy cluster surveys. Jaime Salcido is a core developer."
+  description="The FLAMINGO project: 300-billion-particle cosmological hydrodynamical simulations calibrated with Gaussian process emulators and MCMC. Core development by Dr Jaime Salcido."
 >
   <article class="prose prose-wide">
-    <p class="section-kicker">Flagship simulations</p>
+    <p class="section-kicker">Flagship HPC Simulations · 300 Billion Particles · 2.3 PB</p>
     <h1>The FLAMINGO Project</h1>
     <p class="page-intro">
       FLAMINGO — <em>Full-hydro Large-scale structure simulations with All-sky Mapping for the
       Interpretation of Next Generation Observations</em> — is one of the largest cosmological
-      hydrodynamical simulation suites ever run. I am a core developer of the project, which is
-      led by the <a href="https://virgo.dur.ac.uk/" target="_blank" rel="noreferrer">Virgo Consortium</a>
-      and based at Leiden University.
+      hydrodynamical simulation suites ever executed. I am a core developer of the project, led by the
+      <a href="https://virgo.dur.ac.uk/" target="_blank" rel="noreferrer">Virgo Consortium</a> in
+      collaboration between Leiden, Durham, Liverpool, and Manchester.
     </p>
 
     <figure class="research-hero-figure">
@@ -33,206 +33,196 @@ import flamingoSvg from '../../assets/images/research-flamingo.svg';
     </figure>
 
     <article class="research-section">
-      <p class="section-kicker">Large-scale structure</p>
-      <h2>Baryons, feedback, and the matter power spectrum</h2>
+      <p class="section-kicker">Large-scale structure &amp; ML calibration</p>
+      <h2>Baryonic physics, Gaussian process calibration, and the matter power spectrum</h2>
       <p>
-        Next-generation surveys like <em>Euclid</em> and the Rubin Observatory's LSST will
-        measure the clustering of matter to percent-level precision, but the theoretical
-        models they rely on are almost always built from dark-matter-only simulations. That
-        is a problem. On scales below about 10 Mpc, baryonic matter does not trace the dark
-        matter: galactic winds driven by supernovae and accreting supermassive black holes
-        redistribute gas out to large distances, smoothing the matter distribution relative to
-        the dark-matter-only prediction. Ignoring this redistribution can suppress the matter
-        power spectrum by up to 20 per cent on relevant scales — enough to catastrophically
-        bias inferred cosmological parameters
+        Stage-IV cosmological surveys such as <em>Euclid</em> and the Rubin Observatory's LSST
+        measure the clustering of matter to percent-level statistical precision, yet standard
+        cosmological inference pipelines rely heavily on dark-matter-only predictions. On scales below
+        ~10 Mpc, astrophysical outflows driven by supernovae and accreting supermassive black holes
+        redistribute gas to large radii, smoothing the total matter density field and suppressing the
+        non-linear matter power spectrum by up to 20–30%. Neglecting or mismodelling this baryonic
+        back-reaction introduces severe systematic biases in inferred cosmological parameters
         (<a href="https://doi.org/10.1093/mnras/stad2419" target="_blank" rel="noreferrer">Schaye et al. 2023, MNRAS 526, 4978</a>).
-        Modelling these baryonic effects self-consistently, at the volumes needed for survey
-        cosmology, is the central motivation for the FLAMINGO project.
       </p>
       <p>
-        FLAMINGO's flagship simulation follows 300 billion particles in a 2.8 Gpc box — the
-        largest cosmological hydrodynamical simulation ever run to the present day. But sheer
-        scale is only part of the story. A critical innovation lies in how the uncertain
-        subgrid physics is calibrated. Rather than tuning feedback parameters by hand,
-        we trained Gaussian process emulators on Latin hypercubes of 32 smaller-volume
-        simulations, then used MCMC sampling to find the parameter values that best reproduce
-        the observed galaxy stellar mass function and the gas fractions of galaxy clusters,
-        while simultaneously fitting for observational biases such as hydrostatic mass bias
-        in X-ray cluster masses and Eddington bias in stellar masses
+        FLAMINGO models these coupled gravitational, hydrodynamical, and radiative processes
+        self-consistently at survey-scale volumes, with its flagship run evolving 300 billion particles
+        in a 2.8 Gpc box. A defining methodological advance of the suite is how subgrid feedback
+        physics is calibrated: we trained Gaussian process emulators on Latin hypercubes of 32
+        intermediate-volume simulations and used Markov Chain Monte Carlo (MCMC) sampling to determine
+        the subgrid parameter vectors that reproduce the observed galaxy stellar mass function and
+        galaxy cluster gas fractions, while jointly fitting for observational systematics such as
+        X-ray hydrostatic mass bias and stellar-mass Eddington bias
         (<a href="https://doi.org/10.1093/mnras/stad2540" target="_blank" rel="noreferrer">Kugel et al. 2023, MNRAS 526, 6103</a>).
-        This calibration was performed independently at each of three resolutions, spanning a
-        factor of 64 in particle mass, ensuring that every resolution level reproduces the
-        same observational data over its resolved mass range.
+        Calibration was performed independently across three resolution tiers spanning a factor of 64
+        in particle mass.
       </p>
       <p>
-        The emulator framework does more than find a single best-fitting model. By shifting
-        the calibration data by multiples of the observational uncertainty, we can define model
-        variations in terms of the data they are calibrated to — not in terms of opaque subgrid
-        parameters. FLAMINGO includes eight such feedback variations, plus two models using
-        kinetic jet-like AGN feedback instead of the fiducial thermal implementation, and four
-        cosmology variations including different neutrino masses and a low-S₈ "lensing cosmology."
-        This design lets us bracket the plausible range of baryonic effects and study how they
-        interact with cosmological parameters, particularly in the context of the S₈ tension
-        between CMB and weak lensing measurements
+        Using these Gaussian process emulators, FLAMINGO defines systematic model variations directly
+        in terms of observable shifts (±2σ, ±4σ, ±8σ offsets in cluster gas fractions and stellar
+        masses), alongside alternative collimated kinetic AGN jet implementations and four cosmological
+        models (including varying neutrino masses and a low-S₈ weak-lensing cosmology). This design
+        brackets the physically plausible range of baryonic effects and enables direct tests of
+        cosmology–astrophysics degeneracies in the S₈ tension between the primary CMB and low-redshift
+        large-scale structure
         (<a href="https://doi.org/10.1093/mnras/stad3107" target="_blank" rel="noreferrer">McCarthy et al. 2023, MNRAS 526, 5494</a>).
       </p>
       <p>
-        A key physical insight from the suite is that the gas fractions of clusters are a
-        remarkably good predictor of how much feedback suppresses the matter power spectrum on
-        large scales. Models that reproduce the same cluster gas fractions produce nearly
-        identical power spectrum suppression, even when the underlying feedback implementation
-        is completely different — thermal heating versus collimated jets. The residual dependence
-        on feedback implementation is small in absolute terms and confined to the distance out
-        to which gas is displaced from haloes. This confirms the strategy of calibrating to
-        cluster gas fractions and provides a physically motivated prior for baryonic corrections
-        in cosmological inference pipelines.
+        Across the suite, halo gas fractions emerge as the primary physical predictor of large-scale
+        matter power spectrum suppression: simulations calibrated to identical cluster gas fractions
+        yield nearly identical power-spectrum suppression, regardless of whether AGN feedback is
+        implemented via isotropic thermal heating or kinetic jets. Residual differences are confined
+        to the outer radial extent of gas ejection, validating baryon-fraction priors for cosmological
+        survey pipelines.
       </p>
       <p>
-        The full FLAMINGO data set — 22 hydrodynamical and 16 dark-matter-only simulations,
-        totalling more than 2.3 petabytes — is now publicly available
-        (<a href="https://arxiv.org/abs/2604.24324" target="_blank" rel="noreferrer">Helly et al. 2026</a>).
-        The release includes snapshots, halo and galaxy catalogues, merger trees, full-sky
-        HEALPix lightcone maps for the thermal and kinetic Sunyaev–Zel'dovich effects,
-        X-ray emission, CMB lensing, and matter power spectra. A web service allows users to
-        selectively download individual datasets or spatial sub-regions without transferring
-        entire snapshots. The project has already generated approximately 70 refereed papers
-        on topics spanning galaxy clusters, high-redshift galaxies, and precision cosmology.
+        The complete FLAMINGO data release — comprising 22 hydrodynamical and 16 dark-matter-only
+        simulations totalling over <strong>2.3 petabytes</strong> — is now publicly accessible
+        (<a href="https://arxiv.org/abs/2604.24324" target="_blank" rel="noreferrer">Helly et al. 2026</a>),
+        providing halo/galaxy catalogues, merger trees, and full-sky HEALPix lightcone maps for
+        thermal/kinetic SZ, X-ray emission, CMB lensing, and weak lensing.
       </p>
     </article>
 
-    <h2>What I work on</h2>
-    <p>
-      Within FLAMINGO I contribute to simulation development, analysis pipelines, and
-      several science projects:
-    </p>
-    <ul>
-      <li>
-        <strong>Thermal history of the Universe:</strong> Using tSZ cross-correlations with
-        FLAMINGO to constrain the thermal history across cosmic time, and quantifying dependencies
-        on cosmology and baryon physics
-        (<a href="https://arxiv.org/abs/2605.11083" target="_blank" rel="noreferrer">Salcido et al. 2026</a>).
-      </li>
-      <li>
-        <strong>S₈ tension and baryonic feedback:</strong> Revisiting the S₈ tension using
-        FLAMINGO's model variations to isolate the contribution of feedback to the discrepancy
-        between CMB and weak lensing constraints
-        (<a href="https://arxiv.org/abs/2309.07959" target="_blank" rel="noreferrer">McCarthy et al. 2023</a>).
-      </li>
-      <li>
-        <strong>Baryon fraction constraints:</strong> Examining what feedback solutions to the S₈
-        tension imply for the baryon fractions of galaxy groups and clusters
-        (<a href="https://arxiv.org/abs/2409.05716" target="_blank" rel="noreferrer">Salcido &amp; McCarthy 2024</a>).
-      </li>
-      <li>
-        <strong>Data release:</strong> Co-author of the public FLAMINGO data release, making
-        simulation outputs available to the community
-        (<a href="https://arxiv.org/abs/2604.24324" target="_blank" rel="noreferrer">Helly et al. 2026</a>).
-      </li>
-    </ul>
+    <article class="research-section">
+      <p class="section-kicker">Technical Ownership &amp; Science Leadership</p>
+      <h2>Key contributions within the FLAMINGO collaboration</h2>
+      <ul>
+        <li>
+          <strong>Tomographic thermal history of the Universe:</strong> Led the cross-correlation
+          analysis of <em>Planck</em> tSZ maps and galaxy surveys across 18 FLAMINGO variants,
+          establishing the ~S₈<sup>3</sup> scaling of bias-weighted electron pressure, identifying the
+          feedback-independent low-redshift window, and constructing a ~2%-accurate analytical emulator
+          (<a href="https://arxiv.org/abs/2605.11083" target="_blank" rel="noreferrer">Salcido et al. 2026</a>).
+        </li>
+        <li>
+          <strong>Baryon-fraction constraints on the S₈ tension:</strong> Inverted our surrogate models
+          to demonstrate that attributing the CMB–weak lensing S₈ discrepancy purely to extreme AGN
+          feedback requires group and cluster baryon fractions 3–6σ below X-ray and weak-lensing
+          measurements (<a href="https://doi.org/10.1093/mnras/staf1055" target="_blank" rel="noreferrer">Salcido &amp; McCarthy 2025</a>).
+        </li>
+        <li>
+          <strong>Coupling between feedback and cosmology:</strong> Co-authored the foundational
+          FLAMINGO S₈ and feedback-coupling studies (<a href="https://doi.org/10.1093/mnras/stad3107" target="_blank" rel="noreferrer">McCarthy et al. 2023</a>;
+          <a href="https://arxiv.org/abs/2403.12967" target="_blank" rel="noreferrer">Elbers et al. 2024</a>)
+          and multi-probe kSZ + lensing analyses (<a href="https://arxiv.org/abs/2410.19905" target="_blank" rel="noreferrer">McCarthy et al. 2024</a>;
+          <a href="https://arxiv.org/abs/2510.15822" target="_blank" rel="noreferrer">Bigwood et al. 2025</a>).
+        </li>
+        <li>
+          <strong>Simulation suite &amp; 2.3 PB data release:</strong> Core contributor to the
+          simulation production, calibration framework, and public data release (<a href="https://doi.org/10.1093/mnras/stad2419" target="_blank" rel="noreferrer">Schaye et al. 2023</a>;
+          <a href="https://doi.org/10.1093/mnras/stad2540" target="_blank" rel="noreferrer">Kugel et al. 2023</a>;
+          <a href="https://arxiv.org/abs/2604.24324" target="_blank" rel="noreferrer">Helly et al. 2026</a>).
+        </li>
+      </ul>
+    </article>
 
     <h2>FLAMINGO publications</h2>
-    <p>Papers from the FLAMINGO project I have contributed to, in reverse chronological order:</p>
+    <p>Refereed and submitted papers from the FLAMINGO programme (reverse chronological order):</p>
 
     <ol class="pub-list">
-      <li>
-        Helly et al. (2026) —
-        <a href="https://arxiv.org/abs/2604.24324" target="_blank" rel="noreferrer">
-          The FLAMINGO simulations data release
-        </a>
-      </li>
-      <li>
+      <li class="pub-item pub-first-author">
         <strong>Salcido et al. (2026)</strong> —
         <a href="https://arxiv.org/abs/2605.11083" target="_blank" rel="noreferrer">
           FLAMINGO: The thermal history of the Universe from tSZ effect cross-correlations and its
           dependencies on cosmology and baryon physics
         </a>
       </li>
-      <li>
+      <li class="pub-item">
+        Helly et al. (2026) —
+        <a href="https://arxiv.org/abs/2604.24324" target="_blank" rel="noreferrer">
+          The FLAMINGO simulations data release
+        </a>
+      </li>
+      <li class="pub-item">
         Costello et al. (2025) —
         <a href="https://arxiv.org/abs/2510.17980" target="_blank" rel="noreferrer">
           FLAMINGO: Tracing the co-evolution of hot gas and black holes in galaxy groups and clusters
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Bigwood et al. (2025) —
         <a href="https://arxiv.org/abs/2510.15822" target="_blank" rel="noreferrer">
           The kinetic Sunyaev–Zel'dovich effect as a benchmark for AGN feedback models: insights from DESI + ACT
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         McCarthy et al. (2024) —
         <a href="https://arxiv.org/abs/2410.19905" target="_blank" rel="noreferrer">
           FLAMINGO: combining kinetic SZ effect and galaxy–galaxy lensing measurements to gauge the impact of feedback on large-scale structure
         </a>
       </li>
-      <li>
-        <strong>Salcido &amp; McCarthy (2024)</strong> —
-        <a href="https://arxiv.org/abs/2409.05716" target="_blank" rel="noreferrer">
+      <li class="pub-item pub-first-author">
+        <strong>Salcido &amp; McCarthy (2025)</strong> —
+        <a href="https://doi.org/10.1093/mnras/staf1055" target="_blank" rel="noreferrer">
           Implications of feedback solutions to the S₈ tension for the baryon fractions of galaxy groups and clusters
+          <em>(MNRAS 541, 899)</em>
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Bigwood et al. (2024) —
-        <a href="https://arxiv.org/abs/2404.06098" target="_blank" rel="noreferrer">
+        <a href="https://doi.org/10.1093/mnras/stae2100" target="_blank" rel="noreferrer">
           Weak lensing combined with the kinetic Sunyaev–Zel'dovich effect: A study of baryonic feedback
+          <em>(MNRAS 534, 655)</em>
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Elbers et al. (2024) —
         <a href="https://arxiv.org/abs/2403.12967" target="_blank" rel="noreferrer">
           FLAMINGO: the coupling between baryonic feedback and cosmology in light of the S₈ tension
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Broxterman et al. (2023) —
         <a href="https://arxiv.org/abs/2312.08450" target="_blank" rel="noreferrer">
           FLAMINGO: Baryonic impact on weak gravitational lensing convergence peak counts
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Braspenning et al. (2023) —
         <a href="https://arxiv.org/abs/2312.08277" target="_blank" rel="noreferrer">
           The FLAMINGO Project: Galaxy clusters in comparison to X-ray observations
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Towler et al. (2023) —
         <a href="https://arxiv.org/abs/2312.05126" target="_blank" rel="noreferrer">
           Inferring the dark matter splashback radius from cluster gas and observable profiles in FLAMINGO
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Upadhye et al. (2023) —
         <a href="https://arxiv.org/abs/2308.09755" target="_blank" rel="noreferrer">
           Non-linear CMB lensing with neutrinos and baryons: FLAMINGO simulations vs. fast approximations
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Kugel et al. (2023) —
-        <a href="https://arxiv.org/abs/2306.05492" target="_blank" rel="noreferrer">
+        <a href="https://doi.org/10.1093/mnras/stad2540" target="_blank" rel="noreferrer">
           FLAMINGO: Calibrating large cosmological hydrodynamical simulations with machine learning
           <em>(MNRAS 526, 6103)</em>
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         McCarthy et al. (2023) —
-        <a href="https://arxiv.org/abs/2309.07959" target="_blank" rel="noreferrer">
+        <a href="https://doi.org/10.1093/mnras/stad3107" target="_blank" rel="noreferrer">
           FLAMINGO: revisiting the S₈ tension and the role of baryonic physics
           <em>(MNRAS 526, 5494)</em>
         </a>
       </li>
-      <li>
+      <li class="pub-item">
         Schaye et al. (2023) —
-        <a href="https://arxiv.org/abs/2306.04024" target="_blank" rel="noreferrer">
+        <a href="https://doi.org/10.1093/mnras/stad2419" target="_blank" rel="noreferrer">
           The FLAMINGO project: cosmological hydrodynamical simulations for large-scale structure and galaxy cluster surveys
           <em>(MNRAS 526, 4978)</em>
         </a>
       </li>
     </ol>
 
-    <p>
-      The full FLAMINGO project website, including image and video galleries, lightcone viewer,
-      and simulation specifications, is at
+    <p style="margin-top: 1.5rem;">
+      Full simulation specifications and interactive lightcone visualisations are hosted on the
+      official project portal at
       <a href="https://flamingo.strw.leidenuniv.nl" target="_blank" rel="noreferrer">flamingo.strw.leidenuniv.nl</a>.
     </p>
 

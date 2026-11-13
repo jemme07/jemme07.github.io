@@ -6,18 +6,16 @@ import gwsSvg from '../../assets/images/research-gws.svg';
 
 <BaseLayout
   title="Gravitational Waves from Supermassive Black-Hole Mergers"
-  description="Using the EAGLE simulations and relativistic waveform models to predict low-frequency gravitational-wave signals from merging supermassive black holes."
+  description="Coupling EAGLE cosmological hydrodynamical simulations with relativistic waveform models to forecast ESA LISA supermassive black-hole gravitational-wave signals (Salcido et al. 2016)."
 >
   <article class="prose prose-wide">
-    <p class="section-kicker">Black-hole assembly</p>
+    <p class="section-kicker">Multi-Messenger Forecasting · ESA LISA Mission</p>
     <h1>Gravitational waves from supermassive black-hole mergers</h1>
     <p class="page-intro">
-      One of the central open questions in galaxy formation is how the first massive black holes
-      formed. We observe billion-solar-mass quasars within the first billion years of cosmic time,
-      and we know that present-day galaxies host central black holes whose masses are tightly linked
-      to their stellar bulges. But electromagnetic observations alone tell us relatively little about
-      the earliest black-hole seeds. Gravitational waves offer a different route: they probe the
-      mergers directly, and therefore the assembly history of the black holes themselves.
+      Luminous quasars powered by billion-solar-mass black holes are observed within the first billion
+      years after the Big Bang, yet electromagnetic surveys cannot directly resolve the initial
+      low-mass "seed" population from which they grew. Low-frequency gravitational waves from
+      coalescing black-hole binaries probe this early assembly epoch directly.
     </p>
 
     <figure class="research-hero-figure">
@@ -34,83 +32,55 @@ import gwsSvg from '../../assets/images/research-gws.svg';
     </figure>
 
     <article class="research-section">
-      <p class="section-kicker">The question</p>
-      <h2>Can low-frequency gravitational waves reveal how supermassive black holes begin?</h2>
+      <p class="section-kicker">Forward Modelling Pipeline</p>
+      <h2>Coupling cosmological hydrodynamical merger trees with relativistic waveforms</h2>
       <p>
-        In hierarchical structure formation, galaxies grow by mergers and accretion, and their
-        central black holes are expected to grow in parallel. When two galaxies merge, their black
-        holes can eventually form a bound binary and coalesce, producing one of the loudest sources
-        of low-frequency gravitational radiation in the Universe. The scientific opportunity is not
-        just to count these events, but to ask whether their masses, redshifts, and frequencies retain
-        memory of the original seed population.
-      </p>
-      <p>
-        To study that question we used the <em>EAGLE</em> hydrodynamical simulations, which follow the
-        coupled evolution of galaxies, gas, stars, and accreting black holes in a cosmological volume.
-        We combined the simulated black-hole merger history with relativistic inspiral-merger-ringdown
-        waveform models and the sensitivity curve of a space-based detector in the eLISA/LISA class
-        to convert merger events into observable gravitational-wave signals
+        In hierarchical structure formation, dark-matter halo and galaxy mergers bring central
+        supermassive black holes into bound binaries whose coalescence radiates low-frequency
+        gravitational waves (10<sup>−4</sup>–10<sup>−1</sup> Hz). To predict the resulting event
+        distribution self-consistently, we combined cosmological black-hole merger trees from the
+        <em>EAGLE</em> hydrodynamical simulation suite with relativistic inspiral–merger–ringdown
+        waveform models (PhenomC) and evaluated signal-to-noise ratios against the space-based
+        <strong>ESA LISA</strong> interferometer sensitivity curve
         (<a href="https://doi.org/10.1093/mnras/stw2048" target="_blank" rel="noreferrer">Salcido et al. 2016, MNRAS 463, 870</a>).
       </p>
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">What the simulations predict</p>
-      <h2>Why the detectable events are dominated by near-seed mergers</h2>
+      <p class="section-kicker">Physical Mechanism &amp; Event Rates</p>
+      <h2>Why LISA detections trace the initial black-hole seed population</h2>
       <p>
-        The striking result was that the predicted event rate is not large, but it is highly
-        diagnostic. We found roughly two detectable events per year for a space-based mission,
-        with the strongest contribution coming from mergers at redshifts around z ∼ 1 to 2. More
-        importantly, the detectable population is dominated not by already enormous black holes,
-        but by binaries in which both objects remain close to the seed mass.
+        Our pipeline predicts a resolved detection rate of ~2 supermassive black-hole coalescences per
+        year for a LISA-class mission, peaking at redshifts <em>z</em> ∼ 1–2. Crucially, the detectable
+        catalog is dominated by binaries near the initial seed mass scale (~10<sup>4</sup>–10<sup>5</sup>
+        M<sub>☉</sub>).
       </p>
       <p>
-        That behaviour follows from the galaxy-formation physics in <em>EAGLE</em>. In low-mass haloes,
-        stellar-feedback-driven outflows efficiently remove gas and prevent it from building up around
-        the central black hole. As a result, many black holes remain close to their initial masses until
-        a merger brings two such seeds together. The gravitational-wave signal therefore carries a more
-        direct imprint of the seed population than one might expect from the luminous quasar population,
-        which is dominated by the much rarer systems that have already undergone rapid growth.
-      </p>
-    </article>
-
-    <article class="research-section">
-      <p class="section-kicker">Seed physics in the waveform</p>
-      <h2>A decade shift in frequency from a decade shift in seed mass</h2>
-      <p>
-        We tested this explicitly by comparing simulation models whose black-hole seed masses differ by
-        an order of magnitude. The total event rate remains similar, but the detected signals shift by
-        roughly a decade in frequency. That means the waveform distribution is sensitive not only to the
-        existence of mergers, but to the characteristic mass scale on which black holes are born.
-      </p>
-      <p>
-        We also examined whether plausible delays between galaxy merger and black-hole coalescence would
-        qualitatively change the result. In these models they do not: because the observable signals are
-        dominated by low-mass binaries in gas-rich environments, the merger-delay prescription has little
-        effect on the detected population. The main discriminator remains the seed mass itself.
+        This mass distribution is a direct consequence of stellar feedback in low-mass galaxies: in
+        haloes below ~10<sup>12</sup> M<sub>☉</sub>, supernova-driven outflows expel cold gas from
+        galactic nuclei, starving central black holes and suppressing gas accretion until galaxy
+        mergers bring two unaccreted seeds together. While electromagnetic quasar surveys select only
+        the rare, massive systems that have already crossed into rapid accretion, LISA's
+        gravitational-wave detections sample the underlying near-seed binary population.
       </p>
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">Why it matters</p>
-      <h2>Linking galaxy formation to multi-messenger black-hole astrophysics</h2>
+      <p class="section-kicker">Parameter Sensitivity</p>
+      <h2>Order-of-magnitude frequency discrimination of black-hole seeding models</h2>
       <p>
-        This is what makes the problem interesting. Gravitational-wave detections in the LISA band are
-        not just another observable layered onto galaxy evolution; they probe a stage of black-hole
-        assembly that is otherwise extremely difficult to access. In this picture, the waveform does not
-        merely announce that a merger happened. It encodes how efficiently small galaxies retain gas,
-        how black holes grow before becoming quasars, and what kind of seeds the early Universe produced.
+        By running simulation variants with black-hole seed masses differing by an order of magnitude
+        (10<sup>4</sup> vs. 10<sup>5</sup> M<sub>☉</sub> <em>h</em><sup>−1</sup>) and varying subgrid
+        dynamical-friction merger delays, we demonstrated that while the integrated event rate changes
+        modestly, the peak frequency distribution of detected waveforms shifts by a full decade. This
+        sensitivity is robust to plausible coalescence delay prescriptions in gas-rich hosts,
+        establishing LISA waveform catalogues as a direct observational discriminator between
+        competing physical black-hole seeding mechanisms (such as Population III stellar remnants vs.
+        direct-collapse black holes).
       </p>
       <p>
-        More broadly, this work sits at the boundary between cosmological simulation, black-hole physics,
-        and gravitational-wave astronomy. It shows how galaxy-formation models can be pushed beyond
-        traditional observables like stellar masses and luminosity functions into genuinely multi-messenger
-        predictions, and why future low-frequency detectors should be thought of as probes of black-hole
-        origin as much as probes of strong-field gravity.
-      </p>
-      <p>
-        <strong>Video feature:</strong> Durham University produced a documentary explainer on this research
-        and its implications for LISA:
+        <strong>Documentary feature:</strong> Durham University produced a research documentary on
+        these LISA predictions:
         <a href="https://www.youtube.com/watch?v=1byJUJMy9cQ" target="_blank" rel="noreferrer">
           <em>Searching for the seeds of supermassive black holes</em> on YouTube ↗
         </a>.

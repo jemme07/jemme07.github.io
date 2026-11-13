@@ -12,17 +12,18 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
   <p class="section-kicker">Scientific Research &amp; Methodology</p>
   <h1>Computational cosmology, surrogate modelling &amp; statistical inference</h1>
   <p class="page-intro">
-    My scientific research addresses a fundamental inverse problem: how to infer the physical laws
-    and parameters governing the Universe from noisy, high-dimensional survey observations when
-    forward multi-physics simulations cost millions of CPU hours per evaluation.
+    My scientific research addresses a fundamental inverse problem: inferring physical parameters and
+    governing laws from noisy, high-dimensional survey observations when forward multi-physics
+    simulations cost millions of CPU hours per evaluation.
   </p>
   <p class="page-intro">
-    Solving this requires combining <strong>petabyte-scale C++ and Python hydrodynamical
-    simulations</strong> (as a core developer of the flagship <a href="/research/flamingo">FLAMINGO</a>
-    suite and principal architect of <a href="/research/spk">ANTILLES</a>) with <strong>sample-efficient
-    surrogate models</strong> — including Gaussian process emulators, principal-component basis models,
-    and differentiable probabilistic pipelines in JAX — that accelerate forward predictions by orders
-    of magnitude for MCMC and Bayesian parameter estimation.
+    To make rigorous statistical inference tractable at this scale, I combine <strong>petabyte-scale
+    C++ and Python hydrodynamical simulations</strong> (as a core developer of the flagship
+    <a href="/research/flamingo">FLAMINGO</a> suite and principal architect of
+    <a href="/research/spk">ANTILLES</a>) with <strong>sample-efficient surrogate models</strong> —
+    including Gaussian process emulators, principal-component basis models, and differentiable
+    probabilistic pipelines in JAX — that accelerate forward predictions by orders of magnitude for
+    MCMC parameter estimation.
   </p>
 
   <section class="section-index" aria-label="Research topic index">
@@ -55,13 +56,12 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
         >).
       </p>
       <p>
-        Crucially, we showed that stronger AGN feedback <em>boosts</em> the large-scale two-halo tSZ
-        signal at higher redshifts by ejecting hot gas into halo outskirts — the exact opposite of its
-        suppression effect on weak-lensing cosmic shear. At low redshift (<em>z</em> ≤ 0.3), the signal
-        is insensitive to feedback (&lt;4% spread across all feedback models), providing a clean anchor
-        for S₈, while higher-redshift slices break the degeneracy between cosmology and baryon physics.
-        We compressed this behaviour into a ~2%-accurate analytical emulator for survey inference
-        pipelines.
+        Crucially, stronger AGN feedback <em>amplifies</em> the large-scale two-halo tSZ signal at
+        higher redshifts by ejecting hot gas into halo outskirts — opposing its suppression effect on
+        weak-lensing cosmic shear. At low redshift (<em>z</em> ≤ 0.3), the signal is insensitive to
+        feedback (&lt;4% spread across all feedback models), providing a clean anchor for S₈, while
+        higher-redshift slices break the degeneracy between cosmology and baryon physics. We compressed
+        this joint dependence into a ~2%-accurate analytical emulator for survey inference pipelines.
       </p>
       <p><a href="/research/tsz">Full tSZ tomographic analysis &amp; MCMC constraints →</a></p>
     </article>
@@ -73,15 +73,15 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
         I am a core developer of the <strong>FLAMINGO</strong> project — <em>Full-hydro Large-scale
         structure simulations with All-sky Mapping for the Interpretation of Next Generation
         Observations</em> — one of the largest cosmological hydrodynamical simulation suites ever
-        executed globally (<a
+        executed (<a
           href="https://doi.org/10.1093/mnras/stad2419"
           target="_blank"
           rel="noreferrer">Schaye et al. 2023</a
         >). Run by the Virgo Consortium, FLAMINGO's flagship volume follows <strong>300 billion
-        particles</strong> in a 2.8 Gpc box. Rather than calibrating subgrid galaxy-formation physics
-        by hand, we trained Gaussian process emulators on Latin hypercubes of simulations and used
-        MCMC sampling to fit observed galaxy stellar mass functions and cluster gas fractions while
-        jointly marginalising over observational systematics (<a
+        particles</strong> in a 2.8 Gpc box. Subgrid galaxy-formation parameters were calibrated
+        systematically by training Gaussian process emulators on Latin hypercubes of simulations and
+        using MCMC sampling to fit observed galaxy stellar mass functions and cluster gas fractions
+        while jointly marginalising over observational biases (<a
           href="https://doi.org/10.1093/mnras/stad2540"
           target="_blank"
           rel="noreferrer">Kugel et al. 2023</a
@@ -142,11 +142,11 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
       <p>
         Baryonic feedback suppresses the non-linear matter power spectrum by up to 30% on scales
         <em>k</em> &gt; 0.1 <em>h</em> Mpc<sup>−1</sup>, dominating the systematic error budget of
-        Stage-III and Stage-IV weak-lensing surveys. To solve this without discarding small-scale data,
-        I designed and ran the <strong>ANTILLES</strong> suite (400 hydrodynamical simulations spanning
-        a wide feedback design space) and built <strong>SP(k)</strong> — a physically anchored surrogate
-        model that predicts power-spectrum suppression as a function of scale, redshift, and the
-        observable baryon fraction of group-mass haloes (<a
+        Stage-III and Stage-IV weak-lensing surveys. To model this suppression without discarding
+        small-scale data, I designed and ran the <strong>ANTILLES</strong> suite (400 hydrodynamical
+        simulations spanning a broad feedback design space) and built <strong>SP(k)</strong> — a
+        physically anchored surrogate model that predicts power-spectrum suppression as a function of
+        scale, redshift, and the observable baryon fraction of group-mass haloes (<a
           href="https://doi.org/10.1093/mnras/stad1474"
           target="_blank"
           rel="noreferrer">Salcido et al. 2023, MNRAS 523, 2247</a
@@ -179,7 +179,7 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
           href="https://arxiv.org/abs/2602.21863"
           target="_blank"
           rel="noreferrer">Robertson et al. 2026</a
-        >). Alongside SP(k), I have co-developed <strong>GODMAX</strong> (<a
+        >). Alongside SP(k), I co-developed <strong>GODMAX</strong> (<a
           href="https://arxiv.org/abs/2401.18072"
           target="_blank"
           rel="noreferrer">Pandey, Salcido et al. 2024</a
@@ -195,12 +195,10 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
     </article>
 
     <article id="accessible-research" class="research-section">
-      <p class="section-kicker">Closed-Form Dynamical Modelling</p>
+      <p class="section-kicker">Reduced-Order Dynamical Modelling</p>
       <h2>The Universe on a Piece of Paper</h2>
       <p>
-        While petabyte-scale simulations capture full multi-physics complexity, they can obscure which
-        physical mechanism drives which macroscopic observable. In <em>"The Universe on a Piece of
-        Paper"</em> (<a
+        In <em>"The Universe on a Piece of Paper"</em> (<a
           href="https://doi.org/10.1093/mnras/stz3156"
           target="_blank"
           rel="noreferrer">Salcido, Bower &amp; Theuns 2020, MNRAS 491, 5083</a
@@ -209,11 +207,11 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
         efficiency regulated by stellar outflows at low mass and black-hole heating at high mass.
       </p>
       <p>
-        From a handful of physically interpretable parameters, the model simultaneously predicts the
-        stellar-to-halo mass relation, the galaxy stellar mass function (explaining the Schechter
-        exponential cut-off via the onset of AGN feedback), specific star-formation rates, and the
-        cosmic star-formation history. The live browser implementation runs the coupled 5-panel
-        numerical solver client-side in real time.
+        From a compact set of physically interpretable parameters, the system simultaneously predicts
+        the stellar-to-halo mass relation, the galaxy stellar mass function (demonstrating how the
+        Schechter exponential cut-off emerges from AGN feedback onset), specific star-formation rates,
+        and the cosmic star-formation history. The live browser implementation executes the coupled
+        5-panel numerical solver client-side in real time.
       </p>
       <p>
         <a href="/research/analytic-model"
@@ -227,7 +225,7 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
       <h2>Gravitational waves from supermassive black-hole mergers</h2>
       <p>
         How the first supermassive black holes assembled within the first billion years after the Big
-        Bang remains unconstrained by electromagnetic observations alone. In my doctoral work (<a
+        Bang remains poorly constrained by electromagnetic observations alone. In my doctoral work (<a
           href="https://doi.org/10.1093/mnras/stw2048"
           target="_blank"
           rel="noreferrer">Salcido et al. 2016, MNRAS 463, 870</a
@@ -263,9 +261,8 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
         The observed cosmological constant (&Lambda;) is ~120 orders of magnitude smaller than naive
         quantum field theory expectations, prompting anthropic arguments that a much larger &Lambda;
         would accelerate cosmic expansion too rapidly for galaxies and observers to form. To test this
-        quantitatively beyond simple linear approximations, we ran a suite of <em>EAGLE</em>
-        hydrodynamical simulations varying &Lambda; from zero up to 300× its observed value while
-        holding primordial perturbations fixed (<a
+        quantitatively, we ran a suite of <em>EAGLE</em> hydrodynamical simulations varying &Lambda;
+        from zero up to 300× its observed value while holding primordial perturbations fixed (<a
           href="https://doi.org/10.1093/mnras/sty879"
           target="_blank"
           rel="noreferrer">Salcido et al. 2018, MNRAS 477, 3744</a
@@ -277,12 +274,12 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
         >).
       </p>
       <p>
-        The simulations revealed that cosmic star formation is remarkably insensitive to dark energy:
-        because the cosmic star-formation rate peaks at <em>t</em> ≈ 3.5 Gyr — well before dark energy
-        dominates the expansion rate — increasing &Lambda; tenfold reduces total stellar mass by only
-        ~15%. Late-time star formation is throttled primarily by internal AGN feedback rather than
-        cosmological acceleration, implying that under standard mass-weighted multiverse measures,
-        astrophysics alone does not sharply select our observed value of &Lambda;.
+        The simulations demonstrated that cosmic star formation is remarkably insensitive to dark
+        energy: because the cosmic star-formation rate peaks at <em>t</em> ≈ 3.5 Gyr — well before dark
+        energy dominates the expansion rate — increasing &Lambda; tenfold reduces total stellar mass by
+        only ~15%. Late-time star formation is throttled primarily by internal AGN feedback, showing
+        that under standard mass-weighted multiverse measures, astrophysics alone does not sharply
+        select our observed value of &Lambda;.
       </p>
       <p>
         In <a
@@ -364,15 +361,15 @@ import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
         <span class="simulator-badge">Immersive Media &amp; Visualisation</span>
         <h3>VR, Fulldome Planetarium Shows &amp; Production Collaborations</h3>
         <p>
-          Beyond research diagnostics, I build ray-tracing, volumetric projection, and virtual-reality
-          (VR) pipelines that turn supercomputer simulations into immersive 3D environments — including
-          VR cosmic-web tours exhibited at the <strong>Royal Society Summer Science Exhibition</strong>
-          and the <strong>London Science Museum</strong>.
+          Alongside research diagnostics, I build ray-tracing, volumetric projection, and
+          virtual-reality (VR) pipelines that turn supercomputer simulations into immersive 3D
+          environments — including VR cosmic-web tours exhibited at the <strong>Royal Society Summer
+          Science Exhibition</strong> and the <strong>London Science Museum</strong>.
         </p>
         <p>
-          <strong>Open for collaborations:</strong> I partner with planetariums, museums, science
-          centres, documentary producers, and VFX teams on custom simulation visualisations and
-          fulldome shows. <a href={`mailto:${siteMeta.email}`}>Get in touch via email →</a>
+          <strong>Collaborations:</strong> I partner with planetariums, museums, science centres,
+          documentary producers, and VFX studios on custom simulation visualisations and fulldome
+          shows. <a href={`mailto:${siteMeta.email}`}>Get in touch via email →</a>
         </p>
       </div>
     </article>
