@@ -13,6 +13,80 @@ import flamingoImg from "../../assets/images/research-flamingo.png";
 import ytEagleImg from "../../assets/images/yt-eagle-tom-scott.jpg";
 import ytBlackHolesImg from "../../assets/images/yt-black-holes-seeds.jpg";
 import ytMultiverseImg from "../../assets/images/yt-multiverse-life.jpg";
+import charDarkMatterImg from "../../assets/images/char-dark-matter.png";
+import charDustImg from "../../assets/images/char-dust.png";
+import charYoungStarImg from "../../assets/images/char-young-star.png";
+import charOldStarImg from "../../assets/images/char-old-star.png";
+import charBlackHoleImg from "../../assets/images/char-black-hole.png";
+
+interface GalaxyCharacter {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+  summary: string;
+  fact: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const galaxyCharacters: GalaxyCharacter[] = [
+  {
+    id: "dark-matter",
+    name: "Dark Matter",
+    role: "Invisible Mass",
+    quote: "Psst! I'm dark matter. I'm hiding, so don't tell anybody.",
+    summary:
+      "Normal matter makes up stars, planets, and us, yet most of the mass in the Universe is an invisible component we only detect through its gravity.",
+    fact: "Dark matter haloes provide the extra gravity needed to pull normal gas together so galaxies can form.",
+    image: charDarkMatterImg,
+    alt: "Galaxy Makers Dark Matter character illustration",
+  },
+  {
+    id: "gas-dust",
+    name: "Gas & Dust",
+    role: "Star-Formation Fuel",
+    quote: "Hello! I'm a dust particle, the raw material for new stars.",
+    summary:
+      "Stars begin when cold, dense clouds of gas and dust collapse under their own gravity.",
+    fact: "Without enough cool gas and dust, a galaxy cannot ignite new generations of stars or build planets.",
+    image: charDustImg,
+    alt: "Galaxy Makers Gas and Dust character illustration",
+  },
+  {
+    id: "young-stars",
+    name: "Young Blue Stars",
+    role: "Fast & Luminous",
+    quote: "I'm a blue star: young, hot, and very bright!",
+    summary:
+      "Massive blue stars are extremely hot and burn through their nuclear fuel rapidly, lighting up active star-forming spiral arms.",
+    fact: "Because they burn so fast, massive blue stars live short lives and end in dramatic supernova explosions.",
+    image: charYoungStarImg,
+    alt: "Galaxy Makers Young Blue Star character on a skateboard",
+  },
+  {
+    id: "old-stars",
+    name: "Old Red Stars",
+    role: "Long-Lived",
+    quote: "Hi there! I'm a red star. Pull up a chair, I'll be here for a while.",
+    summary:
+      "A star's colour reveals its surface temperature: cooler red stars glow softly and sip their fuel slowly.",
+    fact: "Low-mass red stars burn so steadily that they can outlive the current age of the Universe many times over.",
+    image: charOldStarImg,
+    alt: "Galaxy Makers Old Red Star character with a beard and walking cane",
+  },
+  {
+    id: "black-holes",
+    name: "Black Holes",
+    role: "Galactic Engine",
+    quote: "Hey! I'm the cool kid around here. I'm a supermassive black hole.",
+    summary:
+      "Almost every massive galaxy hosts a supermassive black hole at its centre; when gas and dust spiral inward, the surrounding disc heats up and shines fiercely.",
+    fact: "Sagittarius A*, the supermassive black hole at the centre of the Milky Way, has a mass of roughly 4.1 million Suns.",
+    image: charBlackHoleImg,
+    alt: "Galaxy Makers Supermassive Black Hole character wearing sunglasses",
+  },
+];
 
 const exhibitionVenues = [
   {
@@ -227,6 +301,80 @@ const featuredVideos: FeaturedVideo[] = [
         </div>
       </div>
 
+      <div class="galaxy-characters-card" data-galaxy-characters>
+        <span class="simulator-badge">Exhibition Pedagogy · Ages 7–14</span>
+        <h3>The five building blocks of a galaxy</h3>
+        <p class="galaxy-characters-intro">
+          I designed these five character guides for the Royal Society Summer Science Exhibition
+          (and later school workshops) to introduce younger visitors to the physical ingredients of
+          a galaxy before they ran the Universe Creator console. Select a character to see how each
+          concept is explained:
+        </p>
+
+        <div class="galaxy-char-tabs" role="tablist" aria-label="Galaxy building blocks">
+          {
+            galaxyCharacters.map((char, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${char.id}`}
+                aria-controls={`panel-${char.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                class={`galaxy-char-tab${idx === 0 ? " is-active" : ""}`}
+                data-char-tab={char.id}
+              >
+                <Image
+                  src={char.image}
+                  alt=""
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  class={`galaxy-char-tab-img${char.id.endsWith("stars") ? " is-star" : ""}`}
+                />
+                <span class="galaxy-char-tab-label">{char.name}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        {
+          galaxyCharacters.map((char, idx) => (
+            <div
+              role="tabpanel"
+              id={`panel-${char.id}`}
+              aria-labelledby={`tab-${char.id}`}
+              class="galaxy-char-panel"
+              data-char-panel={char.id}
+              hidden={idx !== 0}
+            >
+              <div class="galaxy-char-stage">
+                <div class="galaxy-char-portrait">
+                  <Image
+                    src={char.image}
+                    alt={char.alt}
+                    width={360}
+                    height={360}
+                    loading="lazy"
+                    class={`galaxy-char-portrait-img${char.id.endsWith("stars") ? " is-star" : ""}`}
+                  />
+                </div>
+                <div class="galaxy-char-details">
+                  <div class="galaxy-char-header">
+                    <h4>{char.name}</h4>
+                    <span class="galaxy-char-role">{char.role}</span>
+                  </div>
+                  <blockquote class="galaxy-char-quote">“{char.quote}”</blockquote>
+                  <p class="galaxy-char-summary">{char.summary}</p>
+                  <p class="galaxy-char-fact">
+                    <strong>Did you know?</strong> {char.fact}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
       <div class="simulator-callout-card">
         <span class="simulator-badge">Interactive Web Simulators</span>
         <h3>Run the semi-analytic galaxy formation models in your browser</h3>
@@ -426,3 +574,31 @@ const featuredVideos: FeaturedVideo[] = [
     </article>
   </article>
 </BaseLayout>
+
+<script is:inline>
+  const initGalaxyCharacters = () => {
+    document.querySelectorAll('[data-galaxy-characters]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+      const tabs = root.querySelectorAll('[data-char-tab]');
+      const panels = root.querySelectorAll('[data-char-panel]');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('data-char-tab');
+          tabs.forEach((t) => {
+            const active = t.getAttribute('data-char-tab') === targetId;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          panels.forEach((panel) => {
+            panel.hidden = panel.getAttribute('data-char-panel') !== targetId;
+          });
+        });
+      });
+    });
+  };
+
+  initGalaxyCharacters();
+  document.addEventListener('astro:page-load', initGalaxyCharacters);
+</script>
