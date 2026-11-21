@@ -1723,12 +1723,14 @@ button:focus-visible {
   margin: 1.5rem 0 2rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
 }
 
 .research-hero-figure img {
-  width: 100%;
-  max-width: 48rem;
+  width: auto;
+  max-width: min(100%, 42rem);
+  max-height: 28rem;
   height: auto;
   display: block;
   border-radius: var(--radius);
@@ -1742,7 +1744,8 @@ button:focus-visible {
   font-size: 0.8rem;
   line-height: 1.45;
   color: var(--muted);
-  max-width: 48rem;
+  max-width: 42rem;
+  text-align: center;
 }
 
 .paper-figures-grid {
