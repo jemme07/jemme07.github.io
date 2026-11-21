@@ -1041,12 +1041,39 @@ button:focus-visible {
 
 /* ─── Cards & Grids ─────────────────────────────────────────────────────── */
 
-.cards,
-.entry-list {
+.cards {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   margin: 1rem 0 1.5rem;
+}
+
+.entry-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 1rem 0 1.5rem;
+}
+
+.entry-list .entry-card {
+  grid-column: span 2;
+}
+
+.entry-list .entry-card:nth-child(4),
+.entry-list .entry-card:nth-child(5) {
+  grid-column: span 3;
+}
+
+@media (max-width: 720px) {
+  .entry-list {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-list .entry-card,
+  .entry-list .entry-card:nth-child(4),
+  .entry-list .entry-card:nth-child(5) {
+    grid-column: auto;
+  }
 }
 
 .card,
