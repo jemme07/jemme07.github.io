@@ -301,11 +301,11 @@ function buildBibtex(p: Paper): string {
   <p class="section-kicker">Peer-Reviewed Record</p>
   <h1>Publications</h1>
   <p class="page-intro">
-    <strong>30+ peer-reviewed and submitted papers</strong> with <strong>2,700+ citations</strong>
+    <strong>30+ peer-reviewed and submitted papers</strong> with <strong>2,700+ citations</strong>{' '}
     spanning surrogate modelling (Gaussian processes and JAX neural emulators), Bayesian parameter
     estimation, petabyte-scale hydrodynamical simulations, and gravitational-wave forecasting.
-    Complete citation metrics are available on
-    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and
+    Complete citation metrics are available on{' '}
+    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and{' '}
     <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS / SciX</a>.
   </p>
 
@@ -372,7 +372,7 @@ function buildBibtex(p: Paper): string {
               {p.isFirstAuthor && <span class="pub-badge pub-badge-first">First Author</span>}
               <a class="pub-badge" href={`https://arxiv.org/abs/${p.arxiv}`} target="_blank" rel="noreferrer">
                 arXiv:{p.arxiv}
-              </a>
+              </a>{' '}
               {p.doi && (
                 <a class="pub-badge" href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer">
                   DOI
