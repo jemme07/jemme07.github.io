@@ -5,11 +5,12 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 import creatorImg from "../../assets/images/galaxy-makers-universe-creator.jpg";
-import mediaMultiverseImg from "../../assets/images/media-multiverse.png";
-import mediaMultiverseGasImg from "../../assets/images/media-multiverse-gas.png";
-import habitabilityImg from "../../assets/images/research-habitability.png";
-import habitabilityRadiusImg from "../../assets/images/research-habitability-radius.png";
-import flamingoImg from "../../assets/images/research-flamingo.png";
+import mediaForbesMultiverseImg from "../../assets/images/media-forbes-multiverse.jpg";
+import mediaHabitableCosmosImg from "../../assets/images/media-habitable-cosmos.png";
+import mediaNbcMultiverseImg from "../../assets/images/media-nbc-multiverse.jpg";
+import mediaAstronomyFlamingoImg from "../../assets/images/media-astronomy-flamingo.png";
+import artemisGalaxyImg from "../../assets/images/artemis-galaxy-z0.png";
+import mediaConvMultiverseImg from "../../assets/images/media-conv-multiverse.png";
 import ytEagleImg from "../../assets/images/yt-eagle-tom-scott.jpg";
 import ytBlackHolesImg from "../../assets/images/yt-black-holes-seeds.jpg";
 import ytMultiverseImg from "../../assets/images/yt-multiverse-life.jpg";
@@ -123,6 +124,7 @@ interface MediaStory {
   description: string;
   url: string;
   image: ImageMetadata;
+  objectPosition?: string;
 }
 
 const mediaStories: MediaStory[] = [
@@ -134,7 +136,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Feature on our EAGLE cosmological constant simulations (Salcido et al. 2018), examining why simulated universes with up to 300× our observed dark energy density still form galaxies and stars.",
     url: "https://www.forbes.com/sites/startswithabang/2018/05/16/aliens-in-the-multiverse-heres-why-dark-energy-doesnt-tell-you-anything/",
-    image: mediaMultiverseGasImg,
+    image: mediaForbesMultiverseImg,
   },
   {
     outlet: "The Conversation",
@@ -144,7 +146,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Co-authored public explainer on how hydrodynamical simulations map galactic habitable zones by balancing stellar metal enrichment against astrophysical sterilisation hazards.",
     url: "https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608",
-    image: habitabilityImg,
+    image: mediaHabitableCosmosImg,
   },
   {
     outlet: "NBC News",
@@ -154,7 +156,7 @@ const mediaStories: MediaStory[] = [
     description:
       "NBC MACH coverage of our EAGLE parameter-variation study demonstrating the weak sensitivity of cosmic star formation to the cosmological constant.",
     url: "http://www.nbcnews.com/mach/science/could-alien-life-exist-parallel-universes-ncna876896",
-    image: mediaMultiverseImg,
+    image: mediaNbcMultiverseImg,
   },
   {
     outlet: "Astronomy Magazine",
@@ -163,7 +165,8 @@ const mediaStories: MediaStory[] = [
     description:
       "Coverage of the FLAMINGO simulation project, detailing how 300-billion-particle hydrodynamical calculations calibrate baryonic effects for Stage-IV cosmological surveys.",
     url: "https://www.astronomy.com/science/watch-the-universe-evolve-in-the-deepest-simulation-ever/",
-    image: flamingoImg,
+    image: mediaAstronomyFlamingoImg,
+    objectPosition: "center bottom",
   },
   {
     outlet: "SciTechDaily",
@@ -173,7 +176,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Coverage of our MNRAS study quantifying five astrophysical radiation and dynamical hazards across galaxy populations to identify where long-term planetary habitability peaks.",
     url: "https://scitechdaily.com/scientists-simulated-the-universe-and-discovered-the-milky-way-may-be-one-of-the-best-places-for-life/",
-    image: habitabilityRadiusImg,
+    image: artemisGalaxyImg,
   },
   {
     outlet: "The Conversation",
@@ -183,7 +186,7 @@ const mediaStories: MediaStory[] = [
     description:
       "Public synthesis of our two EAGLE cosmological constant papers testing anthropic selection models of dark energy against full hydrodynamical galaxy formation.",
     url: "https://theconversation.com/we-discovered-that-life-may-be-billions-of-times-more-common-in-the-multiverse-96565",
-    image: mediaMultiverseGasImg,
+    image: mediaConvMultiverseImg,
   },
 ];
 
@@ -447,6 +450,7 @@ const featuredVideos: FeaturedVideo[] = [
                 src={story.image}
                 alt={story.title}
                 loading="lazy"
+                style={story.objectPosition ? `object-position: ${story.objectPosition};` : undefined}
               />
               <div class="media-card-body">
                 <div class="media-card-header">
