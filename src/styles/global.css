@@ -438,11 +438,6 @@ body {
   width: 100%;
 }
 
-/* Allow wide interactive dashboards when needed */
-.content-container:has(.plotly-embed-shell) {
-  max-width: 72rem;
-}
-
 h1,
 h2,
 h3,
@@ -477,7 +472,6 @@ h3 {
 p,
 li {
   color: var(--text);
-  max-width: 74ch;
 }
 
 a {
@@ -497,7 +491,6 @@ button:focus-visible {
 }
 
 .page-intro {
-  max-width: 70ch;
   color: var(--muted);
   font-size: 1.06rem;
   line-height: 1.65;
@@ -594,7 +587,6 @@ button:focus-visible {
   font-size: clamp(1.95rem, 3.8vw, 2.85rem);
   line-height: 1.12;
   letter-spacing: -0.028em;
-  max-width: 24ch;
 }
 
 .home-intro-text {
@@ -605,7 +597,6 @@ button:focus-visible {
 
 .home-intro-text p {
   margin: 0;
-  max-width: 68ch;
   color: color-mix(in srgb, var(--text) 90%, var(--muted));
   font-size: 1.04rem;
   line-height: 1.68;
@@ -841,7 +832,6 @@ button:focus-visible {
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--text);
-  max-width: 72ch;
 }
 
 .timeline-bullets {
@@ -904,7 +894,6 @@ button:focus-visible {
 .home-section-heading p {
   margin: 0.1rem 0 0;
   color: var(--muted);
-  max-width: 68ch;
 }
 
 .home-pillar {
@@ -1744,7 +1733,7 @@ button:focus-visible {
   font-size: 0.8rem;
   line-height: 1.45;
   color: var(--muted);
-  max-width: 42rem;
+  max-width: 34rem;
   text-align: center;
 }
 
