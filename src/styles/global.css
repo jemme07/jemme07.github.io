@@ -1733,8 +1733,8 @@ button:focus-visible {
   font-size: 0.8rem;
   line-height: 1.45;
   color: var(--muted);
-  max-width: 34rem;
-  text-align: center;
+  width: 100%;
+  text-align: left;
 }
 
 .paper-figures-grid {
