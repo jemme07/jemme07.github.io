@@ -712,6 +712,7 @@ button:focus-visible {
 }
 
 .skill-card {
+  min-width: 0;
   padding: 1.05rem 1.15rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -744,6 +745,7 @@ button:focus-visible {
 
 .tech-pill {
   display: inline-block;
+  max-width: 100%;
   padding: 0.2rem 0.56rem;
   border-radius: 0.35rem;
   background: var(--bg-subtle);
@@ -753,7 +755,8 @@ button:focus-visible {
   font-size: 0.74rem;
   font-weight: 500;
   line-height: 1.35;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* ─── Experience Timeline (Astro-Sphere / Codefolio style) ──────────────── */
