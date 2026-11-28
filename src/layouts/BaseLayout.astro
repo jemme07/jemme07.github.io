@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { title, description = siteMeta.description } = Astro.props;
-const pageTitle = title === 'Home' ? `${siteMeta.name} — ${siteMeta.rolePrimary}` : `${title} | ${siteMeta.name}`;
+const pageTitle = title === 'Home' ? `${siteMeta.name} | ${siteMeta.rolePrimary}` : `${title} | ${siteMeta.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const socialImageUrl = new URL(siteMeta.socialImage, Astro.site ?? Astro.url);
 

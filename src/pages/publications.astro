@@ -191,7 +191,7 @@ const papers: Paper[] = [
   {
     authors: 'Salcido, J., McCarthy, I. G., Kwan, J., Upadhye, A. & Font, A. S.',
     year: 2023,
-    title: 'SP(k) — A hydrodynamical simulation-based model for the impact of baryon physics on the non-linear matter power spectrum',
+    title: 'SP(k): A hydrodynamical simulation-based model for the impact of baryon physics on the non-linear matter power spectrum',
     journal: 'MNRAS 523, 2247',
     arxiv: '2305.09710',
     doi: '10.1093/mnras/stad1474',
@@ -258,7 +258,7 @@ const papers: Paper[] = [
   {
     authors: 'Salcido, J., Bower, R. G., Theuns, T., McAlpine, S., Schaller, M., Crain, R. A., Schaye, J. & Regan, J.',
     year: 2016,
-    title: 'Music from the heavens — Gravitational waves from supermassive black hole mergers in the EAGLE simulations',
+    title: 'Music from the heavens: Gravitational waves from supermassive black hole mergers in the EAGLE simulations',
     journal: 'MNRAS 463, 870',
     arxiv: '1601.06156',
     doi: '10.1093/mnras/stw2048',
@@ -296,7 +296,7 @@ function buildBibtex(p: Paper): string {
 
 <BaseLayout
   title="Publications"
-  description="Full publication list of Dr Jaime Salcido — computational astrophysics, cosmological simulations, Gaussian process emulators, and machine learning for large-scale structure."
+  description="Full publication list of Dr Jaime Salcido: computational astrophysics, cosmological simulations, Gaussian process emulators, and machine learning for large-scale structure."
 >
   <p class="section-kicker">Peer-Reviewed Record</p>
   <h1>Publications</h1>
@@ -361,7 +361,7 @@ function buildBibtex(p: Paper): string {
           >
             <div class="pub-meta">
               <span class="pub-authors">{p.authors}</span>
-              {p.journal && <span class="pub-journal"> — {p.journal}</span>}
+              {p.journal && <span class="pub-journal"> · {p.journal}</span>}
             </div>
             <div class="pub-title">
               <a href={`https://arxiv.org/abs/${p.arxiv}`} target="_blank" rel="noreferrer">

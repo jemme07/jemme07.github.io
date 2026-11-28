@@ -8,7 +8,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
 ---
 
 <BaseLayout
-  title="SP(k) — Baryonic Power Spectrum Emulator"
+  title="SP(k): Baryonic Power Spectrum Emulator"
   description="ANTILLES and SP(k): a 400-simulation hydrodynamical suite and surrogate emulator for baryonic suppression of the non-linear matter power spectrum, integrated into CAMB, CosmoSIS, and CCL."
 >
   <article class="prose prose-wide">
@@ -18,8 +18,8 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
       <strong>SP(k)</strong> is a simulation-calibrated surrogate model predicting the suppression of
       the non-linear matter power spectrum caused by baryonic feedback. Built on the 400-simulation{' '}
       <strong>ANTILLES</strong> hydrodynamical suite, it parameterises baryonic back-reaction directly
-      in terms of an observable physical quantity — the baryon fraction of group- and cluster-mass
-      haloes — enabling joint astrophysical and cosmological inference in weak-lensing and CMB pipelines.
+      in terms of an observable physical quantity (the baryon fraction of group- and cluster-mass
+      haloes), enabling joint astrophysical and cosmological inference in weak-lensing and CMB pipelines.
     </p>
 
     <figure class="research-hero-figure">
@@ -68,7 +68,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
       </p>
       <p>
         To map this relationship across a wide space of subgrid physics and hydrodynamical solvers, I
-        designed and executed the <strong>ANTILLES</strong> suite — 400 cosmological hydrodynamical
+        designed and executed the <strong>ANTILLES</strong> suite: 400 cosmological hydrodynamical
         simulations spanning systematic variations in supermassive black-hole and stellar feedback,
         coupled with both smoothed-particle hydrodynamics (Anarchy-SPH) and gizmo meshless finite-mass
         (MFM) schemes. From this training ensemble, we constructed <strong>SP(k)</strong> to predict the
@@ -154,8 +154,8 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
       <p class="section-kicker">Model Inversion &amp; the S₈ Tension</p>
       <h2>Testing feedback solutions to the S₈ discrepancy</h2>
       <p>
-        By inverting the SP(k) mapping — solving for the halo baryon fractions required to produce a
-        given level of small-scale power suppression — we tested whether unmodelled AGN feedback alone
+        By inverting the SP(k) mapping (solving for the halo baryon fractions required to produce a
+        given level of small-scale power suppression), we tested whether unmodelled AGN feedback alone
         can reconcile Planck CMB cosmology with low-redshift cosmic shear measurements. We showed that
         attributing the entire S₈ tension to baryonic feedback requires group-scale baryon fractions
         3–6σ lower than measured by X-ray and weak-lensing observations, demonstrating that baryonic
@@ -169,7 +169,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
       <h2>Calibrating feedback models with DESI + ACT kinetic SZ</h2>
       <p>
         Combining the ANTILLES suite with FLAMINGO, BAHAMAS, SIMBA, and FABLE, we established the first
-        systematic cross-simulation benchmark of the kinetic Sunyaev–Zel'dovich (kSZ) effect — showing
+        systematic cross-simulation benchmark of the kinetic Sunyaev–Zel'dovich (kSZ) effect, showing
         that kSZ radial profiles tightly predict matter power-spectrum suppression down to lower halo
         masses than X-ray or tSZ measurements probe. Confronting these predictions with DESI Year 1 +
         ACT data rules out weak-feedback models at &gt;3σ while favouring stronger ejective feedback
@@ -184,32 +184,32 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
     </p>
     <ul>
       <li>
-        <strong><a href="https://camb.readthedocs.io/en/latest/spk.html" target="_blank" rel="noreferrer">CAMB (Code for Anisotropies in the Microwave Background)</a></strong>{' '}
-        — officially integrated non-linear baryonic feedback model in CAMB
+        <strong><a href="https://camb.readthedocs.io/en/latest/spk.html" target="_blank" rel="noreferrer">CAMB (Code for Anisotropies in the Microwave Background)</a></strong>:
+        officially integrated non-linear baryonic feedback model in CAMB
         (<a href="https://doi.org/10.1088/1475-7516/2026/10/013" target="_blank" rel="noreferrer">Lewis et al. 2026, JCAP</a>).
       </li>
       <li>
-        <strong><a href="https://cosmosis.readthedocs.io/en/latest/reference/standard_library/spk.html" target="_blank" rel="noreferrer">CosmoSIS Standard Library</a></strong>{' '}
-        — official standard-library module for multi-probe MCMC parameter estimation.
+        <strong><a href="https://cosmosis.readthedocs.io/en/latest/reference/standard_library/spk.html" target="_blank" rel="noreferrer">CosmoSIS Standard Library</a></strong>:
+        official standard-library module for multi-probe MCMC parameter estimation.
       </li>
       <li>
-        <strong><a href="https://github.com/jemme07/CCL/tree/feature/spk-baryons" target="_blank" rel="noreferrer">CCL (Core Cosmology Library)</a></strong>{' '}
-        — baryonic power-spectrum correction module for the Rubin LSST Dark Energy Science Collaboration (DESC).
+        <strong><a href="https://github.com/jemme07/CCL/tree/feature/spk-baryons" target="_blank" rel="noreferrer">CCL (Core Cosmology Library)</a></strong>:
+        baryonic power-spectrum correction module for the Rubin LSST Dark Energy Science Collaboration (DESC).
       </li>
       <li>
-        <strong><a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK</a></strong>{' '}
-        — standalone Python package and API (`pip install pyspk`).
+        <strong><a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK</a></strong>:
+        standalone Python package and API (`pip install pyspk`).
       </li>
       <li>
-        <strong>Cobaya</strong> — natively accessible for Bayesian sampling via the CAMB Boltzmann solver interface.
+        <strong>Cobaya</strong>: natively accessible for Bayesian sampling via the CAMB Boltzmann solver interface.
       </li>
       <li>
-        <strong><a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">GODMAX (JAX Differentiable Forward Model)</a></strong>{' '}
-        — co-developed differentiable probabilistic halo model of gas thermodynamics and matter clustering in <strong>JAX</strong> for gradient-based inference (<a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">Pandey, Salcido et al. 2024</a>).
+        <strong><a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">GODMAX (JAX Differentiable Forward Model)</a></strong>:
+        co-developed differentiable probabilistic halo model of gas thermodynamics and matter clustering in <strong>JAX</strong> for gradient-based inference (<a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">Pandey, Salcido et al. 2024</a>).
       </li>
       <li>
-        <strong><a href="https://arxiv.org/abs/2311.11240" target="_blank" rel="noreferrer">Cosmic-Enu</a></strong>{' '}
-        — co-developed non-linear power spectrum emulator for massive neutrino cosmologies (<a href="https://arxiv.org/abs/2311.11240" target="_blank" rel="noreferrer">Upadhye, Kwan, McCarthy, Salcido et al. 2023</a>).
+        <strong><a href="https://arxiv.org/abs/2311.11240" target="_blank" rel="noreferrer">Cosmic-Enu</a></strong>:
+        co-developed non-linear power spectrum emulator for massive neutrino cosmologies (<a href="https://arxiv.org/abs/2311.11240" target="_blank" rel="noreferrer">Upadhye, Kwan, McCarthy, Salcido et al. 2023</a>).
       </li>
     </ul>
 

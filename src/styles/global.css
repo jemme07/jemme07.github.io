@@ -83,6 +83,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+p,
+figcaption {
+  text-wrap: pretty;
+}
+
 .skip-link {
   position: absolute;
   left: 0.8rem;
@@ -2490,7 +2495,7 @@ button:focus-visible {
   display: grid;
   grid-template-columns: 1fr minmax(15rem, 21rem);
   gap: 1.75rem;
-  align-items: start;
+  align-items: center;
   margin-bottom: 1.8rem;
 }
 
