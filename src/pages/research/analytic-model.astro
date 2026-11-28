@@ -12,7 +12,7 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
   description="Reduced-order analytical dynamical model of galaxy formation and interactive simulator exploring halo growth, baryonic feedback, and cosmic star-formation history."
 >
   <article class="prose prose-wide">
-    <p class="section-kicker">Reduced-Order Dynamical Modelling</p>
+    <p class="section-kicker">Reduced-order dynamical modelling</p>
     <h1>The Universe on a Piece of Paper</h1>
     <p class="page-intro">
       Three-dimensional hydrodynamical simulations capture complex multi-physics interactions, but
@@ -42,7 +42,7 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
     </figure>
 
     <section class="research-section" aria-labelledby="analytic-model-heading">
-      <p class="section-kicker">Mathematical Formulation</p>
+      <p class="section-kicker">Mathematical formulation</p>
       <h2 id="analytic-model-heading">Factorising gravitational halo assembly and feedback efficiency</h2>
       <p>
         The model separates galaxy evolution into two coupled differential components: (1) the
@@ -109,7 +109,7 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
     </section>
 
     <section class="research-section" aria-labelledby="interactive-model-heading">
-      <p class="section-kicker">Interactive Model</p>
+      <p class="section-kicker">Interactive model</p>
       <h2 id="interactive-model-heading">Real-time parameter sensitivity across coupled observables</h2>
       <p>
         The interactive model below updates in real time
@@ -124,17 +124,17 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
     <PlotlyAnalyticEmbed />
 
     <section class="research-section" aria-labelledby="reading-plots-heading">
-      <p class="section-kicker">Methodological Role</p>
-      <h2 id="reading-plots-heading">Why reduced-order analytical models complement HPC simulations</h2>
+      <p class="section-kicker">Role of the model</p>
+      <h2 id="reading-plots-heading">How the analytic model complements the simulations</h2>
       <p>
-        In quantitative modelling, reduced-order analytical frameworks and full-scale numerical
-        simulations serve complementary diagnostic roles. While 300-billion-particle hydrodynamical
-        simulations (<a href="/research/flamingo">FLAMINGO</a>) and Gaussian process emulators
-        (<a href="/research/spk">SP(k)</a>) provide percent-level forward predictions for survey
-        inference, closed-form dynamical models expose the Jacobian structure of the physics, making
-        it immediately transparent how changes in feedback scaling laws, transition thresholds, or dark
-        energy propagate into observable summary statistics.
+        Simulations such as <a href="/research/flamingo">FLAMINGO</a> and emulators such as
+        <a href="/research/spk">SP(k)</a> give accurate forward predictions, but it is hard to read
+        from them which ingredient drives a result. The analytic model is cheap enough to explore
+        interactively, and its equations show how the observables respond to each parameter: the
+        feedback scaling laws, the transition mass, and the dark energy density.
       </p>
     </section>
+
+    <p><a href="/research">← Back to Research</a></p>
   </article>
 </BaseLayout>

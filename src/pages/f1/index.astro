@@ -8,48 +8,44 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
   title="F1 & Applied ML"
   description="Formula 1 data science, Bayesian optimisation, Gaussian process aerodynamic mapping, physics-informed machine learning, and production decision systems at Racing Bulls F1."
 >
-  <p class="section-kicker">Industry · Motorsport &amp; Quantitative Engineering</p>
+  <p class="section-kicker">Industry · Motorsport</p>
   <h1>Formula 1 &amp; applied data science</h1>
   <p class="page-intro">
-    Modern Formula 1 operates under strict experimental and physical constraints. Every race weekend
-    and factory development cycle generates terabytes of multi-rate telemetry, wind-tunnel
-    measurements, and CFD outputs, while FIA cost-cap regulations, Aerodynamic Testing Restrictions,
-    and technical rules strictly limit physical testing and legal car setup.
+    A Formula 1 team produces terabytes of telemetry, wind-tunnel measurements, and CFD output
+    every development cycle, yet the regulations (the cost cap, aerodynamic testing restrictions,
+    and the technical rules) limit how much physical testing it can do.
   </p>
   <p class="page-intro">
     As a <strong>Senior Data Scientist</strong> at the <strong>Racing Bulls Formula 1 Team</strong>{' '}
-    (Milton Keynes), I design and own end-to-end probabilistic models, surrogate emulators, and
-    numerical optimisation systems that convert noisy sensor and experimental data into engineering
-    decisions. While specific car parameters and competitive workflows are proprietary, the sections
-    below outline the mathematical problem classes and system architectures I lead.
+    (Milton Keynes), I build probabilistic models, surrogate emulators, and optimisation methods that
+    turn noisy sensor and experimental data into engineering decisions. Car parameters and competitive
+    workflows are confidential, so this page describes the types of problem and the methods rather
+    than the numbers.
   </p>
 
   <figure class="f1-hero-figure">
     <Image
       src={f1MonacoImg}
-      alt="Visa Cash App RB Formula 1 car in the Monaco tunnel"
+      alt="Racing Bulls VCARB Formula 1 car in the Monaco tunnel"
       loading="eager"
       fetchpriority="high"
     />
-    <figcaption>
-      Racing Bulls VCARB Formula 1 car under the Monaco tunnel lights, where high-frequency sensor
-      streams, aerodynamic mapping, and physical wear models converge under millisecond and
-      sub-millimetre tolerances.
-    </figcaption>
+    <figcaption>The Racing Bulls VCARB car in the Monaco tunnel.</figcaption>
   </figure>
 
-  <div class="f1-pipeline-card" aria-label="Engineering decision-support architecture">
-    <p class="section-kicker">System Architecture</p>
-    <h3>Closed-Loop Quantitative Engineering Pipeline</h3>
+  <div class="f1-pipeline-card" aria-label="Decision-support pipeline">
+    <p class="section-kicker">Pipeline overview</p>
+    <h3>From telemetry to engineering decisions</h3>
     <p>
-      From noisy multi-rate telemetry and wind-tunnel test campaigns to physics-informed surrogates
-      and risk-constrained engineering decisions.
+      The stages are the same whatever the application: ingest noisy multi-rate data, clean it,
+      fit a physics-informed surrogate, and use the surrogate to choose the next experiment or setup.
+      The diagram is a schematic with synthetic traces, not real car data.
     </p>
     <svg
       class="f1-pipeline-svg"
       viewBox="0 0 920 222"
       role="img"
-      aria-label="Four-stage Formula 1 data science closed-loop architecture: 1. Multi-Rate Sensor Ingestion, 2. Signal Quality & Shift Control, 3. Physics-Informed Surrogates, 4. Risk-Constrained Bayesian Optimisation"
+      aria-label="Schematic of a four-stage closed-loop pipeline: 1. Multi-Rate Sensor Ingestion, 2. Signal Quality & Shift Control, 3. Physics-Informed Surrogates, 4. Constrained Bayesian Optimisation"
     >
       <defs>
         <linearGradient id="f1BoxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -80,13 +76,13 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         <text x="37" y="35" fill="#38bdf8" font-family="monospace" font-size="9" font-weight="700" letter-spacing="0.5">01 / SENSOR INGESTION</text>
         <text x="28" y="54" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Multi-Rate Telemetry</text>
         
-        <text x="28" y="70" fill="#94a3b8" font-family="monospace" font-size="8.5">• 1 kHz Ride-Height Lasers</text>
+        <text x="28" y="70" fill="#94a3b8" font-family="monospace" font-size="8.5">• High-rate sensor channels</text>
         <text x="28" y="83" fill="#94a3b8" font-family="monospace" font-size="8.5">• Wind-tunnel aero polars</text>
         <text x="28" y="96" fill="#94a3b8" font-family="monospace" font-size="8.5">• Multi-rate CAN bus sync</text>
 
         <!-- Sparkline Background Frame -->
         <rect x="24" y="106" width="182" height="60" rx="4" fill="#050a16" stroke="#1e293b" stroke-width="0.8" />
-        <text x="30" y="118" fill="#64748b" font-family="monospace" font-size="7.5">FR_RH_LASER · 1000 Hz</text>
+        <text x="30" y="118" fill="#64748b" font-family="monospace" font-size="7.5">EXAMPLE CHANNEL · SYNTHETIC</text>
         <line x1="24" y1="136" x2="206" y2="136" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="2,2" />
         <path d="M 28.0 158.0 L 32.5 164.6 L 36.9 167.0 L 41.4 164.8 L 45.8 161.2 L 50.3 159.3 L 54.8 158.9 L 59.2 157.2 L 63.7 152.1 L 68.2 145.2 L 72.6 140.8 L 77.1 141.7 L 81.5 146.7 L 86.0 151.7 L 90.5 153.6 L 94.9 153.3 L 99.4 153.7 L 103.8 156.4 L 108.3 159.6 L 112.8 159.5 L 117.2 154.8 L 121.7 148.3 L 126.2 144.4 L 130.6 145.3 L 135.1 149.2 L 139.5 152.2 L 144.0 153.0 L 148.5 153.6 L 152.9 156.9 L 157.4 163.0 L 161.8 168.4 L 166.3 169.1 L 170.8 164.6 L 175.2 158.3 L 179.7 154.1 L 184.2 153.0 L 188.6 152.6 L 193.1 150.1 L 197.5 146.2 L 202.0 144.2" fill="none" stroke="#38bdf8" stroke-width="1.5" />
       </g>
@@ -102,7 +98,7 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         <text x="258" y="54" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Anomaly &amp; Shift Control</text>
         
         <text x="258" y="70" fill="#94a3b8" font-family="monospace" font-size="8.5">• Automated outlier clipping</text>
-        <text x="258" y="83" fill="#94a3b8" font-family="monospace" font-size="8.5">• Tunnel-to-track transfer</text>
+        <text x="258" y="83" fill="#94a3b8" font-family="monospace" font-size="8.5">• Distribution-shift checks</text>
         <text x="258" y="96" fill="#94a3b8" font-family="monospace" font-size="8.5">• Non-stationary filtering</text>
 
         <!-- Sparkline Frame -->
@@ -126,12 +122,12 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         <text x="488" y="54" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Gaussian Process Emulators</text>
         
         <text x="488" y="70" fill="#bae6fd" font-family="monospace" font-size="8.5">• Posterior UQ: μ ± 2σ ribbon</text>
-        <text x="488" y="83" fill="#bae6fd" font-family="monospace" font-size="8.5">• Mechanical stiffness prior</text>
+        <text x="488" y="83" fill="#bae6fd" font-family="monospace" font-size="8.5">• Physical priors</text>
         <text x="488" y="96" fill="#bae6fd" font-family="monospace" font-size="8.5">• Aerodynamic mapping</text>
 
         <!-- Sparkline Frame -->
         <rect x="484" y="106" width="182" height="60" rx="4" fill="#040b18" stroke="#0284c7" stroke-width="0.8" />
-        <text x="490" y="118" fill="#38bdf8" font-family="monospace" font-size="7.5">C_L(RH_f, RH_r) POSTERIOR</text>
+        <text x="490" y="118" fill="#38bdf8" font-family="monospace" font-size="7.5">RESPONSE SURFACE POSTERIOR</text>
         <!-- GP Band -->
         <path d="M 488.0 165.1 L 492.5 164.5 L 496.9 163.8 L 501.4 163.2 L 505.8 162.7 L 510.3 162.2 L 514.8 161.7 L 519.2 161.2 L 523.7 160.8 L 528.2 160.3 L 532.6 159.9 L 537.1 159.6 L 541.5 159.2 L 546.0 158.9 L 550.5 158.6 L 554.9 158.3 L 559.4 158.0 L 563.8 157.8 L 568.3 157.5 L 572.8 157.3 L 577.2 157.1 L 581.7 156.9 L 586.2 156.7 L 590.6 156.5 L 595.1 156.3 L 599.5 156.2 L 604.0 156.0 L 608.5 155.9 L 612.9 155.8 L 617.4 155.6 L 621.8 155.5 L 626.3 155.4 L 630.8 155.3 L 635.2 155.2 L 639.7 155.1 L 644.2 155.0 L 648.6 154.9 L 653.1 154.8 L 657.5 154.8 L 662.0 154.7 L 662.0 162.6 L 657.5 162.4 L 653.1 162.2 L 648.6 161.9 L 644.2 161.7 L 639.7 161.6 L 635.2 161.4 L 630.8 161.2 L 626.3 161.1 L 621.8 161.0 L 617.4 160.9 L 612.9 160.9 L 608.5 160.8 L 604.0 160.8 L 599.5 160.8 L 595.1 160.9 L 590.6 160.9 L 586.2 161.0 L 581.7 161.1 L 577.2 161.2 L 572.8 161.4 L 568.3 161.6 L 563.8 161.8 L 559.4 162.0 L 554.9 162.3 L 550.5 162.6 L 546.0 163.0 L 541.5 163.3 L 537.1 163.7 L 532.6 164.2 L 528.2 164.7 L 523.7 165.2 L 519.2 165.7 L 514.8 166.3 L 510.3 167.0 L 505.8 167.7 L 501.4 168.4 L 496.9 169.2 L 492.5 170.0 L 488.0 170.9 Z" fill="url(#gpBandGrad)" />
         <path d="M 488.0 168.0 L 492.5 167.2 L 496.9 166.5 L 501.4 165.8 L 505.8 165.2 L 510.3 164.6 L 514.8 164.0 L 519.2 163.5 L 523.7 163.0 L 528.2 162.5 L 532.6 162.1 L 537.1 161.7 L 541.5 161.3 L 546.0 160.9 L 550.5 160.6 L 554.9 160.3 L 559.4 160.0 L 563.8 159.8 L 568.3 159.5 L 572.8 159.3 L 577.2 159.2 L 581.7 159.0 L 586.2 158.8 L 590.6 158.7 L 595.1 158.6 L 599.5 158.5 L 604.0 158.4 L 608.5 158.4 L 612.9 158.3 L 617.4 158.3 L 621.8 158.3 L 626.3 158.3 L 630.8 158.3 L 635.2 158.3 L 639.7 158.3 L 644.2 158.4 L 648.6 158.4 L 653.1 158.5 L 657.5 158.6 L 662.0 158.7" fill="none" stroke="#38bdf8" stroke-width="2" />
@@ -148,7 +144,7 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         <text x="727" y="35" fill="#fbbf24" font-family="monospace" font-size="9" font-weight="700" letter-spacing="0.5">04 / DECISION LOOP</text>
         <text x="718" y="54" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Constrained Optimisation</text>
         
-        <text x="718" y="70" fill="#fed7aa" font-family="monospace" font-size="8.5">• Sub-mm legality margin</text>
+        <text x="718" y="70" fill="#fed7aa" font-family="monospace" font-size="8.5">• Regulatory margin</text>
         <text x="718" y="83" fill="#fed7aa" font-family="monospace" font-size="8.5">• Risk-budget acquisition</text>
         <text x="718" y="96" fill="#fed7aa" font-family="monospace" font-size="8.5">• CI/CD model deployment</text>
 
@@ -186,20 +182,18 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
     </svg>
   </div>
 
-  <h2>Core problem classes &amp; technical ownership</h2>
+  <h2>Problem classes</h2>
   <div class="cards f1-problem-grid" aria-label="Formula 1 data science areas">
     <article class="card f1-problem-card">
       <div>
-        <p class="entry-date">01 · Hybrid Physics-Statistical Inference</p>
-        <h3>Regulatory margin &amp; component wear modelling</h3>
+        <p class="entry-date">01 · Hybrid physics-statistical inference</p>
+        <h3>Regulatory margins and component wear</h3>
         <p>
-          In ground-effect Formula 1 cars, aerodynamic load is highly sensitive to ride height, but
-          exceeding FIA plank and skid wear limits results in disqualification. Purely empirical machine
-          learning degrades when extrapolating to new circuit profiles, bump spectra, or fuel-load
-          regimes. I lead the development of hybrid models that couple physical mechanics and
-          conservation laws with statistical inference, predicting component wear to sub-millimetre
-          accuracy with calibrated posterior uncertainty so engineers can set ride-height margins
-          against explicit risk tolerances.
+          Some quantities are bound by regulatory limits, and exceeding them carries a hard penalty.
+          Purely empirical machine learning degrades when it is extrapolated to new circuits, track
+          surfaces, or fuel loads. I build models that combine the mechanics of the component with
+          statistical inference, and that report calibrated uncertainty, so that engineers can set
+          margins against an explicit risk tolerance.
         </p>
       </div>
       <div class="timeline-tags">
@@ -211,15 +205,13 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
 
     <article class="card f1-problem-card">
       <div>
-        <p class="entry-date">02 · Surrogate Emulation &amp; Active Learning</p>
-        <h3>Gaussian process aerodynamic mapping &amp; Bayesian optimisation</h3>
+        <p class="entry-date">02 · Surrogate emulation and active learning</p>
+        <h3>Gaussian process aerodynamic mapping and Bayesian optimisation</h3>
         <p>
-          Wind-tunnel occupancy, CFD compute, and track testing are strictly rationed under sporting
-          regulations. I build Gaussian process emulators and surrogate models that map high-dimensional
-          aerodynamic response surfaces across attitude, ride height, yaw, and steering angles,
-          improving simulation fidelity while cutting evaluation overhead. Coupled with constrained
-          Bayesian optimisation, these surrogates identify setup and geometry regions where limited
-          experimental runs yield the greatest performance return.
+          Wind-tunnel time, CFD compute, and track testing are all rationed by the sporting
+          regulations. I build Gaussian process emulators that map aerodynamic response surfaces over
+          many parameters at once, so that fewer evaluations are needed. Combined with constrained
+          Bayesian optimisation, the emulators show which setups and geometries are worth testing next.
         </p>
       </div>
       <div class="timeline-tags">
@@ -231,15 +223,14 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
 
     <article class="card f1-problem-card">
       <div>
-        <p class="entry-date">03 · High-Frequency Time Series &amp; Signal Quality</p>
-        <h3>Non-stationary telemetry conditioning &amp; fault isolation</h3>
+        <p class="entry-date">03 · High-frequency time series and signal quality</p>
+        <h3>Non-stationary telemetry and fault isolation</h3>
         <p>
-          Track telemetry is inherently non-stationary: tyre thermal degradation, fuel burn, wind gusts,
-          and track evolution continuously shift the underlying data distribution across thousands of
-          channels. I design automated signal-processing, classification, and anomaly-detection
-          workflows that isolate sensor drift, calibration offsets, and mechanical faults from genuine
-          aerodynamic or vehicle-dynamics changes, ensuring downstream models train on verified physical
-          signals.
+          Track telemetry is non-stationary: tyre degradation, fuel burn, wind, and track evolution
+          all shift the distribution of the data across thousands of channels. I build automated
+          signal-processing, classification, and anomaly-detection workflows that separate sensor
+          drift, calibration offsets, and mechanical faults from real changes in aerodynamic or
+          vehicle behaviour, so that downstream models are trained on verified signals.
         </p>
       </div>
       <div class="timeline-tags">
@@ -251,15 +242,14 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
 
     <article class="card f1-problem-card">
       <div>
-        <p class="entry-date">04 · Production ML Engineering</p>
-        <h3>End-to-end pipelines, CI verification &amp; decision interfaces</h3>
+        <p class="entry-date">04 · Production ML engineering</p>
+        <h3>Pipelines, CI, and tools for engineers</h3>
         <p>
-          During a race weekend or wind-tunnel session, a model is only useful if its predictions are
-          reproducible, low-latency, and directly inspectable by domain engineers. I own ML systems
-          across their full lifecycle (from data ingestion and feature engineering to deployment and
-          maintenance) and lead peer review, coding standards, automated CI validation, and the
-          development of internal APIs and user interfaces used daily across Vehicle Performance,
-          Aerodynamics, and Design Office teams.
+          During a race weekend or a wind-tunnel session, a model is only useful if its predictions
+          are reproducible, fast, and open to inspection by the engineers who use them. I develop
+          ML systems from data ingestion and feature engineering through to deployment and
+          maintenance, set the standards for code review and automated testing, and build the internal
+          APIs and interfaces used across Vehicle Performance, Aerodynamics, and Design Office.
         </p>
       </div>
       <div class="timeline-tags">
@@ -271,34 +261,30 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
   </div>
 
   <section class="research-section">
-    <p class="section-kicker">Quantitative Foundation</p>
-    <h2>The transferable mathematical core across HPC cosmology, Formula 1 &amp; quantitative research</h2>
+    <p class="section-kicker">Link to the research</p>
+    <h2>The same statistics in cosmology and Formula 1</h2>
     <p>
-      Across industrial sensor R&amp;D, computational cosmology, and Formula 1, the domain vocabulary
-      changes, but the mathematical structure of the problems is invariant. That shared foundation
-      applies directly to quantitative research, systematic modelling, and scientific AI:
+      The domains differ, but the statistical problems are the same ones I worked on in cosmology:
     </p>
     <ul class="timeline-bullets">
       <li>
-        <strong>Sample-efficient learning under expensive evaluations:</strong> In cosmology, a single
-        hydrodynamical simulation costs millions of CPU hours, requiring Gaussian process and neural
-        emulators (<a href="/research/spk">SP(k)</a>, <a href="/research/flamingo">FLAMINGO</a>,{' '}
-        <em>GODMAX</em>) to interpolate high-dimensional parameter spaces. In Formula 1, as in
-        industrial digital twins or quantitative backtesting, experimental and computational budgets
-        demand surrogate models that extract maximum signal per evaluation.
+        <strong>Few, expensive evaluations:</strong> a single hydrodynamical simulation costs millions
+        of CPU hours, so Gaussian process and neural emulators
+        (<a href="/research/spk">SP(k)</a>, <a href="/research/flamingo">FLAMINGO</a>, <em>GODMAX</em>)
+        interpolate the parameter space instead. Wind-tunnel and CFD budgets in Formula 1 call for
+        the same approach.
       </li>
       <li>
-        <strong>Signal extraction under low signal-to-noise and regime shift:</strong> Separating
-        baryonic systematics from cosmological weak-lensing signals, isolating aerodynamic performance
-        from non-stationary track conditions, and extracting predictive signals from noisy financial
-        time series all require modelling structural bias, covariate shift, and correlated noise
+        <strong>Weak signals and regime shift:</strong> separating baryonic systematics from the
+        weak-lensing signal in cosmology is the same task as separating aerodynamic performance from
+        changing track conditions. Both require modelling structural bias and correlated noise
         without overfitting.
       </li>
       <li>
-        <strong>Risk-constrained optimisation from full posteriors:</strong> When operating close to hard
-        thresholds (such as FIA plank-wear legality limits or strict drawdown and risk budgets), point
-        estimates are insufficient. Optimal decision-making requires well-calibrated posterior
-        predictive distributions that quantify tail risk alongside expected return.
+        <strong>Decisions near a hard limit:</strong> when the result has to stay inside a threshold,
+        a point estimate is not enough. The decision needs a calibrated predictive distribution,
+        whether the quantity is a regulatory margin or a cosmological parameter marginalised over
+        feedback.
       </li>
     </ul>
   </section>

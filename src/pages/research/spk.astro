@@ -9,10 +9,10 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
 
 <BaseLayout
   title="SP(k): Baryonic Power Spectrum Emulator"
-  description="ANTILLES and SP(k): a 400-simulation hydrodynamical suite and surrogate emulator for baryonic suppression of the non-linear matter power spectrum, integrated into CAMB, CosmoSIS, and CCL."
+  description="ANTILLES and SP(k): a 400-simulation hydrodynamical suite and surrogate emulator for baryonic suppression of the non-linear matter power spectrum, included in CAMB and CosmoSIS."
 >
   <article class="prose prose-wide">
-    <p class="section-kicker">Surrogate Modelling &amp; Survey Inference</p>
+    <p class="section-kicker">Surrogate modelling &amp; survey inference</p>
     <h1>ANTILLES and SP(k)</h1>
     <p class="page-intro">
       <strong>SP(k)</strong> is a simulation-calibrated surrogate model predicting the suppression of
@@ -37,7 +37,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
     </figure>
 
     <article class="research-section">
-      <p class="section-kicker">The Inverse Problem</p>
+      <p class="section-kicker">The inverse problem</p>
       <h2>Baryonic feedback as the limiting systematic in weak lensing</h2>
       <p>
         Stage-III and Stage-IV weak gravitational lensing surveys measure the projected matter
@@ -56,7 +56,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">Physical Parameterisation &amp; Training Suite</p>
+      <p class="section-kicker">Physical parameterisation &amp; training suite</p>
       <h2>Mapping the feedback manifold with 400 ANTILLES simulations</h2>
       <p>
         The physical foundation of SP(k) is that non-linear matter power spectrum suppression on scales
@@ -121,7 +121,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">Multi-Probe Survey Deployment</p>
+      <p class="section-kicker">Multi-probe survey analyses</p>
       <h2>Joint cosmological &amp; astrophysical inference across DES, ACT, and Planck</h2>
       <p>
         Parameterising power-spectrum suppression through observable halo baryon fractions allows
@@ -151,7 +151,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">Model Inversion &amp; the S₈ Tension</p>
+      <p class="section-kicker">Model inversion &amp; the S₈ tension</p>
       <h2>Testing feedback solutions to the S₈ discrepancy</h2>
       <p>
         By inverting the SP(k) mapping (solving for the halo baryon fractions required to produce a
@@ -165,7 +165,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
     </article>
 
     <article class="research-section">
-      <p class="section-kicker">Kinetic SZ Benchmarks</p>
+      <p class="section-kicker">Kinetic SZ benchmarks</p>
       <h2>Calibrating feedback models with DESI + ACT kinetic SZ</h2>
       <p>
         Combining the ANTILLES suite with FLAMINGO, BAHAMAS, SIMBA, and FABLE, we established the first
@@ -173,7 +173,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
         that kSZ radial profiles tightly predict matter power-spectrum suppression down to lower halo
         masses than X-ray or tSZ measurements probe. Confronting these predictions with DESI Year 1 +
         ACT data rules out weak-feedback models at &gt;3σ while favouring stronger ejective feedback
-        within 2σ (<a href="https://arxiv.org/abs/2510.15822" target="_blank" rel="noreferrer">Bigwood et al. 2025</a>).
+        within 2σ (<a href="https://arxiv.org/abs/2510.15822" target="_blank" rel="noreferrer">Bigwood et al. 2026</a>).
       </p>
     </article>
 
@@ -193,23 +193,23 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
         official standard-library module for multi-probe MCMC parameter estimation.
       </li>
       <li>
-        <strong><a href="https://github.com/jemme07/CCL/tree/feature/spk-baryons" target="_blank" rel="noreferrer">CCL (Core Cosmology Library)</a></strong>:
-        baryonic power-spectrum correction module for the Rubin LSST Dark Energy Science Collaboration (DESC).
+        <strong><a href="https://github.com/LSSTDESC/CCL/pull/1291" target="_blank" rel="noreferrer">CCL (Core Cosmology Library)</a></strong>:
+        baryonic power-spectrum correction module for the Rubin LSST Dark Energy Science Collaboration (DESC). The pull request is open and under review.
       </li>
       <li>
         <strong><a href="https://github.com/jemme07/pyspk" target="_blank" rel="noreferrer">pySPK</a></strong>:
-        standalone Python package and API (`pip install pyspk`).
+        standalone Python package (<code>pip install pyspk</code>).
       </li>
       <li>
         <strong>Cobaya</strong>: natively accessible for Bayesian sampling via the CAMB Boltzmann solver interface.
       </li>
       <li>
         <strong><a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">GODMAX (JAX Differentiable Forward Model)</a></strong>:
-        co-developed differentiable probabilistic halo model of gas thermodynamics and matter clustering in <strong>JAX</strong> for gradient-based inference (<a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">Pandey, Salcido et al. 2024</a>).
+        co-developed differentiable probabilistic halo model of gas thermodynamics and matter clustering in <strong>JAX</strong> for gradient-based inference (<a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">Pandey, Salcido et al. 2025</a>).
       </li>
       <li>
         <strong><a href="https://arxiv.org/abs/2311.11240" target="_blank" rel="noreferrer">Cosmic-Enu</a></strong>:
-        co-developed non-linear power spectrum emulator for massive neutrino cosmologies (<a href="https://arxiv.org/abs/2311.11240" target="_blank" rel="noreferrer">Upadhye, Kwan, McCarthy, Salcido et al. 2023</a>).
+        co-developed non-linear power spectrum emulator for massive neutrino cosmologies (<a href="https://arxiv.org/abs/2311.11240" target="_blank" rel="noreferrer">Upadhye, Kwan, McCarthy, Salcido et al. 2024</a>).
       </li>
     </ul>
 

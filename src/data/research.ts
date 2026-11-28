@@ -13,7 +13,7 @@ export const selectedProjects: ResearchProject[] = [
   {
     name: 'ANTILLES & SP(k)',
     summary:
-      '400-simulation hydrodynamical suite and Gaussian process emulator predicting non-linear baryonic power-spectrum suppression; integrated into official CAMB, CosmoSIS, and LSST-DESC CCL pipelines.',
+      'ANTILLES is a 400-simulation hydrodynamical suite. SP(k) is a Gaussian process emulator built on it that predicts non-linear baryonic power-spectrum suppression, and is included in CAMB and the CosmoSIS standard library.',
   },
   {
     name: 'FLAMINGO',

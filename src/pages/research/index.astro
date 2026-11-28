@@ -11,29 +11,29 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
   title="Research"
   description="Quantitative research in surrogate modelling, Gaussian process and JAX emulators, Bayesian inference, and petabyte-scale cosmological hydrodynamical simulations."
 >
-  <p class="section-kicker">Scientific Research &amp; Methodology</p>
+  <p class="section-kicker">Scientific research</p>
   <h1>Computational cosmology, surrogate modelling &amp; statistical inference</h1>
   <p class="page-intro">
-    My scientific research addresses a fundamental inverse problem: inferring physical parameters and
-    governing laws from noisy, high-dimensional survey observations when forward multi-physics
-    simulations cost millions of CPU hours per evaluation.
+    My scientific research addresses an inverse problem: inferring physical parameters and governing
+    laws from noisy, high-dimensional survey observations when each forward multi-physics simulation
+    costs millions of CPU hours.
   </p>
   <p class="page-intro">
-    To make rigorous statistical inference tractable at this scale, I combine <strong>petabyte-scale
-    C++ and Python hydrodynamical simulations</strong> (as a core developer of the flagship{' '}
-    <a href="/research/flamingo">FLAMINGO</a> suite and principal architect of{' '}
-    <a href="/research/spk">ANTILLES</a>) with <strong>sample-efficient surrogate models</strong>,
-    including Gaussian process emulators, principal-component basis models, and differentiable
-    probabilistic pipelines in JAX, that accelerate forward predictions by orders of magnitude for
-    MCMC parameter estimation.
+    To make statistical inference tractable at this scale, I combine <strong>petabyte-scale C++ and
+    Python hydrodynamical simulations</strong> (as a core developer of{' '}
+    <a href="/research/flamingo">FLAMINGO</a>, and having designed and run{' '}
+    <a href="/research/spk">ANTILLES</a>) with <strong>sample-efficient surrogate models</strong>:
+    Gaussian process emulators, principal-component basis models, and differentiable probabilistic
+    pipelines in JAX. These speed up forward predictions by orders of magnitude for MCMC parameter
+    estimation.
   </p>
 
   <section class="section-index" aria-label="Research topic index">
     <p class="section-kicker">Research areas</p>
     <div class="topic-pills">
-      <a href="#tsz">tSZ thermal history</a>
+      <a href="#antilles-spk">ANTILLES, SP(k) &amp; emulators</a>
       <a href="#flamingo">FLAMINGO (300B particles)</a>
-      <a href="#antilles-spk">ANTILLES, SP(k) &amp; Emulators</a>
+      <a href="#tsz">tSZ thermal history</a>
       <a href="#accessible-research">Interactive dynamical model</a>
       <a href="#black-hole-mergers">LISA black-hole mergers</a>
       <a href="#fine-tuning">Multiverse &amp; habitability</a>
@@ -42,228 +42,201 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
   </section>
 
   <section class="research-stack" aria-label="Research areas">
-    <article id="tsz" class="research-section">
-      <p class="section-kicker">Tomographic Inference · Salcido et al. 2026</p>
-      <h2>The cosmic thermal history from tSZ cross-correlations</h2>
-      <p>
-        The thermal Sunyaev–Zel'dovich (tSZ) effect measures the integrated thermal pressure of
-        ionised gas across cosmic time. By cross-correlating all-sky tSZ maps from <em>Planck</em>{' '}
-        with spectroscopic and photometric galaxy catalogues across 18 <a href="/research/flamingo">FLAMINGO</a>{' '}
-        simulation variants, we measured the tomographic bias-weighted mean electron pressure
-        ⟨<em>b</em><sub>h</sub><em>P</em><sub>e</sub>⟩(<em>z</em>) and demonstrated that it scales
-        steeply as ~S₈<sup>3</sup> over 0.1 ≤ <em>z</em> ≤ 1 (<a
-          href="https://arxiv.org/abs/2605.11083"
-          target="_blank"
-          rel="noreferrer">Salcido et al. 2026</a
-        >).
-      </p>
-      <p>
-        Crucially, stronger AGN feedback <em>amplifies</em> the large-scale two-halo tSZ signal at
-        higher redshifts by ejecting hot gas into halo outskirts, opposing its suppression effect on
-        weak-lensing cosmic shear. At low redshift (<em>z</em> ≤ 0.3), the signal is insensitive to
-        feedback (&lt;4% spread across all feedback models), providing a clean anchor for S₈, while
-        higher-redshift slices break the degeneracy between cosmology and baryon physics. We compressed
-        this joint dependence into a ~2%-accurate analytical emulator for survey inference pipelines.
-      </p>
-      <p><a href="/research/tsz">Full tSZ tomographic analysis &amp; MCMC constraints →</a></p>
-    </article>
-
-    <article id="flamingo" class="research-section">
-      <p class="section-kicker">Flagship HPC Simulations · 2.3 Petabytes</p>
-      <h2>FLAMINGO and large-scale structure cosmology</h2>
-      <p>
-        I am a core developer of the <strong>FLAMINGO</strong> project (<em>Full-hydro Large-scale
-        structure simulations with All-sky Mapping for the Interpretation of Next Generation
-        Observations</em>), one of the largest cosmological hydrodynamical simulation suites ever
-        executed (<a
-          href="https://doi.org/10.1093/mnras/stad2419"
-          target="_blank"
-          rel="noreferrer">Schaye et al. 2023</a
-        >). Run by the Virgo Consortium, FLAMINGO's flagship volume follows <strong>300 billion
-        particles</strong> in a 2.8 Gpc box. Subgrid galaxy-formation parameters were calibrated
-        systematically by training Gaussian process emulators on Latin hypercubes of simulations and
-        using MCMC sampling to fit observed galaxy stellar mass functions and cluster gas fractions
-        while jointly marginalising over observational biases (<a
-          href="https://doi.org/10.1093/mnras/stad2540"
-          target="_blank"
-          rel="noreferrer">Kugel et al. 2023</a
-        >).
-      </p>
-      <p>
-        The suite spans systematic variations in astrophysical feedback (thermal and collimated kinetic
-        AGN jets) and cosmological models, enabling rigorous quantification of how baryonic physics
-        couples with cosmological parameters in the S₈ tension (<a
-          href="https://doi.org/10.1093/mnras/stad3107"
-          target="_blank"
-          rel="noreferrer">McCarthy et al. 2023</a
-        >). My core contributions include leading the tomographic thermal history study (<a
-          href="https://arxiv.org/abs/2605.11083"
-          target="_blank"
-          rel="noreferrer">Salcido et al. 2026</a
-        >), establishing baryon-fraction limits on feedback solutions to the S₈ tension (<a
-          href="https://doi.org/10.1093/mnras/staf1055"
-          target="_blank"
-          rel="noreferrer">Salcido &amp; McCarthy 2025</a
-        >), and co-authoring the <strong>2.3-petabyte public data release</strong> (<a
-          href="https://arxiv.org/abs/2604.24324"
-          target="_blank"
-          rel="noreferrer">Helly et al. 2026</a
-        >).
-      </p>
-      <p>
-        Prior to FLAMINGO, I developed extensions of the <em>BAHAMAS</em> hydrodynamical suite to
-        quantify parameter degeneracies between baryonic physics, dynamical dark energy (<a
-          href="https://arxiv.org/abs/2004.07670"
-          target="_blank"
-          rel="noreferrer">Pfeifer et al. 2020</a
-        >), running spectral indices (<a
-          href="https://arxiv.org/abs/1907.09497"
-          target="_blank"
-          rel="noreferrer">Stafford et al. 2020</a
-        >), and halo-model non-linear power spectra (<a
-          href="https://arxiv.org/abs/2109.11855"
-          target="_blank"
-          rel="noreferrer">Acuto et al. 2021</a
-        >).
-      </p>
-      <p>
-        <a href="/research/flamingo">Full FLAMINGO overview, calibration methodology &amp; papers →</a> ·{' '}
-        <a
-          href="https://www.youtube.com/watch?v=RGNLyYGpv8Y"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Watch supercomputing tour: <em>Simulating a Universe</em> (Tom Scott) ↗
-        </a>
-      </p>
-    </article>
-
     <article id="antilles-spk" class="research-section">
-      <p class="section-kicker">Surrogate Modelling &amp; Open-Source Inference Tools</p>
-      <h2>ANTILLES, SP(k) &amp; differentiable cosmological emulators</h2>
+      <p class="section-kicker">Surrogate modelling · open-source inference tools</p>
+      <h2>ANTILLES, SP(k) &amp; differentiable emulators</h2>
       <p>
         Baryonic feedback suppresses the non-linear matter power spectrum by up to 30% on scales{' '}
-        <em>k</em> &gt; 0.1 <em>h</em> Mpc<sup>−1</sup>, dominating the systematic error budget of
-        Stage-III and Stage-IV weak-lensing surveys. To model this suppression without discarding
-        small-scale data, I designed and ran the <strong>ANTILLES</strong> suite (400 hydrodynamical
-        simulations spanning a broad feedback design space) and built <strong>SP(k)</strong>, a
-        physically anchored surrogate model that predicts power-spectrum suppression as a function of
-        scale, redshift, and the observable baryon fraction of group-mass haloes (<a
+        <em>k</em> &gt; 0.1 <em>h</em> Mpc<sup>−1</sup>, which makes it a leading systematic for
+        weak-lensing surveys. I designed and ran the <strong>ANTILLES</strong> suite (400
+        hydrodynamical simulations) and built <strong>SP(k)</strong>, an emulator that predicts the
+        suppression from the baryon fraction of group-mass haloes (<a
           href="https://doi.org/10.1093/mnras/stad1474"
           target="_blank"
           rel="noreferrer">Salcido et al. 2023, MNRAS 523, 2247</a
         >).
       </p>
       <p>
-        SP(k) is integrated into the community's primary cosmological inference frameworks, including
-        the official <a
+        SP(k) is in the official <a
           href="https://camb.readthedocs.io/en/latest/spk.html"
           target="_blank"
           rel="noreferrer">CAMB</a
-        > Boltzmann solver, the <a
+        > code and the <a
           href="https://cosmosis.readthedocs.io/en/latest/reference/standard_library/spk.html"
           target="_blank"
           rel="noreferrer">CosmoSIS standard library</a
-        >, and LSST-DESC <strong>CCL</strong>, and has powered multi-probe analyses across DES Y3 +
-        ACT kSZ (<a
+        >, and a <strong>CCL</strong> implementation is in review. It has been used in analyses of DES
+        Y3 + ACT kSZ (<a
           href="https://doi.org/10.1093/mnras/stae2100"
           target="_blank"
           rel="noreferrer">Bigwood et al. 2024</a
         >), DESI + ACT (<a
           href="https://arxiv.org/abs/2510.15822"
           target="_blank"
-          rel="noreferrer">Bigwood et al. 2025</a
-        >), DES Y3 + Planck PR4 6×2pt (<a
+          rel="noreferrer">Bigwood et al. 2026</a
+        >), DES Y3 + Planck PR4 (<a
           href="https://arxiv.org/abs/2510.25596"
           target="_blank"
           rel="noreferrer">Xu et al. 2025</a
-        >), and LSST forecasting (<a
+        >), and in LSST forecasts (<a
           href="https://arxiv.org/abs/2602.21863"
           target="_blank"
           rel="noreferrer">Robertson et al. 2026</a
-        >). Alongside SP(k), I co-developed <strong>GODMAX</strong> (<a
+        >). I also co-developed <strong>GODMAX</strong> (<a
           href="https://arxiv.org/abs/2401.18072"
           target="_blank"
-          rel="noreferrer">Pandey, Salcido et al. 2024</a
-        >), a <strong>JAX-based differentiable forward model</strong> of gas thermodynamics and matter
-        clustering for gradient-based Hamiltonian Monte Carlo inference, and <strong>Cosmic-Enu</strong>{' '}
-        (<a
+          rel="noreferrer">Pandey, Salcido et al. 2025</a
+        >), a <strong>JAX</strong> forward model that is differentiable, so it can be used with
+        Hamiltonian Monte Carlo, and <strong>Cosmic-Enu</strong> (<a
           href="https://arxiv.org/abs/2311.11240"
           target="_blank"
-          rel="noreferrer">Upadhye et al. 2023</a
-        >) for non-linear massive neutrino power spectra.
+          rel="noreferrer">Upadhye et al. 2024</a
+        >), an emulator for non-linear massive-neutrino power spectra.
       </p>
-      <p><a href="/research/spk">Full ANTILLES &amp; SP(k) architecture and software integrations →</a></p>
+      <p><a href="/research/spk">ANTILLES, SP(k) and software integrations →</a></p>
+    </article>
+
+    <article id="flamingo" class="research-section">
+      <p class="section-kicker">Flagship HPC simulations · 2.3 petabytes</p>
+      <h2>FLAMINGO and large-scale structure</h2>
+      <p>
+        I am a core developer of <strong>FLAMINGO</strong> (<em>Full-hydro Large-scale structure
+        simulations with All-sky Mapping for the Interpretation of Next Generation
+        Observations</em>), one of the largest cosmological hydrodynamical simulation suites to date
+        (<a
+          href="https://doi.org/10.1093/mnras/stad2419"
+          target="_blank"
+          rel="noreferrer">Schaye et al. 2023</a
+        >). It is run by the Virgo Consortium, and its flagship volume follows <strong>300 billion
+        particles</strong> in a 2.8 Gpc box. The subgrid parameters were calibrated by training Gaussian
+        process emulators on Latin hypercubes of simulations, then using MCMC to fit the observed
+        galaxy stellar mass function and cluster gas fractions while marginalising over observational
+        biases (<a
+          href="https://doi.org/10.1093/mnras/stad2540"
+          target="_blank"
+          rel="noreferrer">Kugel et al. 2023</a
+        >).
+      </p>
+      <p>
+        The suite varies both feedback and cosmology, which allows tests of how baryonic physics
+        couples to cosmological parameters in the S₈ tension (<a
+          href="https://doi.org/10.1093/mnras/stad3107"
+          target="_blank"
+          rel="noreferrer">McCarthy et al. 2023</a
+        >). My contributions include the tomographic thermal history study (<a
+          href="https://arxiv.org/abs/2605.11083"
+          target="_blank"
+          rel="noreferrer">Salcido et al. 2026</a
+        >), baryon-fraction limits on feedback solutions to the S₈ tension (<a
+          href="https://doi.org/10.1093/mnras/staf1055"
+          target="_blank"
+          rel="noreferrer">Salcido &amp; McCarthy 2025</a
+        >), and the 2.3-petabyte public data release (<a
+          href="https://arxiv.org/abs/2604.24324"
+          target="_blank"
+          rel="noreferrer">Helly et al. 2026</a
+        >). Before FLAMINGO I extended the <em>BAHAMAS</em> suite to study degeneracies between
+        baryonic physics and dynamical dark energy (<a
+          href="https://arxiv.org/abs/2004.07670"
+          target="_blank"
+          rel="noreferrer">Pfeifer et al. 2020</a
+        >), a running spectral index (<a
+          href="https://arxiv.org/abs/1907.09497"
+          target="_blank"
+          rel="noreferrer">Stafford et al. 2020</a
+        >), and halo-model power spectra (<a
+          href="https://arxiv.org/abs/2109.11855"
+          target="_blank"
+          rel="noreferrer">Acuto et al. 2021</a
+        >).
+      </p>
+      <p><a href="/research/flamingo">FLAMINGO calibration, data release and papers →</a></p>
+    </article>
+
+    <article id="tsz" class="research-section">
+      <p class="section-kicker">Tomographic inference · Salcido et al. 2026</p>
+      <h2>The cosmic thermal history from tSZ cross-correlations</h2>
+      <p>
+        The thermal Sunyaev–Zel'dovich (tSZ) effect measures the integrated pressure of ionised gas.
+        We cross-correlated all-sky <em>Planck</em> tSZ maps with galaxy catalogues across 18{' '}
+        <a href="/research/flamingo">FLAMINGO</a> variants and measured the tomographic bias-weighted
+        mean electron pressure ⟨<em>b</em><sub>h</sub><em>P</em><sub>e</sub>⟩(<em>z</em>). Over 0.1 ≤{' '}
+        <em>z</em> ≤ 1 it scales as roughly S₈<sup>3</sup> (<a
+          href="https://arxiv.org/abs/2605.11083"
+          target="_blank"
+          rel="noreferrer">Salcido et al. 2026</a
+        >).
+      </p>
+      <p>
+        At <em>z</em> ≤ 0.3 the signal barely depends on feedback (less than a 4% spread across all
+        models), so it anchors S₈. At higher redshift, stronger AGN feedback raises the large-scale
+        signal by pushing hot gas into halo outskirts, the opposite of its effect on cosmic shear.
+        Combining the two regimes separates S₈ from baryon physics. We also fitted a ~2%-accurate
+        analytic emulator for use in survey inference.
+      </p>
+      <p><a href="/research/tsz">The tSZ tomography study and MCMC constraints →</a></p>
     </article>
 
     <article id="accessible-research" class="research-section">
-      <p class="section-kicker">Reduced-Order Dynamical Modelling</p>
+      <p class="section-kicker">Reduced-order dynamical modelling</p>
       <h2>The Universe on a Piece of Paper</h2>
       <p>
         In <em>"The Universe on a Piece of Paper"</em> (<a
           href="https://doi.org/10.1093/mnras/stz3156"
           target="_blank"
           rel="noreferrer">Salcido, Bower &amp; Theuns 2020, MNRAS 491, 5083</a
-        >), we formulated an explicit analytical differential framework that factorises galaxy
-        evolution into cosmological dark-matter halo growth and a double-power-law baryonic conversion
-        efficiency regulated by stellar outflows at low mass and black-hole heating at high mass.
+        >), we separate galaxy evolution into dark-matter halo growth and a star-formation efficiency
+        modelled as a double power law, limited by stellar outflows at low mass and black-hole heating
+        at high mass.
       </p>
       <p>
-        Taking this empirical stellar-to-halo mass efficiency as input alongside dark-matter halo
-        growth, the model self-consistently predicts the galaxy stellar mass function (explaining
-        how its characteristic double-Schechter shape emerges from the transition between stellar and
-        AGN feedback), galaxy specific star-formation rates, and the cosmic star-formation history.
+        With that efficiency as input, the model predicts the galaxy stellar mass function (including
+        how its double-Schechter shape arises from the change between stellar and AGN feedback),
+        specific star-formation rates, and the cosmic star-formation history.
       </p>
-      <p>
-        <a href="/research/analytic-model"
-          >Launch the interactive simulator &amp; read the derivation →</a
-        >
-      </p>
+      <p><a href="/research/analytic-model">The interactive model and its derivation →</a></p>
     </article>
 
     <article id="black-hole-mergers" class="research-section">
-      <p class="section-kicker">Multi-Messenger Forecasting · ESA LISA Mission</p>
+      <p class="section-kicker">Multi-messenger forecasting · ESA LISA</p>
       <h2>Gravitational waves from supermassive black-hole mergers</h2>
       <p>
-        How the first supermassive black holes assembled within the first billion years after the Big
-        Bang remains poorly constrained by electromagnetic observations alone. In my doctoral work (<a
+        How the first supermassive black holes grew within a billion years of the Big Bang is poorly
+        constrained by electromagnetic observations alone. In my PhD (<a
           href="https://doi.org/10.1093/mnras/stw2048"
           target="_blank"
           rel="noreferrer">Salcido et al. 2016, MNRAS 463, 870</a
-        >), I coupled merger histories from the <em>EAGLE</em> cosmological hydrodynamical simulations
-        with relativistic inspiral–merger–ringdown waveform models (PhenomC) to forecast the
-        stochastic and resolved gravitational-wave signals detectable by the space-based <strong>ESA
-        LISA</strong> interferometer.
+        >), I combined merger histories from the <em>EAGLE</em> simulations with
+        inspiral–merger–ringdown waveform models (PhenomC) to forecast the signals that the
+        <strong>ESA LISA</strong> interferometer would detect.
       </p>
       <p>
-        We demonstrated that LISA will detect a highly diagnostic population of ~2 coalescences per
-        year dominated by near-seed black-hole binaries at <em>z</em> ∼ 1–2, where supernova feedback
-        in low-mass haloes delays early gas accretion. Because shifting the initial black-hole seed
-        mass by an order of magnitude shifts the observed waveform frequency peak by a full decade,
-        LISA gravitational-wave catalogues will directly distinguish between competing physical seeding
-        mechanisms.
+        The forecast is about two resolved coalescences per year, mostly near-seed black-hole binaries
+        at <em>z</em> ∼ 1–2, because supernova feedback in low-mass haloes delays gas accretion.
+        Changing the seed mass by an order of magnitude shifts the peak waveform frequency by a full
+        decade, so LISA catalogues could distinguish between seeding mechanisms.
       </p>
       <p>
-        <a href="/research/gws">Full gravitational-wave modelling &amp; LISA forecasts →</a> ·{' '}
+        <a href="/research/gws">Gravitational-wave modelling and LISA forecasts →</a> ·{' '}
         <a
           href="https://www.youtube.com/watch?v=1byJUJMy9cQ"
           target="_blank"
           rel="noreferrer"
         >
-          Watch documentary: <em>Searching for the seeds of supermassive black holes</em> ↗
+          Documentary: <em>Searching for the seeds of supermassive black holes</em> ↗
         </a>
       </p>
     </article>
 
     <article id="fine-tuning" class="research-section">
-      <p class="section-kicker">Cosmological Parameter Sensitivity &amp; Astrobiology</p>
-      <h2>Dark energy, cosmic fine-tuning &amp; galactic habitability</h2>
+      <p class="section-kicker">Cosmological parameters &amp; astrobiology</p>
+      <h2>Dark energy, fine-tuning &amp; galactic habitability</h2>
       <p>
-        The observed cosmological constant (&Lambda;) is ~120 orders of magnitude smaller than naive
-        quantum field theory expectations, prompting anthropic arguments that a much larger &Lambda;
-        would accelerate cosmic expansion too rapidly for galaxies and observers to form. To test this
-        quantitatively, we ran a suite of <em>EAGLE</em> hydrodynamical simulations varying &Lambda;
-        from zero up to 300× its observed value while holding primordial perturbations fixed (<a
+        The observed cosmological constant (&Lambda;) is about 120 orders of magnitude smaller than
+        naive quantum field theory predicts. Anthropic arguments say that a much larger &Lambda; would
+        accelerate the expansion too fast for galaxies and observers to form. To test this, we ran
+        <em>EAGLE</em> simulations with &Lambda; from zero up to 300 times its observed value, holding
+        the primordial perturbations fixed (<a
           href="https://doi.org/10.1093/mnras/sty879"
           target="_blank"
           rel="noreferrer">Salcido et al. 2018, MNRAS 477, 3744</a
@@ -275,24 +248,22 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
         >).
       </p>
       <p>
-        The simulations demonstrated that cosmic star formation is remarkably insensitive to dark
-        energy: because the cosmic star-formation rate peaks at <em>t</em> ≈ 3.5 Gyr, well before dark
-        energy dominates the expansion rate, increasing &Lambda; tenfold reduces total stellar mass by
-        only ~15%. Late-time star formation is throttled primarily by internal AGN feedback, showing
-        that under standard mass-weighted multiverse measures, astrophysics alone does not sharply
-        select our observed value of &Lambda;.
+        Cosmic star formation turned out to be insensitive to dark energy. It peaks at{' '}
+        <em>t</em> ≈ 3.5 Gyr, well before dark energy dominates the expansion, so a tenfold increase in
+        &Lambda; reduces the total stellar mass by only ~15%. Late-time star formation is limited mainly
+        by AGN feedback. Under standard mass-weighted multiverse measures, astrophysics alone does not
+        sharply select the observed value of &Lambda;.
       </p>
       <p>
         In <a
           href="https://doi.org/10.1093/mnras/stag1750"
           target="_blank"
           rel="noreferrer"
-        >Barnes, Lewis, Salcido et al. (2026, MNRAS 552, 3352)</a>, we extended this quantitative
-        framework to model <strong>galactic habitable zones</strong> inside cosmological simulations,
-        tracking five sterilising radiative and dynamical hazards across cosmic time: core-collapse and
-        Type Ia supernovae, gamma-ray bursts, quasar irradiation, and close stellar encounters. The
-        model demonstrates why mature, Milky-Way-mass disc outskirts maximise long-term planetary
-        survival (featured in <a
+        >Barnes, Lewis, Salcido et al. (2026, MNRAS 552, 3352)</a>, we modelled <strong>galactic
+        habitable zones</strong> inside cosmological simulations, tracking five hazards across cosmic
+        time: core-collapse and Type Ia supernovae, gamma-ray bursts, quasar irradiation, and close
+        stellar encounters. Planetary survival is longest in the outskirts of mature, Milky-Way-mass
+        discs (see our article in <a
           href="https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608"
           target="_blank"
           rel="noreferrer"
@@ -307,7 +278,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
             loading="lazy"
           />
           <figcaption>
-            <strong>Insensitivity to Dark Energy (Salcido et al. 2018, Fig. 8):</strong> Cosmic
+            <strong>Insensitivity to dark energy (Salcido et al. 2018, Fig. 8):</strong> Cosmic
             star-formation rate density from <em>t</em> = 0.5 to 20 Gyr comparing &Lambda;CDM and
             &Lambda; = 0 (EdS) simulations with and without AGN feedback.
           </figcaption>
@@ -319,7 +290,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
             loading="lazy"
           />
           <figcaption>
-            <strong>Galactic Habitable Zones (Barnes, Lewis, Salcido et al. 2026, Fig. 3):</strong>{' '}
+            <strong>Galactic habitable zones (Barnes, Lewis, Salcido et al. 2026, Fig. 3):</strong>{' '}
             Habitable time per unit baryonic mass across galaxy halo mass and redshift, with the Milky
             Way (MW) at Solar birth marked inside the 10<sup>11</sup>–10<sup>12</sup> M<sub>&odot;</sub> peak.
           </figcaption>
@@ -327,32 +298,31 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
       </div>
 
       <p>
-        <strong>Documentary feature:</strong>
         <a
           href="https://www.youtube.com/watch?v=2Fp_VK-xuKE"
           target="_blank"
           rel="noreferrer"
         >
-          <em>Could a Multiverse be hospitable to life?</em> (Durham University) ↗
+          Documentary: <em>Could a Multiverse be hospitable to life?</em> (Durham University) ↗
         </a>
       </p>
     </article>
 
     <article id="visualisation" class="research-section">
-      <p class="section-kicker">Radiative Transfer &amp; Synthetic Observations</p>
+      <p class="section-kicker">Radiative transfer &amp; synthetic observations</p>
       <h2>Scientific visualisation: photorealistic rendering, VR &amp; planetariums</h2>
       <p>
-        Comparing hydrodynamical simulations directly against space-telescope imagery requires forward
-        modelling the observational pipeline itself: mapping billions of resolution elements encoding
-        age, metallicity, and gas density through stellar population synthesis and dust radiative
-        transfer into synthetic multi-band photometry.
+        Comparing simulations directly with space-telescope images means forward modelling the
+        observation itself: taking billions of resolution elements with their ages, metallicities and
+        gas densities, and passing them through stellar population synthesis and dust radiative
+        transfer to produce synthetic multi-band images.
       </p>
       <p>
-        Below is a high-resolution cosmological zoom simulation of a Milky-Way-mass galaxy from the{' '}
-        <strong>ARTEMIS</strong> suite, which I post-processed with stellar population synthesis and
-        dust-extinction modelling to produce synthetic three-band optical imagery matched to the{' '}
-        <strong>Hubble Space Telescope (HST)</strong> filters, capturing hierarchical satellite
-        accretion, tidal streams, dust lanes, and secular disc settling to <em>z</em> = 0.
+        Below is a high-resolution zoom simulation of a Milky-Way-mass galaxy from the
+        <strong>ARTEMIS</strong> suite. I post-processed it with stellar population synthesis and dust
+        extinction to produce three-band optical images matched to the <strong>Hubble Space Telescope
+        (HST)</strong> filters. It shows satellite accretion, tidal streams, dust lanes, and the
+        settling of the disc to <em>z</em> = 0.
       </p>
 
       <div class="visualisation-showcase">
@@ -387,13 +357,13 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
       </div>
 
       <div class="collaboration-callout-card">
-        <span class="simulator-badge">Immersive Media &amp; Visualisation</span>
-        <h3>VR, Fulldome Planetarium Shows &amp; Production Collaborations</h3>
+        <span class="simulator-badge">VR &amp; planetarium work</span>
+        <h3>VR, fulldome shows &amp; production collaborations</h3>
         <p>
-          Alongside research diagnostics, I build ray-tracing, volumetric projection, and
-          virtual-reality (VR) pipelines that turn supercomputer simulations into immersive 3D
-          environments, including VR cosmic-web tours exhibited at the <strong>Royal Society Summer
-          Science Exhibition</strong> and the <strong>London Science Museum</strong>.
+          I also build ray-tracing, volumetric projection, and virtual-reality (VR) pipelines that turn
+          simulation output into 3D environments. VR tours of the cosmic web were shown at the
+          <strong>Royal Society Summer Science Exhibition</strong> and the <strong>London Science
+          Museum</strong>.
         </p>
         <div class="video-embed">
           <iframe
@@ -406,30 +376,30 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
           ></iframe>
         </div>
         <p>
-          <strong>360° VR Simulation Demo:</strong>{' '}
+          <strong>360° VR demo:</strong>{' '}
           <a
             href="https://www.youtube.com/watch?v=PxPyyxjZe_E"
             target="_blank"
             rel="noreferrer"
           >
-            Watch in interactive 8K 3D 360° VR on YouTube ↗
+            Watch in 8K 3D 360° on YouTube ↗
           </a>{' '}
-          (best experienced in a VR headset, YouTube app, or on YouTube desktop for full 360° mouse-drag).
+          (best in a VR headset or the YouTube app; on desktop you can drag to look around).
         </p>
         <p>
-          <strong>Collaborations:</strong> I partner with planetariums, museums, science centres,
-          documentary producers, and VFX studios on custom simulation visualisations and fulldome
-          shows. <a href={`mailto:${siteMeta.email}`}>Get in touch via email →</a>
+          <strong>Collaborations:</strong> I work with planetariums, museums, science centres,
+          documentary producers, and VFX studios on simulation visualisations and fulldome shows.
+          <a href={`mailto:${siteMeta.email}`}>Email me →</a>
         </p>
       </div>
     </article>
   </section>
 
-  <h2>Publications and open-source records</h2>
+  <h2>Publications</h2>
   <p>
-    30+ peer-reviewed and submitted papers (2,800+ citations). Browse the interactive, filterable
-    archive on the <a href="/publications">Publications page</a>, or view full records on{' '}
-    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and{' '}
+    30+ papers and 2,800+ citations. Browse the filterable list on the
+    <a href="/publications">Publications page</a>, or see
+    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and
     <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS / SciX</a>.
   </p>
 </BaseLayout>
