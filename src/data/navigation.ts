@@ -10,4 +10,5 @@ export const navigation: NavItem[] = [
   { href: '/publications', label: 'Publications' },
   { href: '/outreach', label: 'Outreach & Media' },
   { href: '/about', label: 'Experience & CV' },
+  { href: '/about-me', label: 'About Me' },
 ];
