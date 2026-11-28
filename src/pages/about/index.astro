@@ -1,371 +1,362 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { siteMeta } from '../../data/site';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteMeta } from "../../data/site";
+import { Image } from "astro:assets";
+
+import f1FactoryImg from "../../assets/images/about-f1-factory.jpg";
+import adamRiessImg from "../../assets/images/about-adam-riess.jpg";
+import rogerPenroseImg from "../../assets/images/about-roger-penrose.jpg";
+import martinReesImg from "../../assets/images/about-martin-rees.png";
+import harvardImg from "../../assets/images/about-harvard-2016.jpg";
+import brianCoxImg from "../../assets/images/about-brian-cox.jpeg";
+import westminsterImg from "../../assets/images/about-westminster.jpeg";
+import lumiereDurhamImg from "../../assets/images/about-lumiere-durham.jpg";
+import leidenImg from "../../assets/images/about-leiden-observatory.jpg";
+import williamImg from "../../assets/images/about-william.jpg";
+import mexicanSymposiumImg from "../../assets/images/about-mexican-symposium.jpg";
+import anfieldImg from "../../assets/images/about-anfield.jpg";
+import drums2005Img from "../../assets/images/about-drums-2005.jpg";
 ---
 
 <BaseLayout
-  title="Experience & CV"
-  description="Curriculum vitae, career history, technical stack, education, and patents of Dr Jaime Salcido, Senior Data Scientist in Formula 1 and PhD Computational Physicist."
+  title="About Me"
+  description="About Dr Jaime Salcido: conferences, public events, music, sport, and family."
 >
-  <p class="section-kicker">Curriculum Vitae &amp; Credentials</p>
-  <h1>Experience, technical stack &amp; education</h1>
-  <p class="page-intro">
-    I am a <strong>Senior Data Scientist</strong> at the Racing Bulls Formula 1 Team and a PhD
-    computational physicist with <strong>18+ years of quantitative engineering and research
-    experience</strong>. My career combines machine learning and Bayesian optimisation in Formula 1,
-    petabyte-scale simulation and surrogate modelling in academia, and statistical R&amp;D in the
-    automotive and medical-device industries.
-  </p>
-
-  <div class="hero-actions" style="margin-bottom: 2rem;">
-    <a href={`mailto:${siteMeta.email}`} class="btn-primary">Contact via Email →</a>
-    <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer" class="btn-secondary">LinkedIn Profile</a>
-    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer" class="btn-secondary">Google Scholar (2,800+ Citations)</a>
-    <a href={siteMeta.githubUrl} target="_blank" rel="noreferrer" class="btn-secondary">GitHub</a>
-    <a href="/publications" class="btn-secondary">Publications (30+)</a>
-  </div>
-
-  <section class="research-section" aria-label="Professional experience">
-    <p class="section-kicker">Career History</p>
-    <h2>Professional experience</h2>
-
-    <div class="timeline">
-      <article class="timeline-item timeline-current">
-        <div class="timeline-header">
-          <h3 class="timeline-role">Senior Data Scientist</h3>
-          <span class="timeline-date">Jan 2026 – Present</span>
-        </div>
-        <p class="timeline-org">Data Science Group · Racing Bulls Formula 1 Team · Milton Keynes, UK</p>
-        <ul class="timeline-bullets">
-          <li>
-            Own predictive modelling and constrained Bayesian optimisation systems supporting
-            time-critical trackside and factory engineering decisions under uncertainty.
-          </li>
-          <li>
-            Lead the development of hybrid physics-informed statistical models for component wear
-            prediction and car setup optimisation under FIA regulatory bounds, achieving sub-millimetre
-            predictive accuracy with calibrated posterior uncertainty.
-          </li>
-          <li>
-            Design and maintain automated Python pipelines for real-time telemetry and post-session
-            multi-source data integration across track, simulator, and rig environments.
-          </li>
-          <li>
-            Lead ML code peer review, testing standards, and CI pipeline integration; develop and
-            deploy internal APIs and interactive decision tools used directly by Vehicle Performance,
-            Aerodynamics, and Design Office engineers.
-          </li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="tech-pill">Bayesian Optimisation</span>
-          <span class="tech-pill">Physics-Informed ML</span>
-          <span class="tech-pill">End-to-End Python / CI</span>
-          <span class="tech-pill">APIs &amp; Decision Systems</span>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-header">
-          <h3 class="timeline-role">Data Scientist</h3>
-          <span class="timeline-date">Jan 2025 – Dec 2025</span>
-        </div>
-        <p class="timeline-org">Data Science Group · Racing Bulls Formula 1 Team · Milton Keynes, UK</p>
-        <ul class="timeline-bullets">
-          <li>
-            Enhanced aerodynamic mapping models using Gaussian process emulators, improving
-            response-surface fidelity while reducing computational overhead across aerodynamic
-            development cycles.
-          </li>
-          <li>
-            Owned end-to-end ML workflows, from data ingestion and feature engineering to model
-            validation and deployment, across high-frequency car sensor and wind-tunnel datasets.
-          </li>
-          <li>
-            Partnered with Aerodynamics, Vehicle Performance, and Design Office teams to scope,
-            prioritise, and deliver statistical modelling and numerical optimisation solutions.
-          </li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="tech-pill">Gaussian Process Emulators</span>
-          <span class="tech-pill">Aerodynamic Mapping</span>
-          <span class="tech-pill">High-Frequency Telemetry</span>
-          <span class="tech-pill">Wind-Tunnel Analytics</span>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-header">
-          <h3 class="timeline-role">
-            Lecturer in Physics &amp; Research Lecturer in Computational Astrophysics
-          </h3>
-          <span class="timeline-date">Sep 2023 – Jan 2025 (Research Visitor 2025 – Present)</span>
-        </div>
-        <p class="timeline-org">
-          Department of Physics, University of Liverpool &amp; Astrophysics Research Institute, Liverpool John Moores University · UK
+  <article class="prose prose-wide">
+    <section class="about-hero" aria-label="Introduction">
+      <div class="about-hero-copy">
+        <p class="section-kicker">About</p>
+        <h1>About me</h1>
+        <p class="page-intro">
+          I grew up in Chihuahua, where I started my career as a mechatronics engineer, before
+          moving to the UK for an MSc and PhD at Durham University, researching and lecturing in
+          Liverpool, and joining Formula&nbsp;1.
         </p>
-        <ul class="timeline-bullets">
-          <li>
-            Led undergraduate and MSc modules in <strong>General Relativity &amp; Cosmology</strong>,
-            mathematical methods, data science, and numerical simulation techniques; supervised graduate
-            and undergraduate research projects in machine learning and statistical inference.
-          </li>
-          <li>
-            Directed statistical inference research on large-scale cosmological structure, including
-            tomographic <a href="/research/tsz">tSZ cross-correlation pipelines</a>, baryon-fraction
-            inversion constraints on the S₈ tension (<a href="/research/spk">Salcido &amp; McCarthy 2025</a>),
-            and differentiable probabilistic modelling in JAX (<em>GODMAX</em>).
-          </li>
-          <li>
-            Continue to hold an honorary appointment as <strong>Research Visitor</strong> at the
-            Astrophysics Research Institute (LJMU) from Jan 2025, co-authoring FLAMINGO and DES/ACT
-            survey analyses alongside full-time Formula 1 work.
-          </li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="tech-pill">Bayesian Inference &amp; MCMC</span>
-          <span class="tech-pill">JAX Differentiable Models</span>
-          <span class="tech-pill">General Relativity &amp; Cosmology</span>
-          <span class="tech-pill">MSc Data Science Teaching</span>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-header">
-          <h3 class="timeline-role">Postdoctoral Research Scientist in Computational Cosmology</h3>
-          <span class="timeline-date">Oct 2018 – Sep 2023</span>
-        </div>
-        <p class="timeline-org">Astrophysics Research Institute · Liverpool John Moores University · UK</p>
-        <ul class="timeline-bullets">
-          <li>
-            Designed and executed the 400-simulation <a href="/research/spk">ANTILLES</a> hydrodynamical
-            suite and built <strong>SP(k)</strong>, a Gaussian process and empirical surrogate framework
-            that replaces millions of CPU hours of simulation with millisecond evaluations; deployed in
-            official <strong>CAMB</strong>, <strong>CosmoSIS</strong>, and LSST-DESC <strong>CCL</strong>{' '}
-            software libraries.
-          </li>
-          <li>
-            Core developer of the flagship <a href="/research/flamingo">FLAMINGO</a> simulation suite
-            (up to 300 billion particles and 2.3 PB of output), contributing to Gaussian process
-            emulator calibration, MCMC parameter estimation, and large-scale C++/Python HPC pipelines.
-          </li>
-          <li>
-            Implemented nonlinear, high-dimensional numerical optimisation and validation pipelines across
-            the <em>BAHAMAS</em>, <em>ARTEMIS</em>, and <em>FLAMINGO</em> simulation programmes,
-            contributing to 30+ peer-reviewed publications (2,800+ citations).
-          </li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="tech-pill">Surrogate &amp; GP Emulators</span>
-          <span class="tech-pill">C++ &amp; Python HPC</span>
-          <span class="tech-pill">CAMB / CosmoSIS Open Source</span>
-          <span class="tech-pill">Petabyte Data Pipelines</span>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-header">
-          <h3 class="timeline-role">Postgraduate Researcher (Computational Cosmology)</h3>
-          <span class="timeline-date">Sep 2014 – Sep 2018</span>
-        </div>
-        <p class="timeline-org">Institute for Computational Cosmology (ICC) · Durham University · UK</p>
-        <ul class="timeline-bullets">
-          <li>
-            Developed parallel C++ and Python Monte Carlo and multi-physics analysis pipelines on the
-            COSMA supercomputing facility for the <em>EAGLE</em> simulation consortium.
-          </li>
-          <li>
-            Combined cosmological merger trees with relativistic waveform models to forecast{' '}
-            <a href="/research/gws">supermassive black-hole gravitational-wave signals</a> for the ESA
-            LISA mission, ran multiverse dark-energy hydrodynamical simulations, and formulated the{' '}
-            <a href="/research/analytic-model">analytic dynamical model of galaxy formation</a>.
-          </li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="tech-pill">Parallel Monte Carlo</span>
-          <span class="tech-pill">EAGLE Consortium</span>
-          <span class="tech-pill">Gravitational Waves (LISA)</span>
-          <span class="tech-pill">Dynamical Systems</span>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-header">
-          <h3 class="timeline-role">Senior Components Engineer, New Products Introduction</h3>
-          <span class="timeline-date">Sep 2010 – Sep 2013</span>
-        </div>
-        <p class="timeline-org">Ethicon Inc. (Johnson &amp; Johnson) · Ciudad Juárez, Mexico</p>
-        <ul class="timeline-bullets">
-          <li>
-            Served as <strong>technical lead across two medical-device manufacturing plants</strong>,
-            driving mechanical design optimisation, validation, and quality engineering across R&amp;D
-            and production teams.
-          </li>
-          <li>
-            Applied Finite Element Analysis (FEA), <strong>Design for Six Sigma (Black Belt)</strong>,
-            and statistical process control (SPC) to high-volume manufacturing and test datasets to
-            isolate root causes and improve component reliability.
-          </li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="tech-pill">Technical Lead (2 Plants)</span>
-          <span class="tech-pill">Six Sigma Black Belt</span>
-          <span class="tech-pill">Statistical Process Control</span>
-          <span class="tech-pill">FEA &amp; Design Optimisation</span>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="timeline-header">
-          <h3 class="timeline-role">
-            Product Design R&amp;D Engineer, Advanced Powertrain Systems
-          </h3>
-          <span class="timeline-date">Jan 2008 – Nov 2009 (Engineering Lecturer, ITESM 2010–2011)</span>
-        </div>
-        <p class="timeline-org">Delphi Automotive Systems (Mexico Technical Centre) · Ciudad Juárez, Mexico</p>
-        <ul class="timeline-bullets">
-          <li>
-            Led R&amp;D for next-generation automotive powertrain sensors, developing mathematical
-            models, signal-processing filters, and control algorithms for performance-critical hardware.
-          </li>
-          <li>
-            Executed numerical characterisation and Design for Six Sigma validation; co-inventor on{' '}
-            <strong>1 patent application and 4 Records of Invention</strong>. Subsequently taught
-            undergraduate courses in Mechanical and Electrical Engineering at Tecnológico de Monterrey
-            (ITESM, 2010–2011).
-          </li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="tech-pill">Signal Processing &amp; Control</span>
-          <span class="tech-pill">Automotive Sensor R&amp;D</span>
-          <span class="tech-pill">1 Patent + 4 Records of Invention</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="research-section" aria-label="Education">
-    <p class="section-kicker">Academic Training</p>
-    <h2>Education</h2>
-
-    <div class="cards">
-      <article class="card">
-        <p class="entry-date">2014 – 2018 · Durham University, UK</p>
-        <h3>PhD in Computational Astrophysics</h3>
         <p>
-          <strong>Institute for Computational Cosmology (ICC)</strong>. High-performance hydrodynamical
-          simulations, numerical methods, and statistical inference on large-scale scientific datasets.
-          Supervised by Prof. Richard G. Bower &amp; Prof. Tom Theuns.
+          This page is a brief look at some of the conferences, public events, and people I have
+          met along the way, as well as a bit about life outside work.
         </p>
+      </div>
+
+      <figure class="about-hero-figure">
+        <Image
+          src={f1FactoryImg}
+          alt="Dr Jaime Salcido beside the Visa Cash App Racing Bulls Formula 1 car at the Milton Keynes factory"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption>At the Racing Bulls Formula 1 factory in Milton Keynes.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section-index" aria-label="About Me sections">
+      <p class="section-kicker">On this page</p>
+      <div class="topic-pills">
+        <a href="#conferences">Conferences &amp; Talks</a>
+        <a href="#public-events">Public Events</a>
+        <a href="#symposium">Mexican Symposium</a>
+        <a href="#music-sport">Music &amp; Sport</a>
+        <a href="#family">Family</a>
+      </div>
+    </section>
+
+    <section id="conferences" class="research-section" aria-label="Conferences and talks">
+      <p class="section-kicker">Research Travel</p>
+      <h2>Conferences &amp; talks</h2>
+      <p>
+        Presenting cosmology and gravitational-wave research internationally has given me the
+        opportunity to meet physicists whose papers I spent years studying.
+      </p>
+
+      <div class="story-grid-3" role="list">
+        <article class="story-card" role="listitem">
+          <div class="story-card-media story-card-media-portrait">
+            <Image
+              src={adamRiessImg}
+              alt="Dr Jaime Salcido and his family with Nobel Laureate Prof. Adam Riess at COSMO 2024"
+              loading="lazy"
+              style="object-position: center 15%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">COSMO 2024 · 2011 Nobel Prize in Physics</p>
+            <h3>Prof. Adam Riess</h3>
+            <p>
+              With Adam Riess (2011 Nobel Prize in Physics for the discovery of the accelerating
+              expansion of the Universe) and my family at{' '}
+              <a href="https://sites.google.com/view/cosmo2024/home" target="_blank" rel="noreferrer">COSMO 2024</a>,
+              where I presented my cosmology research.
+            </p>
+          </div>
+        </article>
+
+        <article class="story-card" role="listitem">
+          <div class="story-card-media story-card-media-portrait">
+            <Image
+              src={rogerPenroseImg}
+              alt="Dr Jaime Salcido with Nobel Laureate Sir Roger Penrose"
+              loading="lazy"
+              style="object-position: center 12%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">2020 Nobel Prize in Physics</p>
+            <h3>Sir Roger Penrose</h3>
+            <p>
+              With Sir Roger Penrose (2020 Nobel Prize in Physics for showing that black hole
+              formation is a robust prediction of general relativity), following a lecture in the UK.
+            </p>
+          </div>
+        </article>
+
+        <article class="story-card" role="listitem">
+          <div class="story-card-media story-card-media-portrait">
+            <Image
+              src={martinReesImg}
+              alt="Dr Jaime Salcido with Lord Martin Rees, Baron Rees of Ludlow"
+              loading="lazy"
+              style="object-position: center 15%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">Former Astronomer Royal</p>
+            <h3>Lord Martin Rees</h3>
+            <p>
+              With Lord Martin Rees, Baron Rees of Ludlow (former Astronomer Royal and President of
+              the Royal Society), whose work on cosmology and the multiverse motivated my PhD papers
+              on dark energy.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <article class="story-feature">
+        <figure class="story-feature-media">
+          <Image
+            src={harvardImg}
+            alt="Dr Jaime Salcido and his brother Javi outside Memorial Hall at Harvard University in May 2016"
+            loading="lazy"
+            style="object-position: center 20%;"
+          />
+        </figure>
+        <div class="story-feature-copy">
+          <p class="story-tag">Harvard-Smithsonian CfA · May 2016</p>
+          <h3>Ninth Harvard-Smithsonian Conference: "The Transient Sky"</h3>
+          <p>
+            Invited to the Harvard-Smithsonian Center for Astrophysics in Cambridge, Massachusetts
+            (May 16–19, 2016) to present our LISA gravitational-wave forecasts for supermassive
+            black-hole mergers. Photographed outside Memorial Hall with my brother Javi.
+          </p>
+        </div>
       </article>
+    </section>
 
-      <article class="card">
-        <p class="entry-date">2013 – 2014 · Durham University, UK</p>
-        <h3>MSc in Mathematical Sciences (Merit)</h3>
-        <p>
-          <strong>Department of Mathematical Sciences</strong>. Postgraduate training in probability
-          theory, statistical modelling, numerical and nonlinear optimisation,{' '}
-          <strong>mathematical finance</strong>, <strong>game theory</strong>, and mathematical physics.
-        </p>
-      </article>
+    <section id="public-events" class="research-section" aria-label="Public events and exhibitions">
+      <p class="section-kicker">Outreach</p>
+      <h2>Public events &amp; exhibitions</h2>
+      <p>
+        Outreach work around our simulations took us to a range of public and institutional venues
+        across the UK and Europe.
+      </p>
 
-      <article class="card">
-        <p class="entry-date">2002 – 2007 · Tecnológico de Monterrey (ITESM), Chihuahua</p>
-        <h3>BSc in Mechatronics Engineering (First-Class Honours)</h3>
-        <p>
-          Graduated with First-Class Honours. Emphasis on control systems, digital signal processing,
-          numerical methods, electromechanical design, and engineering simulation.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section class="research-section" aria-label="Technical skills">
-    <p class="section-kicker">Technical Capabilities</p>
-    <h2>Methods &amp; engineering stack</h2>
-
-    <div class="skills-grid">
-      <article class="skill-card">
-        <h3><span>01</span> Statistical Inference &amp; Quantitative Methods</h3>
-        <div class="pill-cloud">
-          <span class="tech-pill">Bayesian Inference</span>
-          <span class="tech-pill">MCMC &amp; Nested Sampling</span>
-          <span class="tech-pill">Monte Carlo Simulation</span>
-          <span class="tech-pill">Non-Stationary Time Series</span>
-          <span class="tech-pill">Digital Signal Processing</span>
-          <span class="tech-pill">Hypothesis Testing &amp; DoE</span>
-          <span class="tech-pill">Calibrated Uncertainty (UQ)</span>
+      <article class="story-banner">
+        <div class="story-banner-media">
+          <Image
+            src={lumiereDurhamImg}
+            alt="Cosmological simulation visuals projected onto Durham Cathedral during the Lumiere light art festival"
+            loading="lazy"
+          />
+        </div>
+        <div class="story-banner-body">
+          <p class="story-tag">Lumiere Durham</p>
+          <h3>Durham Cathedral</h3>
+          <p>
+            Visualisations from our cosmological simulations projected onto{' '}
+            <strong>Durham Cathedral</strong> during <em>Lumiere</em>, the UK's largest light art
+            festival.
+          </p>
         </div>
       </article>
 
-      <article class="skill-card">
-        <h3><span>02</span> Machine Learning &amp; Numerical Optimisation</h3>
-        <div class="pill-cloud">
-          <span class="tech-pill">Gaussian Processes</span>
-          <span class="tech-pill">Constrained Bayesian Opt</span>
-          <span class="tech-pill">Surrogate &amp; Emulator Systems</span>
-          <span class="tech-pill">Physics-Informed ML</span>
-          <span class="tech-pill">Nonlinear &amp; Multi-Objective Opt</span>
-          <span class="tech-pill">Differentiable Modelling (JAX)</span>
-          <span class="tech-pill">Deep Learning (PyTorch)</span>
-          <span class="tech-pill">Anomaly &amp; Shift Detection</span>
+      <div class="story-grid-2" role="list">
+        <article class="story-card" role="listitem">
+          <div class="story-card-media">
+            <Image
+              src={brianCoxImg}
+              alt="Dr Jaime Salcido demonstrating the Universe Creator console alongside Prof. Brian Cox at the Royal Society"
+              loading="lazy"
+              style="object-position: center 25%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">Royal Society, London</p>
+            <h3>Prof. Brian Cox</h3>
+            <p>
+              Teaching a bit of physics to Prof. Brian Cox while presenting our{' '}
+              <em>Galaxy Makers</em> exhibition and Universe Creator console at the Royal Society.
+            </p>
+          </div>
+        </article>
+
+        <article class="story-card" role="listitem">
+          <div class="story-card-media">
+            <Image
+              src={westminsterImg}
+              alt="Dr Jaime Salcido demonstrating virtual-reality cosmic simulations inside the Palace of Westminster"
+              loading="lazy"
+              style="object-position: center 20%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">UK Parliament</p>
+            <h3>Palace of Westminster</h3>
+            <p>
+              Demonstrating interactive VR cosmological simulations to MPs and industry guests in the
+              Houses of Parliament.
+            </p>
+          </div>
+        </article>
+
+        <article class="story-card" role="listitem">
+          <div class="story-card-media">
+            <Image
+              src={leidenImg}
+              alt="Visitors exploring the Galaxy Maker hologram console inside Oude Sterrewacht Leiden"
+              loading="lazy"
+              style="object-position: center 30%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">Leiden, Netherlands</p>
+            <h3>Oude Sterrewacht Leiden</h3>
+            <p>
+              Visitors trying the <em>Galaxy Makers</em> hologram console at the Old Observatory of
+              Leiden.
+            </p>
+          </div>
+        </article>
+
+        <article class="story-card" role="listitem">
+          <div class="story-card-media">
+            <Image
+              src={williamImg}
+              alt="Dr Jaime Salcido demonstrating the Universe Creator console to musician will.i.am"
+              loading="lazy"
+              style="object-position: center 18%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">Durham Celebrate Science</p>
+            <h3>will.i.am</h3>
+            <p>
+              Demonstrating the Universe Creator console to musician and STEM advocate{' '}
+              <strong>will.i.am</strong>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="symposium" class="research-section" aria-label="Mexican academic symposium">
+      <p class="section-kicker">Organisation</p>
+      <h2>XV Symposium of Mexican Studies and Students in the UK</h2>
+
+      <article class="story-feature">
+        <figure class="story-feature-media">
+          <Image
+            src={mexicanSymposiumImg}
+            alt="Dr Jaime Salcido on a panel with Mexican Ambassador Julián Ventura Valero at the XV Symposium of Mexican Studies and Students in the UK"
+            loading="lazy"
+            style="object-position: center 25%;"
+          />
+        </figure>
+        <div class="story-feature-copy">
+          <p class="story-tag">Durham University</p>
+          <h3>Panel with Ambassador Julián Ventura Valero</h3>
+          <p>
+            I organised the{' '}
+            <a
+              href="https://embamex.sre.gob.mx/reinounido/index.php/en/cultura/8-cultura/1415-xv-symposium-of-mexican-studies-and-students-in-the-united-kingdom"
+              target="_blank"
+              rel="noreferrer"
+            >
+              XV Symposium of Mexican Studies and Students in the United Kingdom
+            </a>{' '}
+            at Durham University, the largest annual academic conference for Mexican students and
+            researchers in the UK. Pictured on a panel with{' '}
+            <strong>Julián Ventura Valero</strong>, Mexican Ambassador to the UK (2017–2018).
+          </p>
         </div>
       </article>
+    </section>
 
-      <article class="skill-card">
-        <h3><span>03</span> Software Engineering &amp; Computing</h3>
-        <div class="pill-cloud">
-          <span class="tech-pill">Python (NumPy, SciPy, Pandas)</span>
-          <span class="tech-pill">scikit-learn &amp; statsmodels</span>
-          <span class="tech-pill">C / C++</span>
-          <span class="tech-pill">SQL &amp; R</span>
-          <span class="tech-pill">MATLAB</span>
-          <span class="tech-pill">Production CI/CD &amp; Testing</span>
-          <span class="tech-pill">REST APIs &amp; Internal Tooling</span>
-          <span class="tech-pill">Linux &amp; MPI/OpenMP HPC</span>
-          <span class="tech-pill">CFD / FEA / Multi-Physics</span>
-        </div>
-      </article>
-    </div>
-  </section>
+    <section id="music-sport" class="research-section" aria-label="Music and sport">
+      <p class="section-kicker">Outside Work</p>
+      <h2>Music &amp; sport</h2>
 
-  <section class="research-section" aria-label="Honours, patents and interests">
-    <p class="section-kicker">Distinctions &amp; Additional Background</p>
-    <h2>Intellectual property, open-source software &amp; music</h2>
+      <div class="story-grid-2" role="list">
+        <article class="story-card" role="listitem">
+          <div class="story-card-media">
+            <Image
+              src={drums2005Img}
+              alt="Jaime Salcido playing his Mapex Orion Classic Birdseye Maple drum kit"
+              loading="lazy"
+              style="object-position: center 20%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">27+ Years</p>
+            <h3>My drums</h3>
+            <p>
+              I have played drums for over 27 years (live gigs, studio recording, and digital audio
+              work). My <strong>Mapex Orion Classic Birdseye Maple</strong> has been with me for more
+              than twenty years and is still the love of my life.
+            </p>
+          </div>
+        </article>
 
-    <div class="cards">
-      <article class="card">
-        <p class="entry-date">Industrial IP &amp; Quality Leadership</p>
-        <h3>Patent &amp; Six Sigma Black Belt</h3>
-        <p>
-          Co-inventor on <strong>1 automotive sensor patent application</strong> and{' '}
-          <strong>4 Records of Invention</strong> at Delphi Technical Centre, and certified in{' '}
-          <strong>Design for Six Sigma (Black Belt)</strong> at Johnson &amp; Johnson.
-        </p>
-      </article>
+        <article class="story-card" role="listitem">
+          <div class="story-card-media">
+            <Image
+              src={anfieldImg}
+              alt="Jaime Salcido at Anfield stadium wearing a Liverpool FC scarf"
+              loading="lazy"
+              style="object-position: center 18%;"
+            />
+          </div>
+          <div class="story-card-body">
+            <p class="story-tag">Football · NFL · NBA</p>
+            <h3>My teams</h3>
+            <p>
+              I am a massive <strong>Liverpool FC</strong>, <strong>Kansas City Chiefs</strong>, and{' '}
+              <strong>New York Knicks</strong> fan, and have been lucky enough to watch Liverpool
+              at <strong>Anfield</strong> several times. My mood for the week depends entirely
+              on how Liverpool do on the weekend and in the Champions League.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <p class="entry-date">Open-Source Scientific Software</p>
-        <h3>CAMB, CosmoSIS &amp; pySPK</h3>
-        <p>
-          Author of the <a href="/research/spk">SP(k)</a> baryonic power-spectrum emulator integrated
-          into official community inference codes including <strong>CAMB</strong>, the{' '}
-          <strong>CosmoSIS</strong> standard library, and LSST-DESC <strong>CCL</strong>.
-        </p>
-      </article>
+    <section id="family" class="research-section" aria-label="Family">
+      <p class="section-kicker">Personal</p>
+      <h2>Family</h2>
+      <p>
+        My career has only been possible because of my family. My parents have always trusted and
+        supported me: my dad taught me to aim high and look up at the stars, and my mum has been a
+        constant source of love and encouragement. My brother <strong>Javi</strong> and my sister{' '}
+        <strong>Danny</strong> continually inspire me to do better.
+      </p>
+      <p>
+        At home, I owe everything to my wife <strong>Diana</strong> and our two children,{' '}
+        <strong>Daniel and Anne</strong>.
+      </p>
 
-      <article class="card">
-        <p class="entry-date">27+ Years</p>
-        <h3>Musician &amp; Digital Audio / DSP</h3>
-        <p>
-          Active drummer and musician for over 27 years, with extensive practical experience in live
-          performance, studio recording engineering, and digital audio signal processing.
-        </p>
-      </article>
-    </div>
-
-    <p class="section-nav">
-      For a more personal look at conferences, outreach, music, and family, see the{' '}
-      <a href="/about-me">About Me page →</a>
-    </p>
-  </section>
+      <div class="hero-actions" style="margin-top: 1.5rem;">
+        <a href="/about" class="btn-primary">Experience &amp; CV →</a>
+        <a href="/outreach" class="btn-secondary">Outreach &amp; Media</a>
+        <a href={`mailto:${siteMeta.email}`} class="btn-secondary">Get in Touch</a>
+      </div>
+    </section>
+  </article>
 </BaseLayout>
