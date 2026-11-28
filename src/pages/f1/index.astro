@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { siteMeta } from '../../data/site';
 import { Image } from 'astro:assets';
 import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
 ---
@@ -302,16 +301,5 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         predictive distributions that quantify tail risk alongside expected return.
       </li>
     </ul>
-  </section>
-
-  <section class="research-section">
-    <p class="section-kicker">Contact</p>
-    <h2>Senior quantitative, applied AI &amp; motorsport modelling discussions</h2>
-    <p>
-      For discussions regarding senior or principal roles in quantitative research, applied machine
-      learning, strategy and performance modelling, or technical advisory work, reach me via{' '}
-      <a href={`mailto:${siteMeta.email}`}>email</a> or connect on{' '}
-      <a href={siteMeta.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>.
-    </p>
   </section>
 </BaseLayout>
