@@ -67,7 +67,7 @@ const ids = {
 
   <noscript>JavaScript is required to load the interactive model.</noscript>
 
-  <script is:inline>
+  <script is:inline data-astro-rerun>
     (() => {
       let Plotly = null;
 
@@ -575,6 +575,8 @@ const ids = {
             loadJsonDataset('/data/csfr_observed.json'),
           ]);
 
+          if (!embedShell?.isConnected) return;
+
           const observed = { moustakas, baldry, gilbank, csfr };
           const renderCurrent = () => render(observed);
 
@@ -617,9 +619,8 @@ const ids = {
 
           renderCurrent();
         } catch (error) {
-          const shell = document.querySelector('.plotly-embed-shell');
-          if (shell) {
-            shell.insertAdjacentHTML(
+          if (embedShell?.isConnected) {
+            embedShell.insertAdjacentHTML(
               'beforeend',
               '<p style="margin:0.75rem 0 0;color:#7f1d1d;font-size:0.9rem;">Interactive plots failed to load. Please refresh the page.</p>'
             );
