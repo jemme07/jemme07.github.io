@@ -93,5 +93,20 @@ const jsonLd = {
         <Footer />
       </div>
     </div>
+    <script is:inline>
+      (() => {
+        const hydrateEmailLinks = () => {
+          document.querySelectorAll('a[data-email-user][data-email-domain]').forEach((el) => {
+            const user = el.getAttribute('data-email-user');
+            const domain = el.getAttribute('data-email-domain');
+            if (user && domain) {
+              el.setAttribute('href', `mailto:${user}@${domain}`);
+            }
+          });
+        };
+        hydrateEmailLinks();
+        document.addEventListener('astro:page-load', hydrateEmailLinks);
+      })();
+    </script>
   </body>
 </html>

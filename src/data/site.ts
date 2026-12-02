@@ -7,7 +7,8 @@ export const siteMeta = {
   description:
     'Dr Jaime Salcido, Senior Data Scientist at Racing Bulls Formula 1 Team and PhD computational physicist. 18+ years building Bayesian models, Gaussian process emulators, numerical optimisation systems, and petabyte-scale simulations.',
   socialImage: '/images/cosmo-hero.jpg',
-  email: 'jaime.salcido@gmail.com',
+  emailUser: 'jaime.salcido',
+  emailDomain: 'gmail.com',
   scholarUrl: 'https://scholar.google.com/citations?user=YIPgsjcAAAAJ&hl=en',
   linkedinUrl: 'https://www.linkedin.com/in/jaime-salcido/',
   githubUrl: 'https://github.com/jemme07',
