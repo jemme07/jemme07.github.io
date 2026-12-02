@@ -2,7 +2,7 @@ export const siteMeta = {
   name: 'Dr Jaime Salcido',
   shortName: 'Jaime Salcido',
   rolePrimary: 'Senior Data Scientist · Formula\u00A01',
-  roleSecondary: 'PhD\u00A0Computational\u00A0Physics · Statistical Modelling, Optimisation & Simulation',
+  roleSecondary: 'PhD\u00A0Computational\u00A0Astrophysics · Statistical Modelling, Optimisation & Simulation',
   title: 'Senior Data Scientist (F1) · Statistical Modelling, Optimisation & Computational Physics',
   description:
     'Dr Jaime Salcido, Senior Data Scientist at Racing Bulls Formula 1 Team and PhD computational physicist. 18+ years building Bayesian models, Gaussian process emulators, numerical optimisation systems, and petabyte-scale simulations.',

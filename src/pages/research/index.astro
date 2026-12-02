@@ -19,8 +19,8 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
     costs millions of CPU hours.
   </p>
   <p class="page-intro">
-    To make statistical inference tractable at this scale, I combine <strong>petabyte-scale C++ and
-    Python hydrodynamical simulations</strong> (as a core developer of{' '}
+    To make statistical inference tractable at this scale, I combine <strong>petabyte-scale
+    hydrodynamical simulations</strong> (as a core developer of{' '}
     <a href="/research/flamingo">FLAMINGO</a>, and having designed and run{' '}
     <a href="/research/spk">ANTILLES</a>) with <strong>sample-efficient surrogate models</strong>:
     Gaussian process emulators, principal-component basis models, and differentiable probabilistic
@@ -34,7 +34,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
       <a href="#antilles-spk">ANTILLES, SP(k) &amp; emulators</a>
       <a href="#flamingo">FLAMINGO (300B particles)</a>
       <a href="#tsz">tSZ thermal history</a>
-      <a href="#accessible-research">Interactive dynamical model</a>
+      <a href="#accessible-research">The Universe on a Piece of Paper</a>
       <a href="#black-hole-mergers">LISA black-hole mergers</a>
       <a href="#fine-tuning">Multiverse &amp; habitability</a>
       <a href="#visualisation">Ray-tracing &amp; VR</a>
@@ -97,7 +97,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
     </article>
 
     <article id="flamingo" class="research-section">
-      <p class="section-kicker">Flagship HPC simulations · 2.3 petabytes</p>
+      <p class="section-kicker">HPC simulations · 2.3 petabytes</p>
       <h2>FLAMINGO and large-scale structure</h2>
       <p>
         I am a core developer of <strong>FLAMINGO</strong> (<em>Full-hydro Large-scale structure
@@ -107,7 +107,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
           href="https://doi.org/10.1093/mnras/stad2419"
           target="_blank"
           rel="noreferrer">Schaye et al. 2023</a
-        >). It is run by the Virgo Consortium, and its flagship volume follows <strong>300 billion
+        >). It is run by the Virgo Consortium, and its largest volume follows <strong>300 billion
         particles</strong> in a 2.8 Gpc box. The subgrid parameters were calibrated by training Gaussian
         process emulators on Latin hypercubes of simulations, then using MCMC to fit the observed
         galaxy stellar mass function and cluster gas fractions while marginalising over observational
@@ -207,8 +207,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
           target="_blank"
           rel="noreferrer">Salcido et al. 2016, MNRAS 463, 870</a
         >), I combined merger histories from the <em>EAGLE</em> simulations with
-        inspiral–merger–ringdown waveform models (PhenomC) to forecast the signals that the
-        <strong>ESA LISA</strong> interferometer would detect.
+        inspiral–merger–ringdown waveform models (PhenomC) to forecast the signals that the <strong>ESA LISA</strong> interferometer would detect.
       </p>
       <p>
         The forecast is about two resolved coalescences per year, mostly near-seed black-hole binaries
@@ -234,8 +233,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
       <p>
         The observed cosmological constant (&Lambda;) is about 120 orders of magnitude smaller than
         naive quantum field theory predicts. Anthropic arguments say that a much larger &Lambda; would
-        accelerate the expansion too fast for galaxies and observers to form. To test this, we ran
-        <em>EAGLE</em> simulations with &Lambda; from zero up to 300 times its observed value, holding
+        accelerate the expansion too fast for galaxies and observers to form. To test this, we ran <em>EAGLE</em> simulations with &Lambda; from zero up to 300 times its observed value, holding
         the primordial perturbations fixed (<a
           href="https://doi.org/10.1093/mnras/sty879"
           target="_blank"
@@ -263,7 +261,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
         habitable zones</strong> inside cosmological simulations, tracking five hazards across cosmic
         time: core-collapse and Type Ia supernovae, gamma-ray bursts, quasar irradiation, and close
         stellar encounters. Planetary survival is longest in the outskirts of mature, Milky-Way-mass
-        discs (see our article in <a
+        discs (see the article in <a
           href="https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608"
           target="_blank"
           rel="noreferrer"
@@ -310,7 +308,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
 
     <article id="visualisation" class="research-section">
       <p class="section-kicker">Radiative transfer &amp; synthetic observations</p>
-      <h2>Scientific visualisation: photorealistic rendering, VR &amp; planetariums</h2>
+      <h2>Scientific visualisation: synthetic observations, VR &amp; planetarium shows</h2>
       <p>
         Comparing simulations directly with space-telescope images means forward modelling the
         observation itself: taking billions of resolution elements with their ages, metallicities and
@@ -318,8 +316,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
         transfer to produce synthetic multi-band images.
       </p>
       <p>
-        Below is a high-resolution zoom simulation of a Milky-Way-mass galaxy from the
-        <strong>ARTEMIS</strong> suite. I post-processed it with stellar population synthesis and dust
+        Below is a high-resolution zoom simulation of a Milky-Way-mass galaxy from the <strong>ARTEMIS</strong> suite. I post-processed it with stellar population synthesis and dust
         extinction to produce three-band optical images matched to the <strong>Hubble Space Telescope
         (HST)</strong> filters. It shows satellite accretion, tidal streams, dust lanes, and the
         settling of the disc to <em>z</em> = 0.
@@ -361,8 +358,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
         <h3>VR, fulldome shows &amp; production collaborations</h3>
         <p>
           I also build ray-tracing, volumetric projection, and virtual-reality (VR) pipelines that turn
-          simulation output into 3D environments. VR tours of the cosmic web were shown at the
-          <strong>Royal Society Summer Science Exhibition</strong> and the <strong>London Science
+          simulation output into 3D environments. VR tours of the cosmic web were shown at the <strong>Royal Society Summer Science Exhibition</strong> and the <strong>London Science
           Museum</strong>.
         </p>
         <div class="video-embed">
@@ -387,9 +383,9 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
           (best in a VR headset or the YouTube app; on desktop you can drag to look around).
         </p>
         <p>
-          <strong>Collaborations:</strong> I work with planetariums, museums, science centres,
-          documentary producers, and VFX studios on simulation visualisations and fulldome shows.
-          <a href={`mailto:${siteMeta.email}`}>Email me →</a>
+          <strong>Collaborations:</strong> In my own time I develop simulation visualisations for
+          outreach, planetarium shows and VR. If you run a planetarium, museum or science centre and
+          would like to use them, <a href={`mailto:${siteMeta.email}`}>email me →</a>
         </p>
       </div>
     </article>
@@ -397,9 +393,6 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
 
   <h2>Publications</h2>
   <p>
-    30+ papers and 2,800+ citations. Browse the filterable list on the
-    <a href="/publications">Publications page</a>, or see
-    <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and
-    <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS / SciX</a>.
+    30+ papers and 2,800+ citations. Browse the filterable list on the <a href="/publications">Publications page</a>, or see <a href={siteMeta.scholarUrl} target="_blank" rel="noreferrer">Google Scholar</a> and <a href={siteMeta.adsUrl} target="_blank" rel="noreferrer">NASA ADS / SciX</a>.
   </p>
 </BaseLayout>

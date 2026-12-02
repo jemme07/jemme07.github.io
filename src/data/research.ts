@@ -18,7 +18,7 @@ export const selectedProjects: ResearchProject[] = [
   {
     name: 'FLAMINGO',
     summary:
-      'Flagship 300-billion-particle cosmological simulation suite calibrated via Gaussian process emulation and MCMC against galaxy and cluster observables (2.3 PB public data release).',
+      '300-billion-particle cosmological simulation suite calibrated via Gaussian process emulation and MCMC against galaxy and cluster observables (2.3 PB public data release).',
   },
   {
     name: 'tSZ Cosmic Thermal History',

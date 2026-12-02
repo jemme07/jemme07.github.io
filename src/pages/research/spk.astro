@@ -17,7 +17,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
     <p class="page-intro">
       <strong>SP(k)</strong> is a simulation-calibrated surrogate model predicting the suppression of
       the non-linear matter power spectrum caused by baryonic feedback. Built on the 400-simulation{' '}
-      <strong>ANTILLES</strong> hydrodynamical suite, it parameterises baryonic back-reaction directly
+      <strong>ANTILLES</strong> hydrodynamical suite, it parameterises baryonic back-reaction
       in terms of an observable physical quantity (the baryon fraction of group- and cluster-mass
       haloes), enabling joint astrophysical and cosmological inference in weak-lensing and CMB pipelines.
     </p>
@@ -45,8 +45,8 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
         collisionless dark-matter-only simulations. On comoving scales below ~10 Mpc
         (<em>k</em> &gt; 0.1 <em>h</em> Mpc<sup>−1</sup>), AGN and stellar outflows eject gas from
         galaxy groups, redistributing mass and suppressing the matter power spectrum by up to 30%.
-        Unmodelled baryonic suppression severely biases inferred cosmological parameters, particularly
-        S₈ = &sigma;₈(&Omega;<sub>m</sub>/0.3)<sup>0.5</sup>. Forecasts for Rubin LSST demonstrate that
+        Ignoring baryonic suppression biases the inferred cosmological parameters, especially
+        S₈ = &sigma;₈(&Omega;<sub>m</sub>/0.3)<sup>0.5</sup>. Forecasts for Rubin LSST show that
         without informative physical priors on baryonic feedback, S₈ uncertainties nearly double and ten
         years of survey integration barely improve upon Year-1 constraints
         (<a href="https://arxiv.org/abs/2602.21863" target="_blank" rel="noreferrer">Robertson et al. 2026</a>).
@@ -57,7 +57,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
 
     <article class="research-section">
       <p class="section-kicker">Physical parameterisation &amp; training suite</p>
-      <h2>Mapping the feedback manifold with 400 ANTILLES simulations</h2>
+      <h2>400 simulations to map feedback</h2>
       <p>
         The physical foundation of SP(k) is that non-linear matter power spectrum suppression on scales
         relevant to weak lensing is governed by the baryon fraction retained within group- and
@@ -126,12 +126,12 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
       <p>
         Parameterising power-spectrum suppression through observable halo baryon fractions allows
         cosmological pipelines to incorporate external X-ray, Sunyaev–Zel'dovich, and weak-lensing mass
-        calibrations directly as priors:
+        calibrations as priors:
       </p>
       <ul>
         <li>
           <strong>DES Year 3 Weak Lensing × ACT Kinetic SZ:</strong> Joint analysis using SP(k) to
-          simultaneously constrain cosmology and feedback, demonstrating a preference for stronger gas
+          simultaneously constrain cosmology and feedback, with a preference for stronger gas
           ejection than standard fiducial simulations predict
           (<a href="https://doi.org/10.1093/mnras/stae2100" target="_blank" rel="noreferrer">Bigwood et al. 2024, MNRAS 534, 655</a>).
         </li>
@@ -158,7 +158,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
         given level of small-scale power suppression), we tested whether unmodelled AGN feedback alone
         can reconcile Planck CMB cosmology with low-redshift cosmic shear measurements. We showed that
         attributing the entire S₈ tension to baryonic feedback requires group-scale baryon fractions
-        3–6σ lower than measured by X-ray and weak-lensing observations, demonstrating that baryonic
+        3–6σ lower than measured by X-ray and weak-lensing observations, so baryonic
         feedback under standard observational calibrations cannot resolve the tension in isolation
         (<a href="https://doi.org/10.1093/mnras/staf1055" target="_blank" rel="noreferrer">Salcido &amp; McCarthy 2025, MNRAS 541, 899</a>).
       </p>
@@ -168,8 +168,8 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
       <p class="section-kicker">Kinetic SZ benchmarks</p>
       <h2>Calibrating feedback models with DESI + ACT kinetic SZ</h2>
       <p>
-        Combining the ANTILLES suite with FLAMINGO, BAHAMAS, SIMBA, and FABLE, we established the first
-        systematic cross-simulation benchmark of the kinetic Sunyaev–Zel'dovich (kSZ) effect, showing
+        Combining the ANTILLES suite with FLAMINGO, BAHAMAS, SIMBA, and FABLE, we compared the
+        kinetic Sunyaev–Zel'dovich (kSZ) effect across five simulation suites, showing
         that kSZ radial profiles tightly predict matter power-spectrum suppression down to lower halo
         masses than X-ray or tSZ measurements probe. Confronting these predictions with DESI Year 1 +
         ACT data rules out weak-feedback models at &gt;3σ while favouring stronger ejective feedback
@@ -179,7 +179,7 @@ import spkSpearmanImg from '../../assets/images/research-spk-spearman.png';
 
     <h2>Open-source software &amp; emulator ecosystem</h2>
     <p>
-      SP(k) and related surrogate models from our programme are deployed across standard cosmological
+      SP(k) and related surrogate models from our programme are available in standard cosmological
       inference libraries:
     </p>
     <ul>

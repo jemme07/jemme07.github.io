@@ -19,9 +19,8 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
       their high dimensionality can obscure which physical mechanism controls a given macroscopic
       observable. In <a href="https://doi.org/10.1093/mnras/stz3156" target="_blank" rel="noreferrer">
         Salcido, Bower &amp; Theuns (2020, MNRAS 491, 5083)
-      </a>, we formulated a closed-form analytical dynamical system that factorises cosmological
-      structure growth from baryonic feedback efficiency, isolating the governing equations of galaxy
-      evolution.
+      </a>, we wrote galaxy formation as a small set of equations that separate dark-matter halo
+      growth from baryonic feedback efficiency.
     </p>
 
     <figure class="research-hero-figure">
@@ -60,7 +59,7 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
       </p>
       <p>
         Using this empirical stellar-to-halo mass relation as the baryonic input alongside
-        dark-matter halo growth, the analytical system self-consistently predicts the galaxy stellar
+        dark-matter halo growth, the analytical system predicts the galaxy stellar
         mass function, galaxy specific star-formation rates, and the cosmic star-formation rate
         density &rho;&#775;<sub>&star;</sub>(<em>t</em>) at both low and high redshifts.
         In particular, the exponential "Schechter knee" of the galaxy stellar mass function emerges
@@ -69,13 +68,13 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
       </p>
       <p>
         Because the equations are explicit, structural discrepancies with high-redshift observations
-        diagnose missing physical dependencies directly. Holding &epsilon;<sub>&star;</sub> fixed as a
+        diagnose missing physical dependencies. Holding &epsilon;<sub>&star;</sub> fixed as a
         function of halo mass accurately matches the observed galaxy stellar mass function out to{' '}
         <em>z</em> ≈ 4, but underpredicts galaxy counts at higher redshifts. Reformulating the
         transition threshold in terms of halo virial temperature <em>T</em><sub>vir</sub> (which scales
         as <em>M</em><sub>h</sub><sup>2/3</sup>(1 + <em>z</em>)) captures the deeper gravitational
-        potentials of early haloes and recovers high-redshift galaxy abundances, pinpointing where
-        time-dependent gas retention physics enters the governing dynamics.
+        potentials of early haloes and recovers high-redshift galaxy abundances, showing where
+        gas retention has to change with time.
       </p>
 
       <div class="paper-figures-grid">
@@ -110,7 +109,7 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
 
     <section class="research-section" aria-labelledby="interactive-model-heading">
       <p class="section-kicker">Interactive model</p>
-      <h2 id="interactive-model-heading">Real-time parameter sensitivity across coupled observables</h2>
+      <h2 id="interactive-model-heading">Try the model</h2>
       <p>
         The interactive model below updates in real time
         as you vary the normalisation, low- and high-mass feedback slopes, characteristic transition
@@ -127,8 +126,7 @@ import analyticEvolImg from '../../assets/images/research-analytic-evol.png';
       <p class="section-kicker">Role of the model</p>
       <h2 id="reading-plots-heading">How the analytic model complements the simulations</h2>
       <p>
-        Simulations such as <a href="/research/flamingo">FLAMINGO</a> and emulators such as
-        <a href="/research/spk">SP(k)</a> give accurate forward predictions, but it is hard to read
+        Simulations such as <a href="/research/flamingo">FLAMINGO</a> and emulators such as <a href="/research/spk">SP(k)</a> give accurate forward predictions, but it is hard to read
         from them which ingredient drives a result. The analytic model is cheap enough to explore
         interactively, and its equations show how the observables respond to each parameter: the
         feedback scaling laws, the transition mass, and the dark energy density.

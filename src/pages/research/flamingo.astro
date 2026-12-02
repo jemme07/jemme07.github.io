@@ -11,12 +11,12 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
   description="The FLAMINGO project: 300-billion-particle cosmological hydrodynamical simulations calibrated with Gaussian process emulators and MCMC. Core development by Dr Jaime Salcido."
 >
   <article class="prose prose-wide">
-    <p class="section-kicker">Flagship HPC simulations · 300 billion particles · 2.3 PB</p>
+    <p class="section-kicker">HPC simulations · 300 billion particles · 2.3 PB</p>
     <h1>The FLAMINGO Project</h1>
     <p class="page-intro">
       FLAMINGO (<em>Full-hydro Large-scale structure simulations with All-sky Mapping for the
       Interpretation of Next Generation Observations</em>) is one of the largest cosmological
-      hydrodynamical simulation suites ever executed. I am a core developer of the project, led by the{' '}
+      hydrodynamical simulation suites to date. I am a core developer of the project, led by the{' '}
       <a href="https://virgo.dur.ac.uk/" target="_blank" rel="noreferrer">Virgo Consortium</a> in
       collaboration between Leiden, Durham, Liverpool, and Manchester.
     </p>
@@ -46,15 +46,15 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
         ~10 Mpc, astrophysical outflows driven by supernovae and accreting supermassive black holes
         redistribute gas to large radii, smoothing the total matter density field and suppressing the
         non-linear matter power spectrum by up to 20–30%. Neglecting or mismodelling this baryonic
-        back-reaction introduces severe systematic biases in inferred cosmological parameters
+        back-reaction biases the inferred cosmological parameters
         (<a href="https://doi.org/10.1093/mnras/stad2419" target="_blank" rel="noreferrer">Schaye et al. 2023, MNRAS 526, 4978</a>).
       </p>
       <p>
         FLAMINGO models these coupled gravitational, hydrodynamical, and radiative processes
-        self-consistently at survey-scale volumes, with its flagship run evolving 300 billion particles
-        in a 2.8 Gpc box. A defining methodological advance of the suite is how subgrid feedback
-        physics is calibrated: we trained Gaussian process emulators on Latin hypercubes of 32
-        intermediate-volume simulations and used Markov Chain Monte Carlo (MCMC) sampling to determine
+        self-consistently at survey-scale volumes, with its largest run evolving 300 billion particles
+        in a 2.8 Gpc box. The subgrid feedback was calibrated by training Gaussian process
+        emulators on Latin hypercubes of 32
+        intermediate-volume simulations and using Markov Chain Monte Carlo (MCMC) sampling to determine
         the subgrid parameter vectors that reproduce the observed galaxy stellar mass function and
         galaxy cluster gas fractions, while jointly fitting for observational systematics such as
         X-ray hydrostatic mass bias and stellar-mass Eddington bias
@@ -63,8 +63,7 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
         in particle mass.
       </p>
       <p>
-        Using these Gaussian process emulators, FLAMINGO defines systematic model variations directly
-        in terms of observable shifts (±2σ, ±4σ, ±8σ offsets in cluster gas fractions and stellar
+        Using these Gaussian process emulators, FLAMINGO defines systematic model variations in terms of observable shifts (±2σ, ±4σ, ±8σ offsets in cluster gas fractions and stellar
         masses), alongside alternative collimated kinetic AGN jet implementations and four cosmological
         models (including varying neutrino masses and a low-S₈ weak-lensing cosmology). This design
         brackets the physically plausible range of baryonic effects and enables direct tests of
@@ -135,8 +134,7 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
           measurements (<a href="https://doi.org/10.1093/mnras/staf1055" target="_blank" rel="noreferrer">Salcido &amp; McCarthy 2025</a>).
         </li>
         <li>
-          <strong>Coupling between feedback and cosmology:</strong> Co-authored the foundational
-          FLAMINGO S₈ and feedback-coupling studies (<a href="https://doi.org/10.1093/mnras/stad3107" target="_blank" rel="noreferrer">McCarthy et al. 2023</a>;{' '}
+          <strong>Coupling between feedback and cosmology:</strong> Co-authored the FLAMINGO S₈ and feedback-coupling studies (<a href="https://doi.org/10.1093/mnras/stad3107" target="_blank" rel="noreferrer">McCarthy et al. 2023</a>;{' '}
           <a href="https://arxiv.org/abs/2403.12967" target="_blank" rel="noreferrer">Elbers et al. 2025</a>)
           and multi-probe kSZ + lensing analyses (<a href="https://arxiv.org/abs/2410.19905" target="_blank" rel="noreferrer">McCarthy et al. 2025</a>;{' '}
           <a href="https://arxiv.org/abs/2510.15822" target="_blank" rel="noreferrer">Bigwood et al. 2026</a>).
@@ -151,7 +149,7 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
     </article>
 
     <h2>FLAMINGO publications</h2>
-    <p>Refereed and submitted papers from the FLAMINGO programme (reverse chronological order):</p>
+    <p>Papers from the FLAMINGO programme (newest first):</p>
 
     <ol class="pub-list">
       <li class="pub-item pub-first-author">
