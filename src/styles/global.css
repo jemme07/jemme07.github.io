@@ -1024,16 +1024,240 @@ button:focus-visible {
   font-size: 1.02rem;
 }
 
-.f1-pipeline-card p {
+.f1-pipeline-card > p:not(.section-kicker) {
   margin: 0 0 1rem;
   font-size: 0.88rem;
   color: var(--muted);
 }
 
-.f1-pipeline-svg {
+.f1-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.f1-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--bg-subtle);
+}
+
+.f1-stage:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: -1.08rem;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.f1-stage-1 {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.f1-stage-2 {
+  border-color: rgba(34, 197, 94, 0.42);
+}
+
+.f1-stage-3 {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.f1-stage-4 {
+  border-color: var(--focus);
+}
+
+.f1-stage-kicker {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.42rem;
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.f1-stage-2 .f1-stage-kicker {
+  color: #15803d;
+}
+
+:root[data-theme='dark'] .f1-stage-2 .f1-stage-kicker {
+  color: #4ade80;
+}
+
+.f1-stage-4 .f1-stage-kicker {
+  color: var(--focus);
+}
+
+.f1-stage-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-top: 0.28rem;
+  border-radius: 999px;
+  background: currentColor;
+  flex: none;
+}
+
+.f1-stage-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-bright);
+}
+
+.f1-stage-list {
+  margin: 0 0 0.75rem;
+  padding-left: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.f1-stage-list li + li {
+  margin-top: 0.18rem;
+}
+
+.f1-stage-plot {
+  margin-top: auto;
+  padding: 0.5rem 0.55rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #070d18;
+  color: #94a3b8;
+}
+
+.f1-stage-1 .f1-stage-plot {
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.f1-stage-2 .f1-stage-plot {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.f1-stage-3 .f1-stage-plot {
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.f1-stage-4 .f1-stage-plot {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.f1-plot-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.f1-stage-1 .f1-plot-label {
+  color: #7dd3fc;
+}
+
+.f1-stage-2 .f1-plot-label {
+  color: #4ade80;
+}
+
+.f1-stage-3 .f1-plot-label {
+  color: #38bdf8;
+}
+
+.f1-stage-4 .f1-plot-label {
+  color: #fbbf24;
+}
+
+.f1-sparkline {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.f1-pipeline-loop {
+  position: relative;
+  margin-top: 0.25rem;
+}
+
+.f1-loop-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.f1-loop-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -28%);
+  padding: 0.22rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.35rem;
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.f1-loop-icon {
+  display: none;
+}
+
+@media (max-width: 68rem) {
+  .f1-pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .f1-stage:not(:last-child)::after {
+    display: none;
+  }
+
+  .f1-pipeline-loop {
+    margin-top: 0.85rem;
+  }
+
+  .f1-loop-svg {
+    display: none;
+  }
+
+  .f1-loop-label {
+    position: static;
+    transform: none;
+    display: block;
+    text-align: center;
+    white-space: normal;
+    border-style: dashed;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .f1-loop-icon {
+    display: inline;
+  }
+}
+
+@media (max-width: 36rem) {
+  .f1-pipeline-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ─── Cards & Grids ─────────────────────────────────────────────────────── */
