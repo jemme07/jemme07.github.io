@@ -1,160 +1,56 @@
-<section class="particle-wrap" aria-hidden="true">
-  <div id="particles-js"></div>
+<section class="particle-wrap" data-rail-webgl aria-hidden="true">
+  <canvas class="rail-webgl-canvas"></canvas>
 </section>
 
-<script is:inline src="/vendor/particles.js"></script>
+<script>
+  import { mountCosmicWebGL, type CosmicWebGLInstance } from '../scripts/cosmicWebGL';
 
-<script is:inline>
-  const root = document.querySelector(".particle-wrap");
-  const host = document.getElementById("particles-js");
+  let railInstance: CosmicWebGLInstance | null = null;
 
-  if (!root || !host) {
-    throw new Error("Particle field failed to initialise.");
+  const isParticlesEnabled = (): boolean => localStorage.getItem('particles-enabled') !== 'false';
+
+  const destroyRail = () => {
+    if (railInstance) {
+      railInstance.destroy();
+      railInstance = null;
+    }
+  };
+
+  const syncRail = () => {
+    const wrap = document.querySelector<HTMLElement>('[data-rail-webgl]');
+    const canvas = wrap?.querySelector<HTMLCanvasElement>('.rail-webgl-canvas');
+    const rail = wrap?.closest<HTMLElement>('.left-rail');
+    if (!wrap || !canvas) return;
+
+    if (!isParticlesEnabled()) {
+      wrap.style.display = 'none';
+      destroyRail();
+      return;
+    }
+
+    wrap.style.display = 'block';
+    if (railInstance) return;
+
+    const mounted = mountCosmicWebGL(canvas, {
+      preset: 'rail',
+      interactionElement: rail ?? wrap.parentElement,
+      themeAware: false,
+    });
+
+    if (mounted) {
+      railInstance = mounted;
+    } else {
+      wrap.style.display = 'none';
+    }
+  };
+
+  const w = window as Window & { __railCosmicListenersBound?: boolean };
+  if (!w.__railCosmicListenersBound) {
+    w.__railCosmicListenersBound = true;
+    window.addEventListener('particles:toggle', syncRail);
+    window.addEventListener('storage', syncRail);
+    document.addEventListener('astro:page-load', syncRail);
   }
 
-  const reducedMotionQuery = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  );
-
-  const getParticlesEnabled = () => {
-    const stored = localStorage.getItem("particles-enabled");
-    if (stored === "true") return true;
-    if (stored === "false") return false;
-    return !reducedMotionQuery.matches;
-  };
-
-  const particlesConfig = {
-    particles: {
-      number: {
-        value: 92,
-        density: {
-          enable: true,
-          value_area: 800,
-        },
-      },
-      color: {
-        value: ["#e0f2fe", "#93c5fd", "#ffffff"],
-      },
-      shape: {
-        type: "circle",
-      },
-      opacity: {
-        value: 0.62,
-        random: true,
-        anim: {
-          enable: false,
-        },
-      },
-      size: {
-        value: 1.8,
-        random: true,
-        anim: {
-          enable: false,
-        },
-      },
-      line_linked: {
-        enable: true,
-        distance: 120,
-        color: "#93c5fd",
-        opacity: 0.22,
-        width: 0.9,
-      },
-      move: {
-        enable: true,
-        speed: 0.52,
-        direction: "none",
-        random: true,
-        straight: false,
-        out_mode: "out",
-        bounce: false,
-      },
-    },
-    interactivity: {
-      detect_on: "canvas",
-      events: {
-        onhover: {
-          enable: true,
-          mode: "grab",
-        },
-        onclick: {
-          enable: false,
-          mode: "push",
-        },
-        resize: true,
-      },
-      modes: {
-        grab: {
-          distance: 145,
-          line_linked: {
-            opacity: 0.55,
-          },
-        },
-      },
-    },
-    retina_detect: false,
-  };
-
-  const hasLibrary = () => typeof window.particlesJS === "function";
-
-  const destroy = () => {
-    if (!Array.isArray(window.pJSDom) || window.pJSDom.length === 0) return;
-
-    for (const instance of window.pJSDom) {
-      instance.pJS.fn.vendors.destroypJS();
-    }
-
-    window.pJSDom = [];
-    host.innerHTML = "";
-  };
-
-  const init = () => {
-    if (!hasLibrary()) return;
-    destroy();
-    window.particlesJS("particles-js", particlesConfig);
-  };
-
-  const shouldShow = () => getParticlesEnabled();
-
-  const start = () => {
-    if (!shouldShow()) {
-      root.style.display = "none";
-      destroy();
-      return;
-    }
-
-    root.style.display = "block";
-    init();
-  };
-
-  const startAfterLayout = () => {
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        start();
-      });
-    });
-  };
-
-  const waitForLibraryThenStart = () => {
-    if (hasLibrary()) {
-      startAfterLayout();
-      return;
-    }
-
-    window.setTimeout(waitForLibraryThenStart, 32);
-  };
-
-  let resizeTimer;
-  const onResize = () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(start, 150);
-  };
-
-  window.addEventListener("resize", onResize);
-  window.addEventListener("particles:toggle", start);
-  window.addEventListener("storage", start);
-  window.addEventListener("load", startAfterLayout, { once: true });
-  window.addEventListener("pageshow", startAfterLayout);
-  reducedMotionQuery.addEventListener("change", start);
-
-  waitForLibraryThenStart();
+  syncRail();
 </script>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroCosmicField from "../components/HeroCosmicField.astro";
 import { siteMeta } from "../data/site";
 import { Image } from "astro:assets";
 import f1MonacoImg from "../assets/images/f1-vcarb-monaco.jpg";
@@ -16,6 +17,7 @@ import tszImg from "../assets/images/research-tsz-tomography.png";
   <div class="home-flow">
     <section class="home-intro" aria-label="Homepage introduction">
       <div class="home-hero-backdrop" aria-hidden="true"></div>
+      <HeroCosmicField />
       <p class="section-kicker">Computational physics · Formula 1</p>
       <h1>Statistical modelling, optimisation &amp; computational physics</h1>
 

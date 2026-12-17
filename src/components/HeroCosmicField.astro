@@ -1,0 +1,65 @@
+<div class="hero-webgl-wrap" data-hero-webgl aria-hidden="true">
+  <canvas class="hero-webgl-canvas"></canvas>
+</div>
+
+<script>
+  import { mountCosmicWebGL, type CosmicWebGLInstance } from '../scripts/cosmicWebGL';
+
+  let heroInstance: CosmicWebGLInstance | null = null;
+
+  const isParticlesEnabled = (): boolean => localStorage.getItem('particles-enabled') !== 'false';
+
+  const destroyHero = () => {
+    if (heroInstance) {
+      heroInstance.destroy();
+      heroInstance = null;
+    }
+    const intro = document.querySelector('.home-intro');
+    intro?.classList.remove('is-webgl-active');
+  };
+
+  const syncHero = () => {
+    const wrap = document.querySelector<HTMLElement>('[data-hero-webgl]');
+    const canvas = wrap?.querySelector<HTMLCanvasElement>('.hero-webgl-canvas');
+    const intro = wrap?.closest<HTMLElement>('.home-intro');
+
+    if (!wrap || !canvas || !intro) {
+      destroyHero();
+      return;
+    }
+
+    if (!isParticlesEnabled()) {
+      wrap.style.display = 'none';
+      destroyHero();
+      return;
+    }
+
+    wrap.style.display = 'block';
+    if (heroInstance) return;
+
+    const mounted = mountCosmicWebGL(canvas, {
+      preset: 'hero',
+      interactionElement: intro,
+      themeAware: true,
+    });
+
+    if (mounted) {
+      heroInstance = mounted;
+      intro.classList.add('is-webgl-active');
+    } else {
+      wrap.style.display = 'none';
+      intro.classList.remove('is-webgl-active');
+    }
+  };
+
+  const w = window as Window & { __heroCosmicListenersBound?: boolean };
+  if (!w.__heroCosmicListenersBound) {
+    w.__heroCosmicListenersBound = true;
+    window.addEventListener('particles:toggle', syncHero);
+    window.addEventListener('storage', syncHero);
+    document.addEventListener('astro:before-swap', destroyHero);
+    document.addEventListener('astro:page-load', syncHero);
+  }
+
+  syncHero();
+</script>

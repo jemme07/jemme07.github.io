@@ -675,14 +675,51 @@ button:focus-visible {
   left: -3.5rem;
   right: -3.5rem;
   height: min(30rem, 90%);
-  z-index: -1;
+  z-index: -2;
   overflow: hidden;
   pointer-events: none;
   opacity: 0.42;
+  transition: opacity 420ms ease;
 }
 
 :root:not([data-theme='dark']) .home-hero-backdrop {
   opacity: 0.08;
+}
+
+.home-intro.is-webgl-active .home-hero-backdrop {
+  opacity: 0.09;
+}
+
+:root:not([data-theme='dark']) .home-intro.is-webgl-active .home-hero-backdrop {
+  opacity: 0.03;
+}
+
+.hero-webgl-wrap {
+  position: absolute;
+  top: -3.5rem;
+  left: -3.5rem;
+  right: -3.5rem;
+  height: min(33rem, 96%);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-webgl-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%),
+    linear-gradient(180deg, var(--bg) 0%, transparent 14%, transparent 68%, var(--bg) 100%);
 }
 
 .home-hero-backdrop::before {
@@ -2888,13 +2925,15 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.88;
+  opacity: 0.94;
 }
 
-#particles-js,
-.particle-wrap canvas {
+.particle-wrap canvas,
+.rail-webgl-canvas {
+  display: block;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 /* ─── Responsive Mobile & Tablet Layout ─────────────────────────────────── */
@@ -2996,7 +3035,8 @@ button:focus-visible {
     padding: 1.75rem 1.15rem 2.75rem;
   }
 
-  .home-hero-backdrop {
+  .home-hero-backdrop,
+  .hero-webgl-wrap {
     left: -1.15rem;
     right: -1.15rem;
     top: -1.75rem;
