@@ -8,7 +8,6 @@ export interface CosmicWebGLOptions {
 
 export interface CosmicWebGLInstance {
   destroy: () => void;
-  setThemeAwareEnabled?: (enabled: boolean) => void;
 }
 
 const VERTEX_SHADER = `
@@ -32,18 +31,17 @@ const VERTEX_SHADER = `
   varying float vStar;
 
   vec3 paletteDark(float idx) {
-    if (idx < 0.22) return vec3(0.24, 0.52, 0.98); // Electric cobalt
-    if (idx < 0.56) return vec3(0.56, 0.83, 0.96); // Ice cyan (#8fd3f4)
-    if (idx < 0.82) return vec3(0.95, 0.96, 0.99); // Starlight white
-    if (idx < 0.93) return vec3(0.98, 0.75, 0.22); // Warm amber bokeh
-    return vec3(0.98, 0.45, 0.56);                 // Cosmic filament rose
+    if (idx < 0.28) return vec3(0.24, 0.58, 1.00); // Deep electric sapphire
+    if (idx < 0.62) return vec3(0.56, 0.88, 1.00); // Crisp ice-cyan
+    if (idx < 0.88) return vec3(0.95, 0.98, 1.00); // Pure starlight white
+    return vec3(1.00, 0.78, 0.36);                 // Subtle warm gold starlight
   }
 
   vec3 paletteLight(float idx) {
-    if (idx < 0.35) return vec3(0.05, 0.37, 0.54); // Observatory ink blue
-    if (idx < 0.68) return vec3(0.22, 0.30, 0.48); // Deep slate indigo
-    if (idx < 0.85) return vec3(0.43, 0.16, 0.85); // Subtle violet
-    return vec3(0.71, 0.33, 0.04);                 // Muted amber
+    if (idx < 0.35) return vec3(0.05, 0.37, 0.54); // Observatory ink-blue
+    if (idx < 0.70) return vec3(0.18, 0.28, 0.48); // Slate-blue
+    if (idx < 0.88) return vec3(0.15, 0.20, 0.30); // Subtle charcoal-blue
+    return vec3(0.68, 0.36, 0.08);                 // Muted warm amber
   }
 
   void main() {
@@ -54,38 +52,39 @@ const VERTEX_SHADER = `
 
     float px = aPos.x;
     float py = aPos.y;
+    bool isBeacon = kind > 0.996;
 
     if (uIsRail > 0.5) {
-      // Gentle vertical-diagonal drift for the sticky left cosmic rail
-      float flow = uTime * (0.025 + speed * 0.032) * (0.45 + 0.55 * z);
-      py = mod(py + 1.15 - flow, 2.3) - 1.15;
-      px += sin(py * 3.1 + filament * 6.2831 + uTime * 0.22) * (0.05 + 0.06 * (1.0 - kind));
-      py += cos(px * 4.2 + filament * 4.0 + uTime * 0.18) * 0.025;
+      // Multi-directional cross-stream & orbital drift (including beacon stars)
+      float angle = filament * 6.2831853 + (kind - 0.5) * 1.45;
+      vec2 dir = normalize(vec2(cos(angle) * 0.85 + 0.32, sin(angle) * 0.68));
+      float flow = uTime * (0.024 + speed * 0.032) * (0.48 + 0.52 * z);
+      px = mod(px + 1.15 + dir.x * flow, 2.3) - 1.15;
+      py = mod(py + 1.15 + dir.y * flow, 2.3) - 1.15;
+      px += sin(py * 2.8 + filament * 6.2831 + uTime * 0.26) * 0.03;
+      py += cos(px * 3.1 - filament * 4.2 + uTime * 0.22) * 0.03;
     } else {
-      // 3D flowing streamlines + cosmic web filaments for homepage hero
-      float flow = uTime * (0.028 + speed * 0.042) * (0.4 + 0.6 * z);
+      // Continuous 3D flowing streamlines + cosmic web filaments (including beacon stars)
+      float flow = uTime * (0.032 + speed * 0.044) * (0.45 + 0.55 * z);
       px = mod(px + 1.25 + flow, 2.5) - 1.25;
 
-      float waveA = sin(px * 2.25 + filament * 6.2831 + uTime * 0.28);
-      float waveB = cos(px * 4.10 - filament * 3.7 + uTime * 0.19);
-      float curl = waveA * 0.11 + waveB * 0.048;
+      float waveA = sin(px * 2.35 + filament * 6.2831 + uTime * 0.28);
+      float waveB = cos(px * 4.25 - filament * 3.7 + uTime * 0.20);
+      float curl = waveA * 0.105 + waveB * 0.042;
 
-      if (kind < 0.68) {
-        // Laminar filament streamlines
-        py += curl * (0.65 + 0.45 * z);
-      } else if (kind < 0.84) {
-        // Cosmic web halo nodes (clustered knots)
-        py += curl * 0.85 + sin(uTime * 0.45 + filament * 12.0) * 0.016;
+      if (kind < 0.82) {
+        py += curl * (0.68 + 0.42 * z);
+      } else if (kind < 0.96) {
+        py += curl * 0.85 + sin(uTime * 0.48 + filament * 12.0) * 0.012;
       } else {
-        // Deep-field bokeh dust
-        py += waveB * 0.04;
+        py += curl * 0.72 + waveB * 0.025;
       }
     }
 
     // Subtle 3D camera parallax from cursor position
     float depthFactor = (z - 0.35);
-    px += uMouse.x * uMouseStrength * (uIsRail > 0.5 ? 0.025 : 0.04) * depthFactor;
-    py += uMouse.y * uMouseStrength * (uIsRail > 0.5 ? 0.02 : 0.03) * depthFactor;
+    px += uMouse.x * uMouseStrength * (uIsRail > 0.5 ? 0.024 : 0.040) * depthFactor;
+    py += uMouse.y * uMouseStrength * (uIsRail > 0.5 ? 0.020 : 0.030) * depthFactor;
 
     // Interactive streamline deflection + wake swirl near cursor
     vec2 aspectScale = vec2(uAspect, 1.0);
@@ -100,7 +99,7 @@ const VERTEX_SHADER = `
       vec2 dir = diff / dist;
       vec2 tang = vec2(-dir.y, dir.x);
       float push = (uIsRail > 0.5 ? 0.11 : 0.13) * fall * (0.45 + 0.65 * z);
-      float swirl = (uIsRail > 0.5 ? 0.055 : 0.07) * fall * (speed - 0.45);
+      float swirl = (uIsRail > 0.5 ? 0.06 : 0.072) * fall * (speed - 0.45);
       vec2 offset = (dir * push + tang * swirl) / aspectScale;
       px += offset.x;
       py += offset.y;
@@ -111,26 +110,30 @@ const VERTEX_SHADER = `
 
     // Point size scaled by depth, DPR, and wake interaction
     float baseSize = aStyle.x;
-    float size = baseSize * (0.62 + 0.88 * z) * (1.0 + wake * 0.55) * uDpr;
-    gl_PointSize = clamp(size, 1.25, 44.0);
+    float size = baseSize * (isBeacon ? (0.88 + 0.28 * z) : (0.65 + 0.65 * z)) * (1.0 + wake * (isBeacon ? 0.22 : 0.48)) * uDpr;
+    gl_PointSize = clamp(size, 1.1, (isBeacon ? 38.0 : 14.0) * uDpr);
 
     // Color & luminance
     vec3 col = uIsLight > 0.5 ? paletteLight(aStyle.y) : paletteDark(aStyle.y);
-    float twinkle = 0.82 + 0.18 * sin(uTime * (1.2 + speed * 1.4) + filament * 25.0);
+    float twinkle = isBeacon
+      ? (0.85 + 0.15 * sin(uTime * (1.6 + speed * 1.2) + filament * 19.0))
+      : (0.82 + 0.18 * sin(uTime * (1.3 + speed * 1.4) + filament * 25.0));
 
-    float alphaBase = kind > 0.84 ? 0.34 : (kind > 0.68 ? 0.62 : 0.46);
-    float depthAlpha = 0.38 + 0.62 * z;
+    float alphaBase = isBeacon
+      ? 0.96
+      : (kind >= 0.96 ? 0.50 : (kind >= 0.82 ? 0.82 : 0.66));
+    float depthAlpha = isBeacon ? 1.0 : (0.46 + 0.54 * z);
 
-    if (uIsRail < 0.5 && uIsLight < 0.5) {
-      // Gently bias hero richness toward mid/right so left headline stays crisp
-      float rightBias = smoothstep(-1.15, 0.75, px) * 0.45 + 0.55;
+    if (uIsRail < 0.5 && uIsLight < 0.5 && !isBeacon) {
+      // Gently calm the far-left headline edge while keeping streamlines crisp
+      float rightBias = smoothstep(-1.15, 0.45, px) * 0.36 + 0.64;
       alphaBase *= rightBias;
     }
 
-    vAlpha = clamp(alphaBase * depthAlpha * twinkle + wake * 0.42, 0.0, 0.95);
+    vAlpha = clamp(alphaBase * depthAlpha * twinkle + wake * 0.38, 0.0, 1.0);
     vColor = col;
-    vBokeh = kind > 0.84 ? 1.0 : 0.0;
-    vStar = (kind >= 0.68 && kind <= 0.84 && aStyle.x > 3.6) ? 1.0 : 0.0;
+    vBokeh = (!isBeacon && kind >= 0.96) ? 1.0 : 0.0;
+    vStar = isBeacon ? 1.0 : 0.0;
   }
 `;
 
@@ -147,33 +150,56 @@ const FRAGMENT_SHADER = `
   void main() {
     vec2 uv = gl_PointCoord - vec2(0.5);
     float r2 = dot(uv, uv);
-    if (r2 > 0.25) discard;
 
-    float r = sqrt(r2) * 2.0; // 0 at center, 1 at edge
+    if (vStar > 0.5) {
+      // Bright cosmic beacon star with crisp 4-point diffraction spikes + faint diagonals
+      float r = sqrt(r2) * 2.0;
+      float core = exp(-r * r * 64.0) * 1.45;
+      float innerGlow = exp(-r * r * 14.0) * 0.65;
+      float outerHalo = exp(-r * r * 4.5) * 0.22;
+
+      float maskH = smoothstep(0.5, 0.34, abs(uv.x));
+      float maskV = smoothstep(0.5, 0.34, abs(uv.y));
+      float spikeH = exp(-abs(uv.y) * 58.0) * exp(-abs(uv.x) * 5.8) * maskH;
+      float spikeV = exp(-abs(uv.x) * 58.0) * exp(-abs(uv.y) * 5.8) * maskV;
+
+      vec2 uvDiag = vec2(uv.x + uv.y, uv.x - uv.y) * 0.7071;
+      float maskR = smoothstep(0.5, 0.32, length(uv));
+      float diag1 = exp(-abs(uvDiag.y) * 82.0) * exp(-abs(uvDiag.x) * 13.0) * maskR;
+      float diag2 = exp(-abs(uvDiag.x) * 82.0) * exp(-abs(uvDiag.y) * 13.0) * maskR;
+
+      float rays = (spikeH + spikeV) * 0.90 + (diag1 + diag2) * 0.22;
+      float total = clamp((core + innerGlow + outerHalo + rays) * vAlpha, 0.0, 1.0);
+      if (total < 0.004) discard;
+
+      vec3 tinted = mix(vColor, vec3(1.0), clamp(core * 0.78 + rays * 0.48, 0.0, 1.0));
+      if (uIsLight > 0.5) {
+        gl_FragColor = vec4(vColor, total * 0.42);
+      } else {
+        gl_FragColor = vec4(tinted * total, total);
+      }
+      return;
+    }
+
+    if (r2 > 0.25) discard;
+    float r = sqrt(r2) * 2.0;
     float shape;
 
     if (vBokeh > 0.5) {
-      // Soft out-of-focus bokeh orb with subtle luminous rim
-      float disc = smoothstep(1.0, 0.25, r);
-      float ring = exp(-pow((r - 0.55) * 4.5, 2.0)) * 0.22;
-      shape = disc * 0.65 + ring;
+      // Restrained soft foreground star (no huge fuzzy circles)
+      float soft = smoothstep(1.0, 0.20, r) * 0.48;
+      float core = exp(-r * r * 16.0) * 0.58;
+      shape = soft + core;
     } else {
-      // Luminous cosmic particle with crisp core + soft halo
-      float halo = exp(-r * r * 5.2) * 0.55;
-      float core = exp(-r * r * 22.0) * 0.85;
+      // Crisp astronomical pinprick star
+      float halo = exp(-r * r * 7.5) * 0.45;
+      float core = exp(-r * r * 28.0) * 1.00;
       shape = halo + core;
-
-      if (vStar > 0.5) {
-        // Subtle 4-point diffraction glint on bright halo nodes
-        float spikeX = exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 6.5);
-        float spikeY = exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 6.5);
-        shape += (spikeX + spikeY) * 0.32;
-      }
     }
 
     float a = clamp(shape * vAlpha, 0.0, 1.0);
     if (uIsLight > 0.5) {
-      gl_FragColor = vec4(vColor, a * 0.38);
+      gl_FragColor = vec4(vColor, a * 0.36);
     } else {
       gl_FragColor = vec4(vColor * a, a);
     }
@@ -213,27 +239,69 @@ function buildParticleData(preset: CosmicPreset, count: number): Float32Array {
   const rand = mulberry32(preset === 'hero' ? 20260417 : 13703599);
 
   const filamentCount = preset === 'hero' ? 7 : 4;
+  const beaconCount = preset === 'hero' ? 10 : 4;
+  const regularCount = Math.max(0, count - beaconCount);
 
   for (let i = 0; i < count; i++) {
     const offset = i * stride;
-    const kind = rand();
+    const isBeacon = i >= regularCount;
+
+    if (isBeacon) {
+      const bIdx = i - regularCount;
+      const fIdx = bIdx % filamentCount;
+      const filament = fIdx / filamentCount;
+      const laneCenter =
+        preset === 'hero'
+          ? (filament - 0.45) * 1.32
+          : (filament - 0.5) * 1.40;
+      const x =
+        preset === 'hero'
+          ? (rand() - 0.5) * 2.2
+          : (rand() - 0.5) * 1.7;
+      const y =
+        preset === 'hero'
+          ? laneCenter + (rand() - 0.5) * 0.16
+          : (rand() - 0.5) * 1.85;
+      const z = 0.70 + rand() * 0.30;
+      const speed = 0.42 + rand() * 0.55;
+      const baseSize =
+        preset === 'hero'
+          ? 13 + rand() * 9
+          : 10 + rand() * 6;
+      // Pure ice-cyan, starlight white, or warm gold (never pink)
+      const colorRoll = rand();
+      const colorIdx =
+        colorRoll < 0.45 ? 0.42 : colorRoll < 0.80 ? 0.72 : 0.94;
+
+      data[offset] = x;
+      data[offset + 1] = y;
+      data[offset + 2] = z;
+      data[offset + 3] = speed;
+      data[offset + 4] = filament;
+      data[offset + 5] = 0.999;
+      data[offset + 6] = baseSize;
+      data[offset + 7] = colorIdx;
+      continue;
+    }
+
+    const kind = rand() * 0.995;
     const z = Math.pow(rand(), 0.85);
 
     let x = 0;
     let y = 0;
     let filament = rand();
-    let baseSize = 2.4;
+    let baseSize = 1.6;
     let colorIdx = rand();
 
-    if (kind < 0.68) {
-      // Flowing streamline filaments
+    if (kind < 0.82) {
+      // Fine flowing streamline pinprick stars
       const fIdx = i % filamentCount;
       filament = fIdx / filamentCount;
       const laneCenter =
         preset === 'hero'
-          ? (filament - 0.45) * 1.35
-          : (filament - 0.5) * 1.45;
-      const spread = (rand() - 0.5) * (0.14 + 0.16 * (1 - z));
+          ? (filament - 0.45) * 1.38
+          : (filament - 0.5) * 1.48;
+      const spread = (rand() - 0.5) * (0.07 + 0.08 * (1 - z));
 
       if (preset === 'hero') {
         x = (rand() - 0.5) * 2.5;
@@ -242,18 +310,17 @@ function buildParticleData(preset: CosmicPreset, count: number): Float32Array {
         x = laneCenter + spread;
         y = (rand() - 0.5) * 2.3;
       }
-      baseSize = 1.9 + rand() * 2.2;
-      // Bias streamlines toward cobalt/cyan/white
-      if (colorIdx > 0.85) colorIdx *= 0.82;
-    } else if (kind < 0.84) {
-      // Cosmic web halo nodes along filament intersections
+      baseSize = 1.15 + rand() * 1.45;
+      if (colorIdx > 0.88) colorIdx *= 0.86;
+    } else if (kind < 0.96) {
+      // Cosmic web knot stars along filament intersections
       const fIdx = i % filamentCount;
       filament = fIdx / filamentCount;
       const laneCenter =
         preset === 'hero'
-          ? (filament - 0.45) * 1.3
-          : (filament - 0.5) * 1.4;
-      const knotJitter = (rand() - 0.5) * 0.08;
+          ? (filament - 0.45) * 1.32
+          : (filament - 0.5) * 1.42;
+      const knotJitter = (rand() - 0.5) * 0.055;
       if (preset === 'hero') {
         x = (rand() - 0.5) * 2.35;
         y = laneCenter + knotJitter;
@@ -261,19 +328,17 @@ function buildParticleData(preset: CosmicPreset, count: number): Float32Array {
         x = laneCenter + knotJitter;
         y = (rand() - 0.5) * 2.1;
       }
-      baseSize = 2.8 + rand() * 2.8;
-      // Occasional bright starlight & amber nodes
-      colorIdx = rand() < 0.45 ? 0.68 : rand();
+      baseSize = 1.9 + rand() * 1.6;
+      colorIdx = rand() < 0.5 ? 0.72 : rand();
     } else {
-      // Deep-field bokeh dust
-      x = (rand() - 0.5) * (preset === 'hero' ? 2.45 : 2.1);
-      y = (rand() - 0.5) * 2.15;
-      baseSize = 5.5 + rand() * 8.5;
-      // Bokeh orbs carry warm amber and ice-cyan highlights
-      colorIdx = rand() < 0.48 ? 0.87 : 0.35;
+      // Very sparse, restrained soft foreground stars
+      x = (rand() - 0.5) * (preset === 'hero' ? 2.4 : 2.0);
+      y = (rand() - 0.5) * 2.1;
+      baseSize = 3.6 + rand() * 2.4;
+      colorIdx = rand() < 0.45 ? 0.93 : 0.42;
     }
 
-    const speed = 0.25 + rand() * 0.85;
+    const speed = 0.28 + rand() * 0.82;
 
     data[offset] = x;
     data[offset + 1] = y;
@@ -339,11 +404,11 @@ export function mountCosmicWebGL(
   const particleCount =
     options.preset === 'hero'
       ? isMobile
-        ? 1800
-        : 4000
+        ? 1400
+        : 3000
       : isMobile
-        ? 650
-        : 1350;
+        ? 420
+        : 900;
 
   const vertexData = buildParticleData(options.preset, particleCount);
   const buffer = gl.createBuffer();
