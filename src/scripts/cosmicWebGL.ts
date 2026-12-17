@@ -38,10 +38,10 @@ const VERTEX_SHADER = `
   }
 
   vec3 paletteLight(float idx) {
-    if (idx < 0.35) return vec3(0.05, 0.37, 0.54); // Observatory ink-blue
-    if (idx < 0.70) return vec3(0.18, 0.28, 0.48); // Slate-blue
-    if (idx < 0.88) return vec3(0.15, 0.20, 0.30); // Subtle charcoal-blue
-    return vec3(0.68, 0.36, 0.08);                 // Muted warm amber
+    if (idx < 0.30) return vec3(0.11, 0.31, 0.72); // Deep cobalt
+    if (idx < 0.65) return vec3(0.05, 0.42, 0.62); // Observatory ink-cyan
+    if (idx < 0.88) return vec3(0.18, 0.24, 0.38); // Deep slate indigo
+    return vec3(0.75, 0.38, 0.05);                 // Warm burnt amber
   }
 
   void main() {
@@ -110,7 +110,8 @@ const VERTEX_SHADER = `
 
     // Point size scaled by depth, DPR, and wake interaction
     float baseSize = aStyle.x;
-    float size = baseSize * (isBeacon ? (0.88 + 0.28 * z) : (0.65 + 0.65 * z)) * (1.0 + wake * (isBeacon ? 0.22 : 0.48)) * uDpr;
+    float themeScale = uIsLight > 0.5 ? 1.18 : 1.0;
+    float size = baseSize * themeScale * (isBeacon ? (0.88 + 0.28 * z) : (0.65 + 0.65 * z)) * (1.0 + wake * (isBeacon ? 0.22 : 0.48)) * uDpr;
     gl_PointSize = clamp(size, 1.1, (isBeacon ? 38.0 : 14.0) * uDpr);
 
     // Color & luminance
@@ -124,9 +125,9 @@ const VERTEX_SHADER = `
       : (kind >= 0.96 ? 0.50 : (kind >= 0.82 ? 0.82 : 0.66));
     float depthAlpha = isBeacon ? 1.0 : (0.46 + 0.54 * z);
 
-    if (uIsRail < 0.5 && uIsLight < 0.5 && !isBeacon) {
+    if (uIsRail < 0.5 && !isBeacon) {
       // Gently calm the far-left headline edge while keeping streamlines crisp
-      float rightBias = smoothstep(-1.15, 0.45, px) * 0.36 + 0.64;
+      float rightBias = smoothstep(-1.15, 0.45, px) * 0.38 + 0.62;
       alphaBase *= rightBias;
     }
 
@@ -174,7 +175,8 @@ const FRAGMENT_SHADER = `
 
       vec3 tinted = mix(vColor, vec3(1.0), clamp(core * 0.78 + rays * 0.48, 0.0, 1.0));
       if (uIsLight > 0.5) {
-        gl_FragColor = vec4(vColor, total * 0.42);
+        float outA = clamp(total * 0.88, 0.0, 0.96);
+        gl_FragColor = vec4(vColor * outA, outA);
       } else {
         gl_FragColor = vec4(tinted * total, total);
       }
@@ -199,7 +201,8 @@ const FRAGMENT_SHADER = `
 
     float a = clamp(shape * vAlpha, 0.0, 1.0);
     if (uIsLight > 0.5) {
-      gl_FragColor = vec4(vColor, a * 0.36);
+      float outA = clamp(a * 0.80, 0.0, 0.92);
+      gl_FragColor = vec4(vColor * outA, outA);
     } else {
       gl_FragColor = vec4(vColor * a, a);
     }
@@ -487,7 +490,7 @@ export function mountCosmicWebGL(
   const updateBlendMode = () => {
     gl.enable(gl.BLEND);
     if (isLight) {
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     } else {
       gl.blendFunc(gl.ONE, gl.ONE);
     }

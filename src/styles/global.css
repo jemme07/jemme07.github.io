@@ -683,7 +683,8 @@ button:focus-visible {
 }
 
 :root:not([data-theme='dark']) .home-hero-backdrop {
-  opacity: 0.08;
+  mix-blend-mode: multiply;
+  opacity: 0.28;
 }
 
 .home-intro.is-webgl-active .home-hero-backdrop {
@@ -691,7 +692,7 @@ button:focus-visible {
 }
 
 :root:not([data-theme='dark']) .home-intro.is-webgl-active .home-hero-backdrop {
-  opacity: 0.05;
+  opacity: 0.20;
 }
 
 .hero-webgl-wrap {
@@ -728,6 +729,10 @@ button:focus-visible {
   inset: -4%;
   background: url('/images/cosmo-hero.jpg') center right / cover no-repeat;
   filter: saturate(0.95) contrast(1.06);
+}
+
+:root:not([data-theme='dark']) .home-hero-backdrop::before {
+  filter: invert(1) hue-rotate(180deg) saturate(1.15) contrast(1.08);
 }
 
 .home-hero-backdrop::after {
