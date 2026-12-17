@@ -449,50 +449,59 @@ function buildBibtex(p: Paper): string {
 
   <script is:inline>
     (() => {
-      const filterBtns = document.querySelectorAll('.pub-filter-btn');
-      const items = document.querySelectorAll('.pub-item');
-      const yearGroups = document.querySelectorAll('.pub-year-group');
+      const initPublications = () => {
+        const filterBtns = document.querySelectorAll('.pub-filter-btn');
+        const items = document.querySelectorAll('.pub-item');
+        const yearGroups = document.querySelectorAll('.pub-year-group');
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter') || 'all';
-          filterBtns.forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
+        filterBtns.forEach((btn) => {
+          if (btn.dataset.bound === 'true') return;
+          btn.dataset.bound = 'true';
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter') || 'all';
+            filterBtns.forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
 
-          items.forEach((item) => {
-            const isFirst = item.getAttribute('data-first-author') === 'true';
-            const cat = item.getAttribute('data-category');
-            const match =
-              filter === 'all' ||
-              (filter === 'first' && isFirst) ||
-              cat === filter;
-            item.style.display = match ? '' : 'none';
-          });
+            items.forEach((item) => {
+              const isFirst = item.getAttribute('data-first-author') === 'true';
+              const cat = item.getAttribute('data-category');
+              const match =
+                filter === 'all' ||
+                (filter === 'first' && isFirst) ||
+                cat === filter;
+              item.style.display = match ? '' : 'none';
+            });
 
-          yearGroups.forEach((group) => {
-            const visibleItems = group.querySelectorAll('.pub-item:not([style*="display: none"])');
-            group.style.display = visibleItems.length > 0 ? '' : 'none';
+            yearGroups.forEach((group) => {
+              const visibleItems = group.querySelectorAll('.pub-item:not([style*="display: none"])');
+              group.style.display = visibleItems.length > 0 ? '' : 'none';
+            });
           });
         });
-      });
 
-      const bibtexBtns = document.querySelectorAll('button[data-bibtex]');
-      bibtexBtns.forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const bib = btn.getAttribute('data-bibtex');
-          if (!bib) return;
-          try {
-            await navigator.clipboard.writeText(bib);
-            const original = btn.textContent;
-            btn.textContent = 'Copied BibTeX ✓';
-            setTimeout(() => {
-              btn.textContent = original;
-            }, 1800);
-          } catch {
-            // Fallback if clipboard API fails
-          }
+        const bibtexBtns = document.querySelectorAll('button[data-bibtex]');
+        bibtexBtns.forEach((btn) => {
+          if (btn.dataset.bound === 'true') return;
+          btn.dataset.bound = 'true';
+          btn.addEventListener('click', async () => {
+            const bib = btn.getAttribute('data-bibtex');
+            if (!bib) return;
+            try {
+              await navigator.clipboard.writeText(bib);
+              const original = btn.textContent;
+              btn.textContent = 'Copied BibTeX ✓';
+              setTimeout(() => {
+                btn.textContent = original;
+              }, 1800);
+            } catch {
+              // Fallback if clipboard API fails
+            }
+          });
         });
-      });
+      };
+
+      initPublications();
+      document.addEventListener('astro:page-load', initPublications);
     })();
   </script>
 </BaseLayout>
