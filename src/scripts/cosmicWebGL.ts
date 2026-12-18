@@ -53,16 +53,51 @@ const VERTEX_SHADER = `
     float px = aPos.x;
     float py = aPos.y;
     bool isBeacon = kind > 0.996;
+    float depth01 = z;
+    float perspScale = 1.0;
 
     if (uIsRail > 0.5) {
-      // Multi-directional cross-stream & orbital drift (including beacon stars)
-      float angle = filament * 6.2831853 + (kind - 0.5) * 1.45;
-      vec2 dir = normalize(vec2(cos(angle) * 0.85 + 0.32, sin(angle) * 0.68));
-      float flow = uTime * (0.024 + speed * 0.032) * (0.48 + 0.52 * z);
-      px = mod(px + 1.15 + dir.x * flow, 2.3) - 1.15;
-      py = mod(py + 1.15 + dir.y * flow, 2.3) - 1.15;
-      px += sin(py * 2.8 + filament * 6.2831 + uTime * 0.26) * 0.03;
-      py += cos(px * 3.1 - filament * 4.2 + uTime * 0.22) * 0.03;
+      bool isGalaxyStar = (kind < 0.84) || isBeacon;
+
+      if (isGalaxyStar) {
+        // 3D differentially rotating tilted spiral galaxy (bottom-left to top-right)
+        float r = aPos.x;
+        float theta0 = aPos.y;
+        float zLocal = aPos.z;
+
+        float omega = (0.14 + speed * 0.06) / (r + 0.28);
+        float angle = theta0 + uTime * omega;
+        vec3 p0 = vec3(r * cos(angle), r * sin(angle), zLocal);
+
+        // Tilt around local X axis (inclination ~64 deg, subtly steered by cursor Y)
+        float inc = 1.12 + uMouse.y * uMouseStrength * 0.14;
+        float ci = cos(inc);
+        float si = sin(inc);
+        float x1 = p0.x;
+        float y1 = p0.y * ci - p0.z * si;
+        float z1 = p0.y * si + p0.z * ci;
+
+        // Rotate in screen plane (position angle ~55 deg -> bottom-left to top-right)
+        float pa = 0.96 + uMouse.x * uMouseStrength * 0.08;
+        float cp = cos(pa);
+        float sp = sin(pa);
+        float vx = x1 * cp - y1 * sp;
+        float vy = x1 * sp + y1 * cp;
+
+        // 3D perspective projection & isotropic aspect scaling
+        float camDist = 2.65;
+        perspScale = camDist / max(0.85, camDist - z1);
+        float rNorm = uAspect < 0.75 ? 1.55 : 0.78;
+        px = vx * perspScale * rNorm;
+        py = vy * perspScale * rNorm * uAspect;
+
+        depth01 = clamp((z1 + 1.05) * 0.48, 0.0, 1.0);
+      } else {
+        // Deep-field background stars behind the tilted galaxy
+        px += uMouse.x * uMouseStrength * 0.020 * (z - 0.3);
+        py += uMouse.y * uMouseStrength * 0.016 * (z - 0.3);
+        depth01 = 0.35 + 0.45 * z;
+      }
     } else {
       // Continuous 3D flowing streamlines + cosmic web filaments (including beacon stars)
       float flow = uTime * (0.032 + speed * 0.044) * (0.45 + 0.55 * z);
@@ -79,18 +114,18 @@ const VERTEX_SHADER = `
       } else {
         py += curl * 0.72 + waveB * 0.025;
       }
-    }
 
-    // Subtle 3D camera parallax from cursor position
-    float depthFactor = (z - 0.35);
-    px += uMouse.x * uMouseStrength * (uIsRail > 0.5 ? 0.024 : 0.040) * depthFactor;
-    py += uMouse.y * uMouseStrength * (uIsRail > 0.5 ? 0.020 : 0.030) * depthFactor;
+      // Subtle 3D camera parallax from cursor position
+      float depthFactor = (z - 0.35);
+      px += uMouse.x * uMouseStrength * 0.040 * depthFactor;
+      py += uMouse.y * uMouseStrength * 0.030 * depthFactor;
+    }
 
     // Interactive streamline deflection + wake swirl near cursor
     vec2 aspectScale = vec2(uAspect, 1.0);
     vec2 diff = (vec2(px, py) - uMouse) * aspectScale;
     float dist = length(diff);
-    float radius = uIsRail > 0.5 ? 0.58 : 0.48;
+    float radius = uIsRail > 0.5 ? 0.52 : 0.48;
     float wake = 0.0;
 
     if (dist < radius && dist > 0.0001 && uMouseStrength > 0.001) {
@@ -98,8 +133,8 @@ const VERTEX_SHADER = `
       float fall = t * t * uMouseStrength;
       vec2 dir = diff / dist;
       vec2 tang = vec2(-dir.y, dir.x);
-      float push = (uIsRail > 0.5 ? 0.11 : 0.13) * fall * (0.45 + 0.65 * z);
-      float swirl = (uIsRail > 0.5 ? 0.06 : 0.072) * fall * (speed - 0.45);
+      float push = (uIsRail > 0.5 ? 0.075 : 0.13) * fall * (0.45 + 0.65 * depth01);
+      float swirl = (uIsRail > 0.5 ? 0.045 : 0.072) * fall * (speed - 0.45);
       vec2 offset = (dir * push + tang * swirl) / aspectScale;
       px += offset.x;
       py += offset.y;
@@ -108,10 +143,10 @@ const VERTEX_SHADER = `
 
     gl_Position = vec4(px, py, 0.0, 1.0);
 
-    // Point size scaled by depth, DPR, and wake interaction
+    // Point size scaled by depth, perspective, DPR, and wake interaction
     float baseSize = aStyle.x;
     float themeScale = uIsLight > 0.5 ? 1.18 : 1.0;
-    float size = baseSize * themeScale * (isBeacon ? (0.88 + 0.28 * z) : (0.65 + 0.65 * z)) * (1.0 + wake * (isBeacon ? 0.22 : 0.48)) * uDpr;
+    float size = baseSize * themeScale * perspScale * (isBeacon ? (0.86 + 0.30 * depth01) : (0.58 + 0.72 * depth01)) * (1.0 + wake * (isBeacon ? 0.22 : 0.48)) * uDpr;
     gl_PointSize = clamp(size, 1.1, (isBeacon ? 38.0 : 14.0) * uDpr);
 
     // Color & luminance
@@ -122,8 +157,10 @@ const VERTEX_SHADER = `
 
     float alphaBase = isBeacon
       ? 0.96
-      : (kind >= 0.96 ? 0.50 : (kind >= 0.82 ? 0.82 : 0.66));
-    float depthAlpha = isBeacon ? 1.0 : (0.46 + 0.54 * z);
+      : (uIsRail > 0.5
+          ? (kind >= 0.84 ? 0.48 : (kind >= 0.70 ? 0.54 : 0.72))
+          : (kind >= 0.96 ? 0.50 : (kind >= 0.82 ? 0.82 : 0.66)));
+    float depthAlpha = isBeacon ? (0.65 + 0.35 * depth01) : (0.38 + 0.62 * depth01);
 
     if (uIsRail < 0.5 && !isBeacon) {
       // Gently calm the far-left headline edge while keeping streamlines crisp
@@ -131,9 +168,9 @@ const VERTEX_SHADER = `
       alphaBase *= rightBias;
     }
 
-    vAlpha = clamp(alphaBase * depthAlpha * twinkle + wake * 0.38, 0.0, 1.0);
+    vAlpha = clamp(alphaBase * depthAlpha * twinkle + wake * 0.36, 0.0, 1.0);
     vColor = col;
-    vBokeh = (!isBeacon && kind >= 0.96) ? 1.0 : 0.0;
+    vBokeh = (uIsRail < 0.5 && !isBeacon && kind >= 0.96) ? 1.0 : 0.0;
     vStar = isBeacon ? 1.0 : 0.0;
   }
 `;
@@ -236,13 +273,115 @@ function compileShader(
   return shader;
 }
 
-function buildParticleData(preset: CosmicPreset, count: number): Float32Array {
+function buildRailGalaxyData(count: number): Float32Array {
   const stride = 8;
   const data = new Float32Array(count * stride);
-  const rand = mulberry32(preset === 'hero' ? 20260417 : 13703599);
+  const rand = mulberry32(13703599);
 
-  const filamentCount = preset === 'hero' ? 7 : 4;
-  const beaconCount = preset === 'hero' ? 10 : 4;
+  const beaconCount = 4;
+  const regularCount = Math.max(0, count - beaconCount);
+  const armOffsets = [0, Math.PI, Math.PI * 0.5, Math.PI * 1.5];
+
+  for (let i = 0; i < count; i++) {
+    const offset = i * stride;
+    const isBeacon = i >= regularCount;
+
+    if (isBeacon) {
+      const bIdx = i - regularCount;
+      const armIdx = bIdx % 2; // Place beacons along the two prominent spiral arms
+      const r = 0.34 + rand() * 0.62;
+      const theta = armOffsets[armIdx] + 2.85 * Math.log(r + 0.14) + (rand() - 0.5) * 0.18;
+      const zLocal = (rand() - 0.5) * 0.035;
+      const speed = 0.45 + rand() * 0.45;
+      const baseSize = 10 + rand() * 6;
+      const colorRoll = rand();
+      const colorIdx = colorRoll < 0.45 ? 0.42 : colorRoll < 0.80 ? 0.72 : 0.94;
+
+      data[offset] = r;
+      data[offset + 1] = theta;
+      data[offset + 2] = zLocal;
+      data[offset + 3] = speed;
+      data[offset + 4] = armIdx / 4;
+      data[offset + 5] = 0.999;
+      data[offset + 6] = baseSize;
+      data[offset + 7] = colorIdx;
+      continue;
+    }
+
+    const kind = rand() * 0.995;
+    let x = 0;
+    let y = 0;
+    let z = 0;
+    let filament = rand();
+    let baseSize = 1.4;
+    let colorIdx = rand();
+    const speed = 0.30 + rand() * 0.75;
+
+    if (kind < 0.70) {
+      // Logarithmic spiral disc stars (2 primary arms weighted 70%, 2 secondary 30%)
+      const isPrimary = rand() < 0.72;
+      const armIdx = isPrimary ? (rand() < 0.5 ? 0 : 1) : (rand() < 0.5 ? 2 : 3);
+      const r = Math.pow(rand(), 0.72) * 1.12 + 0.06;
+      const scatterTightness = isPrimary ? 0.36 : 0.58;
+      const angularScatter = (rand() + rand() - 1.0) * (scatterTightness + 0.42 * r);
+      const theta = armOffsets[armIdx] + 2.85 * Math.log(r + 0.14) + angularScatter;
+      const zLocal = (rand() - 0.5) * 0.11 * (1.0 - 0.55 * Math.min(1, r / 1.2));
+
+      x = r;
+      y = theta;
+      z = zLocal;
+      filament = armIdx / 4;
+      baseSize = (isPrimary ? 1.25 : 1.05) + rand() * 1.5;
+
+      // Young blue/cyan OB stars in spiral arms, occasional warm gold
+      const cRoll = rand();
+      colorIdx = cRoll < 0.34 ? 0.18 : cRoll < 0.72 ? 0.48 : cRoll < 0.92 ? 0.76 : 0.94;
+    } else if (kind < 0.84) {
+      // Compact 3D spheroidal galactic bulge / core
+      const r = Math.pow(rand(), 1.6) * 0.30;
+      const theta = rand() * Math.PI * 2;
+      const zLocal = (rand() - 0.5) * 0.16 * (1.0 - r / 0.35);
+
+      x = r;
+      y = theta;
+      z = zLocal;
+      filament = rand();
+      baseSize = 1.3 + rand() * 1.5;
+      // Warmer golden-white core population
+      colorIdx = 0.76 + rand() * 0.22;
+    } else {
+      // Deep-field background stars across the full rail height
+      x = (rand() - 0.5) * 2.1;
+      y = (rand() - 0.5) * 2.1;
+      z = 0.10 + rand() * 0.60;
+      baseSize = 1.0 + rand() * 1.25;
+      colorIdx = rand() < 0.7 ? 0.72 : rand();
+    }
+
+    data[offset] = x;
+    data[offset + 1] = y;
+    data[offset + 2] = z;
+    data[offset + 3] = speed;
+    data[offset + 4] = filament;
+    data[offset + 5] = kind;
+    data[offset + 6] = baseSize;
+    data[offset + 7] = colorIdx;
+  }
+
+  return data;
+}
+
+function buildParticleData(preset: CosmicPreset, count: number): Float32Array {
+  if (preset === 'rail') {
+    return buildRailGalaxyData(count);
+  }
+
+  const stride = 8;
+  const data = new Float32Array(count * stride);
+  const rand = mulberry32(20260417);
+
+  const filamentCount = 7;
+  const beaconCount = 10;
   const regularCount = Math.max(0, count - beaconCount);
 
   for (let i = 0; i < count; i++) {
@@ -410,8 +549,8 @@ export function mountCosmicWebGL(
         ? 1400
         : 3000
       : isMobile
-        ? 420
-        : 900;
+        ? 580
+        : 1250;
 
   const vertexData = buildParticleData(options.preset, particleCount);
   const buffer = gl.createBuffer();
