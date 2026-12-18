@@ -451,13 +451,9 @@ html.js-ready .reveal.is-visible {
   transition: border-color 150ms ease, background 150ms ease, transform 150ms ease, color 150ms ease;
 }
 
-.social-icon svg,
-.social-icon img {
+.social-icon svg {
   width: 0.95rem;
   height: 0.95rem;
-}
-
-.social-icon svg {
   fill: currentColor;
 }
 
