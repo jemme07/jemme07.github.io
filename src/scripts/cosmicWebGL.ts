@@ -66,7 +66,7 @@ const VERTEX_SHADER = `
         float zLocal = aPos.z;
 
         float omega = (0.14 + speed * 0.06) / (r + 0.28);
-        float angle = theta0 + uTime * omega;
+        float angle = theta0 - uTime * omega;
         vec3 p0 = vec3(r * cos(angle), r * sin(angle), zLocal);
 
         // Tilt around local X axis (inclination ~64 deg, subtly steered by cursor Y)
