@@ -23,9 +23,9 @@ const { currentPath } = Astro.props;
         <span class="toggle-icon" data-theme-icon aria-hidden="true">◐</span>
         <span data-theme-label>Theme</span>
       </button>
-      <button type="button" class="toggle-btn" data-particle-toggle aria-label="Toggle particle background">
+      <button type="button" class="toggle-btn" data-particle-toggle aria-label="Toggle animated starfield">
         <span class="toggle-icon" aria-hidden="true">✦</span>
-        <span data-particle-label>Cosmic web</span>
+        <span data-particle-label>Stars</span>
       </button>
     </div>
 
@@ -137,7 +137,7 @@ const { currentPath } = Astro.props;
     if (!particleButton) return;
     const enabled = getParticles();
     particleButton.setAttribute('aria-pressed', String(enabled));
-    if (particleLabel) particleLabel.textContent = enabled ? 'Web on' : 'Web off';
+    if (particleLabel) particleLabel.textContent = enabled ? 'Stars on' : 'Stars off';
   };
 
   themeButton?.addEventListener('click', () => {
