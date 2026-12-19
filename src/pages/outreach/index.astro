@@ -129,44 +129,14 @@ interface MediaStory {
 
 const mediaStories: MediaStory[] = [
   {
-    outlet: "Forbes",
-    title:
-      "Aliens In The Multiverse? Here's Why Dark Energy Doesn't Tell You Anything",
-    date: "May 2018",
-    description:
-      "On our EAGLE simulations (Salcido et al. 2018): universes with up to 300 times our dark energy density still form galaxies and stars.",
-    url: "https://www.forbes.com/sites/startswithabang/2018/05/16/aliens-in-the-multiverse-heres-why-dark-energy-doesnt-tell-you-anything/",
-    image: mediaForbesMultiverseImg,
-  },
-  {
     outlet: "The Conversation",
     title:
       "Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer",
     date: "October 2026",
     description:
-      "Article by Luke Barnes, Geraint Lewis and Miroslav Filipovic on our simulations of where in a galaxy planets are most likely to stay habitable.",
+      "Article by Luke Barnes, Geraint Lewis and Miroslav Filipović on our simulations of where in a galaxy planets are most likely to stay habitable.",
     url: "https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608",
     image: mediaHabitableCosmosImg,
-  },
-  {
-    outlet: "NBC News",
-    title:
-      "Could alien life exist in parallel universes? New supercomputer studies take a look",
-    date: "May 2018",
-    description:
-      "NBC MACH on our EAGLE study: changing the amount of dark energy barely changes how many stars form.",
-    url: "http://www.nbcnews.com/mach/science/could-alien-life-exist-parallel-universes-ncna876896",
-    image: mediaNbcMultiverseImg,
-  },
-  {
-    outlet: "Astronomy Magazine",
-    title: "Watch the universe evolve in the deepest simulation ever",
-    date: "October 2023",
-    description:
-      "On the FLAMINGO simulations, among the largest of their kind.",
-    url: "https://www.astronomy.com/science/watch-the-universe-evolve-in-the-deepest-simulation-ever/",
-    image: mediaAstronomyFlamingoImg,
-    objectPosition: "center bottom",
   },
   {
     outlet: "SciTechDaily",
@@ -179,6 +149,16 @@ const mediaStories: MediaStory[] = [
     image: artemisGalaxyImg,
   },
   {
+    outlet: "Astronomy Magazine",
+    title: "Watch the universe evolve in the deepest simulation ever",
+    date: "October 2023",
+    description:
+      "On the FLAMINGO simulations, among the largest of their kind.",
+    url: "https://www.astronomy.com/science/watch-the-universe-evolve-in-the-deepest-simulation-ever/",
+    image: mediaAstronomyFlamingoImg,
+    objectPosition: "center bottom",
+  },
+  {
     outlet: "The Conversation",
     title:
       "We discovered that life may be billions of times more common in the multiverse",
@@ -187,6 +167,26 @@ const mediaStories: MediaStory[] = [
       "Article by Richard Bower on why galaxies still form in universes with far more dark energy than ours.",
     url: "https://theconversation.com/we-discovered-that-life-may-be-billions-of-times-more-common-in-the-multiverse-96565",
     image: mediaConvMultiverseImg,
+  },
+  {
+    outlet: "Forbes",
+    title:
+      "Aliens In The Multiverse? Here's Why Dark Energy Doesn't Tell You Anything",
+    date: "May 2018",
+    description:
+      "On our EAGLE simulations (Salcido et al. 2018; Barnes et al. 2018): universes with up to 300 times our dark energy density still form galaxies and stars.",
+    url: "https://www.forbes.com/sites/startswithabang/2018/05/16/aliens-in-the-multiverse-heres-why-dark-energy-doesnt-tell-you-anything/",
+    image: mediaForbesMultiverseImg,
+  },
+  {
+    outlet: "NBC News",
+    title:
+      "Could alien life exist in parallel universes? New supercomputer studies take a look",
+    date: "May 2018",
+    description:
+      "NBC MACH on our EAGLE study: changing the amount of dark energy barely changes how many stars form.",
+    url: "https://www.nbcnews.com/mach/science/could-alien-life-exist-parallel-universes-ncna876896",
+    image: mediaNbcMultiverseImg,
   },
 ];
 
@@ -374,12 +374,12 @@ const featuredVideos: FeaturedVideo[] = [
 
       <div class="simulator-callout-card">
         <span class="simulator-badge">Interactive web simulators</span>
-        <h3>Run the semi-analytic galaxy formation models in your browser</h3>
+        <h3>Try making your own universe</h3>
         <p>
-          The online <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Galaxy Makers</a>{' '}
-          platform brings the exhibition's underlying semi-analytic models (<em>GALFORM</em>) into the
-          browser. Users can vary supernova feedback, black-hole outflows and dark energy, and see
-          the resulting galaxies straight away.
+          With the interactive <a href="https://www.galaxymakers.org/" target="_blank" rel="noreferrer">Galaxy Makers</a>{' '}
+          app, you can take control of a virtual cosmos powered by our <em>EAGLE</em> supercomputer
+          simulations. Dial supernova explosions, supermassive black holes, and dark energy up or
+          down, and see whether your universe forms galaxies like our own.
         </p>
         <div class="simulator-actions">
           <a
@@ -388,7 +388,7 @@ const featuredVideos: FeaturedVideo[] = [
             rel="noreferrer"
             class="simulator-btn-primary"
           >
-            Launch Universe Simulator →
+            Create a Universe →
           </a>
           <a
             href="https://www.galaxymakers.org/random.php?random=gal"
@@ -396,7 +396,7 @@ const featuredVideos: FeaturedVideo[] = [
             rel="noreferrer"
             class="simulator-btn-primary"
           >
-            Interactive Galaxy Builder →
+            Make a Random Galaxy →
           </a>
           <a
             href="https://www.galaxymakers.org/"
@@ -404,7 +404,7 @@ const featuredVideos: FeaturedVideo[] = [
             rel="noreferrer"
             class="simulator-btn-secondary"
           >
-            Galaxy Makers Archive →
+            Galaxy Makers Website →
           </a>
         </div>
       </div>
@@ -414,7 +414,8 @@ const featuredVideos: FeaturedVideo[] = [
       <p class="section-kicker">Press &amp; public writing</p>
       <h2>Selected media coverage</h2>
       <p>
-        Our work on dark-energy fine-tuning, galactic habitable zones, and the FLAMINGO simulations
+        Our work on <a href="/research/fine-tuning">dark-energy fine-tuning and galactic habitable zones</a>,
+        and the <a href="/research/flamingo">FLAMINGO simulations</a>
         has been covered by 120+ news outlets. The counts come from Altmetric, whose news pages list
         the outlets for four papers: <a
           href="https://oxfordjournals.altmetric.com/details/27669824/news"
@@ -570,7 +571,8 @@ const featuredVideos: FeaturedVideo[] = [
       </div>
 
       <p>
-        For speaking invitations, exhibition collaborations, or media enquiries, <a href="/#contact" data-email-user={siteMeta.emailUser} data-email-domain={siteMeta.emailDomain}>email me</a>.
+        For outreach collaborations, exhibition enquiries, or public talks,{' '}
+        <a href="/#contact" data-email-user={siteMeta.emailUser} data-email-domain={siteMeta.emailDomain}>feel free to get in touch</a>.
       </p>
     </article>
   </article>
@@ -584,17 +586,28 @@ const featuredVideos: FeaturedVideo[] = [
       const tabs = root.querySelectorAll('[data-char-tab]');
       const panels = root.querySelectorAll('[data-char-panel]');
 
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const targetId = tab.getAttribute('data-char-tab');
-          tabs.forEach((t) => {
-            const active = t.getAttribute('data-char-tab') === targetId;
-            t.classList.toggle('is-active', active);
-            t.setAttribute('aria-selected', String(active));
-          });
-          panels.forEach((panel) => {
-            panel.hidden = panel.getAttribute('data-char-panel') !== targetId;
-          });
+      const activateTab = (tab) => {
+        const targetId = tab.getAttribute('data-char-tab');
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-char-tab') === targetId;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-char-panel') !== targetId;
+        });
+      };
+
+      const tabList = Array.from(tabs);
+      tabList.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          const step = event.key === 'ArrowRight' ? 1 : -1;
+          const next = tabList[(idx + step + tabList.length) % tabList.length];
+          activateTab(next);
+          next.focus();
         });
       });
     });
