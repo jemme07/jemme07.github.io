@@ -114,14 +114,15 @@ import tszImg from "../assets/images/research-tsz-tomography.png";
         <div class="editorial-row editorial-row-compact" style="--row-accent: var(--accent);">
           <h3 class="editorial-row-title">Methods</h3>
           <p class="editorial-row-prose">
-            Bayesian inference (MCMC), Gaussian process and neural emulators, constrained Bayesian
-            optimisation, physics-informed models, and non-stationary time series.
+            Bayesian inference (MCMC, nested sampling), Gaussian process and neural emulators,
+            constrained Bayesian optimisation, physics-informed modelling, uncertainty
+            quantification, and non-stationary time series.
           </p>
         </div>
         <div class="editorial-row editorial-row-compact" style="--row-accent: var(--accent-warm);">
           <h3 class="editorial-row-title">Stack</h3>
           <p class="editorial-row-prose">
-            Python (NumPy, SciPy, scikit-learn, PyTorch, JAX), C++, SQL, and MPI/OpenMP for HPC.
+            Python (NumPy, SciPy, scikit-learn, PyTorch, JAX), C/C++, SQL, and MPI/OpenMP for HPC.
             The <a href="/cv">CV page</a> has the full list.
           </p>
         </div>
@@ -130,11 +131,14 @@ import tszImg from "../assets/images/research-tsz-tomography.png";
 
     <section class="home-research reveal" aria-label="Selected research and interactive models">
       <div class="home-section-heading">
-        <p class="section-kicker">Research &amp; open-source software</p>
-        <h2>Emulators and simulations</h2>
+        <p class="section-kicker">Cosmology · Simulations · Open-source software</p>
+        <h2>Astrophysics research</h2>
         <p>
-          My astrophysics research focuses on inferring physical parameters from noisy survey data
-          when a single forward simulation costs millions of CPU hours.
+          Across astrophysics, my work spans supermassive black holes and gravitational waves, the
+          habitability and fine-tuning of the Universe, and some of the largest full-physics
+          cosmological simulations ever run. Much of it focuses on building emulators and analytic
+          models to infer fundamental physics from survey data when a single simulation costs
+          millions of CPU hours.
         </p>
       </div>
 
@@ -148,11 +152,13 @@ import tszImg from "../assets/images/research-tsz-tomography.png";
           <p class="home-pillar-number">Surrogate modelling · 400 hydrodynamical simulations</p>
           <h3>ANTILLES &amp; SP(k): a baryonic power spectrum emulator</h3>
           <p>
-            I designed and ran the 400-simulation <strong>ANTILLES</strong> suite to map how AGN and
-            stellar feedback redistribute matter, and built <strong>SP(k)</strong>
+            I designed and produced the 400-simulation <strong>ANTILLES</strong> suite to map how
+            supermassive black holes and stellar feedback redistribute matter, and built
+            <strong>SP(k)</strong>
             (<em>Salcido et al. 2023</em>), an emulator that predicts the suppression of the non-linear
-            matter power spectrum from halo baryon fractions. SP(k) is in <strong>CAMB</strong>, <strong>CosmoSIS</strong>, and <strong>CCL</strong>, and has been used in analyses combining DES,
-            ACT, DESI, and Planck data.
+            matter power spectrum from halo baryon fractions. SP(k) is implemented in <strong>CAMB</strong>,
+            <strong>CosmoSIS</strong>, and <strong>CCL</strong>, and has been used to analyse data from
+            leading ground- and space-based astronomical surveys (DES, ACT, DESI, and <em>Planck</em>).
           </p>
           <p>
             <a href="/research/spk">ANTILLES, SP(k) and their use in survey analyses →</a>
@@ -191,12 +197,16 @@ import tszImg from "../assets/images/research-tsz-tomography.png";
         />
         <div class="home-pillar-copy">
           <p class="home-pillar-number">Tomographic inference · Salcido et al. 2026</p>
-          <h3>The cosmic thermal history from tSZ cross-correlations</h3>
+          <h3>The thermal history of the Universe</h3>
           <p>
-            We cross-correlated <em>Planck</em> thermal Sunyaev–Zel'dovich maps with spectroscopic and
-            photometric galaxy surveys across 18 FLAMINGO variants. The bias-weighted electron
-            pressure scales as roughly S₈<sup>3</sup>. At low redshift it barely depends on feedback,
-            so combining low and high redshift slices separates cosmology from baryon physics.
+            Using 18 FLAMINGO supercomputer simulations spanning different cosmologies and feedback
+            strengths, we modelled how the pressure of hot cosmic gas evolves over time, a signal
+            measured by how it scatters ancient Big Bang light (the thermal Sunyaev–Zel'dovich
+            effect). Comparing our simulations against <em>Planck</em> and galaxy-survey
+            measurements shows the signal scales steeply with how clumpy matter
+            is in the Universe. Nearby (at low redshift) it barely depends on black-hole or stellar
+            feedback, so combining nearby and distant slices cleanly separates fundamental cosmology
+            from galaxy-formation physics.
           </p>
           <p><a href="/research/tsz">The tSZ tomography study →</a></p>
         </div>
@@ -209,17 +219,18 @@ import tszImg from "../assets/images/research-tsz-tomography.png";
           loading="lazy"
         />
         <div class="home-pillar-copy">
-          <p class="home-pillar-number">Interactive model · runs in the browser</p>
+          <p class="home-pillar-number">Analytic &amp; empirical modelling · Salcido, Bower &amp; Theuns 2020</p>
           <h3>The Universe on a Piece of Paper</h3>
           <p>
-            In <em>Salcido, Bower &amp; Theuns (2020)</em> we wrote galaxy formation as a small system
-            of equations: dark-matter halo growth on one side, and a star-formation efficiency set by
-            feedback on the other. Because the equations are explicit, you can see which mechanism
-            controls each observable. The model runs in your browser: change the feedback slopes or
-            the dark energy density and watch the cosmic star-formation history respond.
+            In <em>Salcido, Bower &amp; Theuns (2020)</em> we developed a fully analytic, empirical
+            model of galaxy formation that links dark-matter halo growth to a feedback-regulated
+            star-formation efficiency. From a compact set of differential equations, it reproduces
+            many observed properties of galaxies across cosmic time, including the cosmic
+            star-formation history and galaxy stellar mass function, while cleanly disentangling
+            cosmology from galaxy-formation physics.
           </p>
           <p>
-            <a href="/research/analytic-model">The interactive model and its equations →</a>
+            <a href="/research/analytic-model">The analytic model, equations, and interactive explorer →</a>
           </p>
         </div>
       </article>

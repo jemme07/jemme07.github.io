@@ -23,7 +23,7 @@ export const selectedProjects: ResearchProject[] = [
   {
     name: 'tSZ Cosmic Thermal History',
     summary:
-      'Tomographic cross-correlation of Planck thermal Sunyaev–Zel’dovich maps with galaxy surveys across 18 FLAMINGO variants to break the S₈–baryonic feedback degeneracy.',
+      'Simulation-based tomographic modelling of the cosmic thermal history across 18 FLAMINGO variants, compared against Planck × galaxy tSZ cross-correlations to break the S₈–baryonic feedback degeneracy.',
   },
   {
     name: 'The Universe on a Piece of Paper',
