@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import multiverseImg from '../../assets/images/media-multiverse.png';
+import habitabilityImg from '../../assets/images/research-habitability.png';
+---
+
+<BaseLayout
+  title="Dark Energy, Fine-Tuning & Galactic Habitability"
+  description="Testing how dark energy (the cosmological constant) affects galaxy formation and modelling galactic habitable zones across cosmic time with EAGLE simulations (Salcido et al. 2018; Barnes et al. 2018, 2026)."
+>
+  <article class="prose prose-wide">
+    <p class="section-kicker">Cosmological parameters &amp; astrobiology</p>
+    <h1>Dark energy, fine-tuning &amp; galactic habitability</h1>
+    <p class="page-intro">
+      The observed dark energy density (the cosmological constant, &Lambda;) is roughly 120 orders of
+      magnitude smaller than naive quantum field theory predicts, raising long-standing questions
+      about whether our Universe is finely tuned for galaxies and life. Using the <em>EAGLE</em>{' '}
+      cosmological hydrodynamical simulations, we tested how changing &Lambda; alters star formation
+      across cosmic time and modelled where and when galaxies provide safe, long-lived environments
+      for habitable planets.
+    </p>
+
+    <figure class="research-hero-figure">
+      <Image
+        src={multiverseImg}
+        alt="Cosmic star-formation rate density across LambdaCDM and Einstein-de Sitter EAGLE simulations with and without AGN feedback (Salcido et al. 2018)"
+        loading="eager"
+      />
+      <figcaption>
+        <strong>Salcido et al. (2018), Fig. 8:</strong> Cosmic star-formation rate density from{' '}
+        <em>t</em> = 0.5 to 20 Gyr comparing &Lambda;CDM and &Lambda; = 0 (Einstein–de Sitter)
+        simulations with and without AGN feedback from accreting supermassive black holes.
+      </figcaption>
+    </figure>
+
+    <article class="research-section">
+      <p class="section-kicker">Technical overview · dark energy &amp; the future of star formation</p>
+      <h2>How dark energy affects cosmic star formation</h2>
+      <p>
+        In <a href="https://doi.org/10.1093/mnras/sty879" target="_blank" rel="noreferrer">Salcido et al. (2018, MNRAS 477, 3744)</a>,
+        we compared a standard &Lambda;CDM Universe against an Einstein–de Sitter model with
+        &Lambda; = 0 using the <em>EAGLE</em> suite, running both simulations beyond the present day
+        (<em>t</em> &gt; 13.8 Gyr, out to 20 Gyr). Despite large differences in the late-time growth
+        rate of cosmic structure, the observed cosmological constant has only a minor impact on
+        global star formation.
+      </p>
+      <p>
+        Because the cosmic star-formation rate peaks at <em>t</em> &approx; 3.5 Gyr, well before dark
+        energy begins to dominate the expansion, the observed value of &Lambda; reduces the total
+        comoving density of stars ever formed by only ~15% relative to &Lambda; = 0. Late-time star
+        formation is regulated primarily by AGN feedback from accreting supermassive black holes.
+        Without AGN feedback, the simulations show a late-time upturn in star formation after{' '}
+        <em>t</em> &gt; 15 Gyr driven by the rejuvenation of massive (&gt;10<sup>11</sup> M<sub>&odot;</sub>)
+        galaxies.
+      </p>
+    </article>
+
+    <article class="research-section">
+      <p class="section-kicker">Multiverse &amp; anthropic bounds</p>
+      <h2>Testing the multiverse explanation of the cosmological constant</h2>
+      <p>
+        Anthropic and multiverse arguments suggest that in a much larger &Lambda; domain, accelerated
+        expansion would tear structure apart too early for galaxies and observers to form. To test
+        this quantitatively with full galaxy-formation physics, we simulated universes spanning{' '}
+        &Lambda; = 0 up to 300 &times; &Lambda;<sub>0</sub> (holding the primordial perturbations
+        fixed) in <a href="https://doi.org/10.1093/mnras/sty846" target="_blank" rel="noreferrer">Barnes et al. (2018, MNRAS 477, 3727)</a>.
+      </p>
+      <p>
+        Because most star formation occurs before dark energy dominates, even an order-of-magnitude
+        increase in &Lambda; produces only a modest change in the cosmic star-formation history and
+        efficiency. Whether a multiverse model successfully predicts the observed value of &Lambda;
+        therefore depends strongly on the assumed multiverse measure; the effect of dark energy on
+        structure formation alone is not sharp enough to select &Lambda;<sub>0</sub> by itself.
+      </p>
+    </article>
+
+    <article class="research-section">
+      <p class="section-kicker">Galactic habitable zones · Barnes, Lewis, Salcido et al. 2026</p>
+      <h2>Where and when is the cosmos safest for life?</h2>
+      <p>
+        In <a href="https://doi.org/10.1093/mnras/stag1750" target="_blank" rel="noreferrer">Barnes, Lewis, Salcido et al. (2026, MNRAS 552, 3352)</a>,
+        we moved from global star formation to local astrophysical habitability inside the{' '}
+        <em>EAGLE</em> simulations. Our model links the occurrence of observers to main-sequence
+        stars, metal production and distribution, and habitable planet formation, while tracking five
+        potentially life-extinguishing hazards across cosmic time: core-collapse supernovae, Type Ia
+        supernovae, close stellar encounters, gamma-ray bursts, and quasar irradiation.
+      </p>
+      <p>
+        Measuring the habitable time created per unit baryonic and stellar mass as a function of
+        galaxy mass and galactocentric radius shows that early, rapidly star-forming galaxies are the
+        most hazardous environments. Habitable time peaks in the outskirts of mature, Milky-Way-mass
+        discs (10<sup>11</sup>–10<sup>12</sup> M<sub>&odot;</sub>), placing the present-day Milky
+        Way squarely within the typical population of habitable galaxies.
+      </p>
+
+      <figure class="paper-figure-card" style="margin: 1.35rem 0 0;">
+        <Image
+          src={habitabilityImg}
+          alt="Habitable time per unit baryonic mass as a function of galaxy total mass and cosmic time in the EAGLE simulations (Barnes, Lewis, Salcido et al. 2026)"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Galactic habitable zones (Barnes, Lewis, Salcido et al. 2026, Fig. 3):</strong>{' '}
+          Habitable time per unit baryonic mass across galaxy halo mass and redshift, with the Milky
+          Way (MW) at Solar birth marked inside the 10<sup>11</sup>–10<sup>12</sup> M<sub>&odot;</sub>{' '}
+          peak.
+        </figcaption>
+      </figure>
+    </article>
+
+    <article class="research-section">
+      <p class="section-kicker">Publications &amp; public science</p>
+      <h2>Papers, video &amp; public writing</h2>
+      <ol class="pub-list">
+        <li class="pub-item">
+          Barnes, Lewis, Salcido et al. (2026):{' '}
+          <a href="https://doi.org/10.1093/mnras/stag1750" target="_blank" rel="noreferrer">
+            Life in the Cosmic Neighbourhood: Galactic Habitable Zones in the EAGLE Simulations{' '}
+            <em>(MNRAS 552, 3352)</em>
+          </a>
+        </li>
+        <li class="pub-item pub-first-author">
+          <strong>Salcido et al. (2018)</strong>:{' '}
+          <a href="https://doi.org/10.1093/mnras/sty879" target="_blank" rel="noreferrer">
+            The impact of dark energy on galaxy formation. What does the future of our Universe hold?{' '}
+            <em>(MNRAS 477, 3744)</em>
+          </a>
+        </li>
+        <li class="pub-item">
+          Barnes et al. (2018):{' '}
+          <a href="https://doi.org/10.1093/mnras/sty846" target="_blank" rel="noreferrer">
+            Galaxy Formation Efficiency and the Multiverse Explanation of the Cosmological Constant with EAGLE Simulations{' '}
+            <em>(MNRAS 477, 3727)</em>
+          </a>
+        </li>
+      </ol>
+
+      <p style="margin-top: 1.25rem;">
+        <strong>Public article:</strong>{' '}
+        <a
+          href="https://theconversation.com/where-are-the-best-places-for-life-in-the-cosmos-a-universe-in-a-supercomputer-yields-the-answer-292608"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <em>Where are the best places for life in the cosmos? A universe in a supercomputer yields the answer</em> (The Conversation) ↗
+        </a>
+      </p>
+      <p>
+        <strong>Research video:</strong>{' '}
+        <a
+          href="https://www.youtube.com/watch?v=2Fp_VK-xuKE"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <em>Could a Multiverse be hospitable to life?</em> (Durham University, YouTube) ↗
+        </a>
+      </p>
+    </article>
+
+    <p><a href="/research">← Back to Research</a></p>
+  </article>
+</BaseLayout>

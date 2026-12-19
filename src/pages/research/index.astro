@@ -3,8 +3,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { siteMeta } from "../../data/site";
 import { Image } from "astro:assets";
 import artemisImg from "../../assets/images/artemis-galaxy-z0.png";
-import multiverseImg from "../../assets/images/media-multiverse.png";
-import habitabilityImg from "../../assets/images/research-habitability.png";
 ---
 
 <BaseLayout
@@ -229,7 +227,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
           target="_blank"
           rel="noreferrer"
         >
-          Documentary: <em>Searching for the seeds of supermassive black holes</em> ↗
+          Video: <em>Searching for the seeds of supermassive black holes</em> ↗
         </a>
       </p>
     </article>
@@ -254,8 +252,10 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
       </p>
       <p>
         Cosmic star formation turned out to be insensitive to dark energy. It peaks at{' '}
-        <em>t</em> ≈ 3.5 Gyr, well before dark energy dominates the expansion, so a tenfold increase in
-        &Lambda; reduces the total stellar mass by only ~15%. Late-time star formation is limited mainly
+        <em>t</em> ≈ 3.5 Gyr, well before dark energy dominates the expansion, so the observed
+        cosmological constant reduces the total stellar mass ever formed by only ~15% relative to
+        &Lambda; = 0, and even a tenfold increase in &Lambda; has only a modest effect. Late-time
+        star formation is limited mainly
         by AGN feedback. Under standard mass-weighted multiverse measures, astrophysics alone does not
         sharply select the observed value of &Lambda;.
       </p>
@@ -275,40 +275,14 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
         ><em>The Conversation</em></a>).
       </p>
 
-      <div class="paper-figures-grid">
-        <figure class="paper-figure-card">
-          <Image
-            src={multiverseImg}
-            alt="Cosmic star-formation rate density across LambdaCDM and Einstein-de Sitter EAGLE simulations with and without AGN feedback (Salcido et al. 2018)"
-            loading="lazy"
-          />
-          <figcaption>
-            <strong>Insensitivity to dark energy (Salcido et al. 2018, Fig. 8):</strong> Cosmic
-            star-formation rate density from <em>t</em> = 0.5 to 20 Gyr comparing &Lambda;CDM and
-            &Lambda; = 0 (EdS) simulations with and without AGN feedback.
-          </figcaption>
-        </figure>
-        <figure class="paper-figure-card">
-          <Image
-            src={habitabilityImg}
-            alt="Habitable time per unit baryonic mass as a function of galaxy total mass and cosmic time in the EAGLE simulations (Barnes, Lewis, Salcido et al. 2026)"
-            loading="lazy"
-          />
-          <figcaption>
-            <strong>Galactic habitable zones (Barnes, Lewis, Salcido et al. 2026, Fig. 3):</strong>{' '}
-            Habitable time per unit baryonic mass across galaxy halo mass and redshift, with the Milky
-            Way (MW) at Solar birth marked inside the 10<sup>11</sup>–10<sup>12</sup> M<sub>&odot;</sub> peak.
-          </figcaption>
-        </figure>
-      </div>
-
       <p>
+        <a href="/research/fine-tuning">Dark energy, fine-tuning &amp; galactic habitability →</a> ·{' '}
         <a
           href="https://www.youtube.com/watch?v=2Fp_VK-xuKE"
           target="_blank"
           rel="noreferrer"
         >
-          Documentary: <em>Could a Multiverse be hospitable to life?</em> (Durham University) ↗
+          Video: <em>Could a Multiverse be hospitable to life?</em> (Durham University) ↗
         </a>
       </p>
     </article>
@@ -317,16 +291,16 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
       <p class="section-kicker">Radiative transfer &amp; synthetic observations</p>
       <h2>Scientific visualisation: synthetic observations, VR &amp; planetarium shows</h2>
       <p>
-        Comparing simulations directly with space-telescope images means forward modelling the
-        observation itself: taking billions of resolution elements with their ages, metallicities and
-        gas densities, and passing them through stellar population synthesis and dust radiative
-        transfer to produce synthetic multi-band images.
+        To compare supercomputer simulations directly with real telescope images, we simulate the
+        light itself: calculating how billions of simulated stars shine based on their ages and
+        chemical makeup, and tracing how interstellar dust absorbs and scatters that light to
+        produce realistic multi-colour images.
       </p>
       <p>
-        Below is a high-resolution zoom simulation of a Milky-Way-mass galaxy from the <strong>ARTEMIS</strong> suite. I post-processed it with stellar population synthesis and dust
-        extinction to produce three-band optical images matched to the <strong>Hubble Space Telescope
-        (HST)</strong> filters. It shows satellite accretion, tidal streams, dust lanes, and the
-        settling of the disc to <em>z</em> = 0.
+        Below is a high-resolution simulation of a Milky-Way-sized galaxy from the{' '}
+        <strong>ARTEMIS</strong> suite, rendered through <strong>Hubble Space Telescope</strong>{' '}
+        colour filters. You can watch smaller galaxies merge into it, faint streams of stripped
+        stars, dark dust lanes, and the spiral disc settling into its present-day shape.
       </p>
 
       <div class="visualisation-showcase">
@@ -344,7 +318,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
             Your browser does not support the video tag.
           </video>
           <p class="visualisation-media-caption">
-            <strong>Galaxy assembly movie:</strong> Time-evolution of an ARTEMIS Milky Way-mass galaxy post-processed to mimic HST optical observations.
+            <strong>Galaxy formation movie:</strong> A simulated Milky-Way-sized galaxy from the ARTEMIS suite evolving over billions of years, rendered as it would appear through the Hubble Space Telescope.
           </p>
         </div>
         <div class="visualisation-media">
@@ -355,7 +329,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
             class="visualisation-img"
           />
           <p class="visualisation-media-caption">
-            <strong>Synthetic HST observation (<em>z</em> = 0):</strong> Edge-on and face-on view of the disc, central bar, dust lanes, and dwarf companions.
+            <strong>Present-day Hubble-like view:</strong> Edge-on and face-on views of the spiral disc, central bar, dark dust lanes, and orbiting satellite galaxies.
           </p>
         </div>
       </div>
@@ -364,7 +338,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
         <span class="simulator-badge">VR &amp; planetarium work</span>
         <h3>VR, fulldome shows &amp; production collaborations</h3>
         <p>
-          I also build ray-tracing, volumetric projection, and virtual-reality (VR) pipelines that turn
+          I also build ray-tracing and 3D virtual-reality (VR) pipelines that turn
           simulation output into 3D environments. VR tours of the cosmic web were shown at the <strong>Royal Society Summer Science Exhibition</strong> and the <strong>London Science
           Museum</strong>.
         </p>
@@ -390,9 +364,10 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
           (best in a VR headset or the YouTube app; on desktop you can drag to look around).
         </p>
         <p>
-          <strong>Collaborations:</strong> In my own time I develop simulation visualisations for
-          outreach, planetarium shows and VR. If you run a planetarium, museum or science centre and
-          would like to use them, <a href="/#contact" data-email-user={siteMeta.emailUser} data-email-domain={siteMeta.emailDomain}>email me →</a>
+          <strong>Planetariums &amp; museums:</strong> I also produce bespoke 3D and fulldome
+          visualisations for science outreach. If you’d like to feature any of these in a
+          planetarium show, exhibition, or event,{' '}
+          <a href="/#contact" data-email-user={siteMeta.emailUser} data-email-domain={siteMeta.emailDomain}>feel free to get in touch →</a>
         </p>
       </div>
     </article>
