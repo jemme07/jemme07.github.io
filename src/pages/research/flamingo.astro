@@ -16,7 +16,11 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
     <p class="page-intro">
       FLAMINGO (<em>Full-hydro Large-scale structure simulations with All-sky Mapping for the
       Interpretation of Next Generation Observations</em>) is one of the largest cosmological
-      hydrodynamical simulation suites to date. I am a core developer of the project, led by the{' '}
+      hydrodynamical simulation suites to date. Tracking up to 300 billion particles across volumes
+      billions of light-years wide, it models how dark matter, ordinary gas, stars, supermassive
+      black holes, and neutrinos evolve together from the early Universe to today, calibrated with
+      machine learning to match real telescope observations. I am a core developer of the project,
+      led by the{' '}
       <a href="https://virgo.dur.ac.uk/" target="_blank" rel="noreferrer">Virgo Consortium</a> in
       collaboration between Leiden, Durham, Liverpool, and Manchester.
     </p>
@@ -37,7 +41,7 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
     </figure>
 
     <article class="research-section">
-      <p class="section-kicker">Large-scale structure &amp; ML calibration</p>
+      <p class="section-kicker">Technical overview · calibration &amp; large-scale structure</p>
       <h2>Baryonic physics, Gaussian process calibration, and the matter power spectrum</h2>
       <p>
         Stage-IV cosmological surveys such as <em>Euclid</em> and the Rubin Observatory's LSST
@@ -45,8 +49,8 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
         cosmological inference pipelines rely heavily on dark-matter-only predictions. On scales below
         ~10 Mpc, astrophysical outflows driven by supernovae and accreting supermassive black holes
         redistribute gas to large radii, smoothing the total matter density field and suppressing the
-        non-linear matter power spectrum by up to 20–30%. Neglecting or mismodelling this baryonic
-        back-reaction biases the inferred cosmological parameters
+        non-linear matter power spectrum by up to 20–30%. Neglecting or mismodelling these baryonic
+        effects biases the inferred cosmological parameters
         (<a href="https://doi.org/10.1093/mnras/stad2419" target="_blank" rel="noreferrer">Schaye et al. 2023, MNRAS 526, 4978</a>).
       </p>
       <p>
@@ -63,8 +67,10 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
         in particle mass.
       </p>
       <p>
-        Using these Gaussian process emulators, FLAMINGO defines systematic model variations in terms of observable shifts (±2σ, ±4σ, ±8σ offsets in cluster gas fractions and stellar
-        masses), alongside alternative collimated kinetic AGN jet implementations and four cosmological
+        Using these Gaussian process emulators, FLAMINGO defines systematic model variations in
+        terms of observable shifts (+2σ, −2σ, −4σ, and −8σ offsets in cluster gas fractions, and
+        −1σ in galaxy stellar masses), alongside alternative collimated kinetic AGN jet
+        implementations and four cosmological
         models (including varying neutrino masses and a low-S₈ weak-lensing cosmology). This design
         brackets the physically plausible range of baryonic effects and enables direct tests of
         cosmology–astrophysics degeneracies in the S₈ tension between the primary CMB and low-redshift
@@ -150,10 +156,12 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
       </ul>
     </article>
 
-    <h2>FLAMINGO publications</h2>
-    <p>Papers from the FLAMINGO programme (newest first):</p>
+    <article class="research-section">
+      <p class="section-kicker">Publications</p>
+      <h2>FLAMINGO publications</h2>
+      <p>Papers from the FLAMINGO programme (newest first):</p>
 
-    <ol class="pub-list">
+      <ol class="pub-list">
       <li class="pub-item pub-first-author">
         <strong>Salcido et al. (2026)</strong>:{' '}
         <a href="https://arxiv.org/abs/2605.11083" target="_blank" rel="noreferrer">
@@ -193,16 +201,16 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
         </a>
       </li>
       <li class="pub-item">
+        Elbers et al. (2025):{' '}
+        <a href="https://arxiv.org/abs/2403.12967" target="_blank" rel="noreferrer">
+          FLAMINGO: the coupling between baryonic feedback and cosmology in light of the S₈ tension
+        </a>
+      </li>
+      <li class="pub-item">
         Bigwood et al. (2024):{' '}
         <a href="https://doi.org/10.1093/mnras/stae2100" target="_blank" rel="noreferrer">
           Weak lensing combined with the kinetic Sunyaev–Zel'dovich effect: A study of baryonic feedback{' '}
           <em>(MNRAS 534, 655)</em>
-        </a>
-      </li>
-      <li class="pub-item">
-        Elbers et al. (2025):{' '}
-        <a href="https://arxiv.org/abs/2403.12967" target="_blank" rel="noreferrer">
-          FLAMINGO: the coupling between baryonic feedback and cosmology in light of the S₈ tension
         </a>
       </li>
       <li class="pub-item">
@@ -257,6 +265,7 @@ import flamingoShellsImg from '../../assets/images/research-flamingo-tsz-shells.
       official project portal at{' '}
       <a href="https://flamingo.strw.leidenuniv.nl" target="_blank" rel="noreferrer">flamingo.strw.leidenuniv.nl</a>.
     </p>
+    </article>
 
     <p><a href="/research">← Back to Research</a></p>
   </article>

@@ -242,7 +242,7 @@ const ids = {
             y: .95,
             yanchor: 'top',
           },
-          margin: { t: 135, r: 18, b: 58, l: 76 },
+          margin: { t: 135, r: 18, b: 58, l: 84 },
           paper_bgcolor: COLOR_BG,
           plot_bgcolor: COLOR_PANEL,
           font: { color: COLOR_TEXT },
@@ -463,7 +463,7 @@ const ids = {
           logLayout(
             'How many dark matter halos<br>exist at each mass?',
             'Halo mass, M<sub>h</sub> [M☉]',
-            'Halo number density, Φ<sub>h</sub> [Mpc<sup>-3</sup> dex<sup>-1</sup>]',
+            'Halo number density<br>Φ<sub>h</sub> [Mpc<sup>-3</sup> dex<sup>-1</sup>]',
             [1e10, 2e16],
             [1e-8, 1e0]
           ),
@@ -493,7 +493,7 @@ const ids = {
           logLayout(
             'How many galaxies<br>exist at each stellar mass?',
             'Stellar mass, M<sub>★</sub> [M☉]',
-            'Galaxy number density, Φ<sub>★</sub> [Mpc<sup>-3</sup> dex<sup>-1</sup>]',
+            'Galaxy number density<br>Φ<sub>★</sub> [Mpc<sup>-3</sup> dex<sup>-1</sup>]',
             [1e7, 2e13],
             [1e-7, 1e0]
           ),
@@ -509,9 +509,9 @@ const ids = {
           logLayout(
             'How quickly are galaxies growing?',
             'Stellar mass, M<sub>★</sub> [M☉]',
-            'Specific star-formation rate , sSFR [Gyr<sup>-1</sup>]',
+            'Specific star-formation rate<br>sSFR [Gyr<sup>-1</sup>]',
             [1e8, 2e12],
-            [1e-2, 1e1]
+            [1e-3, 1e1]
           ),
           plotConfig
         );
@@ -525,9 +525,9 @@ const ids = {
           logLayout(
             'How fast does the Universe<br>form stars over time?',
             'Age of the Universe, t [Gyr]',
-            'Cosmic star-formation density, ρ<sub>SFR</sub> [M☉ yr<sup>-1</sup> Mpc<sup>-3</sup>]',
+            'Cosmic star-formation density<br>ρ<sub>SFR</sub> [M☉ yr<sup>-1</sup> Mpc<sup>-3</sup>]',
             [0.6, 40.0],
-            [1e-3, 1e1],
+            [1e-3, 1e0],
             {
               xTickVals: [0.6, 1, 2, 5, 10, 20, 40],
               xTickText: ['0.6', '1', '2', '5', '10', '20', '40'],
