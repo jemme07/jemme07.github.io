@@ -14,14 +14,16 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
   <p class="section-kicker">Scientific research</p>
   <h1>Computational cosmology, surrogate modelling &amp; statistical inference</h1>
   <p class="page-intro">
-    My scientific research addresses an inverse problem: inferring physical parameters and governing
-    laws from noisy, high-dimensional survey observations when each forward multi-physics simulation
-    costs millions of CPU hours.
+    My scientific research spans cosmological simulations, analytic galaxy-formation theory,
+    gravitational-wave forecasts, cosmic habitability, and radiative-transfer visualisation. A
+    central thread is the inverse problem of inferring physical parameters and governing laws from
+    high-dimensional survey observations when each forward multi-physics simulation costs millions
+    of CPU hours.
   </p>
   <p class="page-intro">
     To make statistical inference tractable at this scale, I combine <strong>petabyte-scale
     hydrodynamical simulations</strong> (as a core developer of{' '}
-    <a href="/research/flamingo">FLAMINGO</a>, and having designed and run{' '}
+    <a href="/research/flamingo">FLAMINGO</a>, and having designed and produced{' '}
     <a href="/research/spk">ANTILLES</a>) with <strong>sample-efficient surrogate models</strong>:
     Gaussian process emulators, principal-component basis models, and differentiable probabilistic
     pipelines in JAX. These speed up forward predictions by orders of magnitude for MCMC parameter
@@ -48,7 +50,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
       <p>
         Baryonic feedback suppresses the non-linear matter power spectrum by up to 30% on scales{' '}
         <em>k</em> &gt; 0.1 <em>h</em> Mpc<sup>−1</sup>, which makes it a leading systematic for
-        weak-lensing surveys. I designed and ran the <strong>ANTILLES</strong> suite (400
+        weak-lensing surveys. I designed and produced the <strong>ANTILLES</strong> suite (400
         hydrodynamical simulations) and built <strong>SP(k)</strong>, an emulator that predicts the
         suppression from the baryon fraction of group-mass haloes (<a
           href="https://doi.org/10.1093/mnras/stad1474"
@@ -57,7 +59,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
         >).
       </p>
       <p>
-        SP(k) is in the official <a
+        SP(k) is implemented in the official <a
           href="https://camb.readthedocs.io/en/latest/spk.html"
           target="_blank"
           rel="noreferrer">CAMB</a
@@ -90,8 +92,8 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
           href="https://arxiv.org/abs/2401.18072"
           target="_blank"
           rel="noreferrer">Pandey, Salcido et al. 2025</a
-        >), a <strong>JAX</strong> forward model that is differentiable, so it can be used with
-        Hamiltonian Monte Carlo, and <strong>Cosmic-Enu</strong> (<a
+        >), a differentiable <strong>JAX</strong> forward model built for Hamiltonian Monte Carlo
+        inference, and <strong>Cosmic-Enu</strong> (<a
           href="https://arxiv.org/abs/2311.11240"
           target="_blank"
           rel="noreferrer">Upadhye et al. 2024</a
@@ -111,7 +113,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
           href="https://doi.org/10.1093/mnras/stad2419"
           target="_blank"
           rel="noreferrer">Schaye et al. 2023</a
-        >). It is run by the Virgo Consortium, and its largest volume follows <strong>300 billion
+        >). Developed by the Virgo Consortium, its largest volume follows <strong>300 billion
         particles</strong> in a 2.8 Gpc box. The subgrid parameters were calibrated by training Gaussian
         process emulators on Latin hypercubes of simulations, then using MCMC to fit the observed
         galaxy stellar mass function and cluster gas fractions while marginalising over observational
@@ -183,23 +185,23 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
     </article>
 
     <article id="accessible-research" class="research-section">
-      <p class="section-kicker">Reduced-order dynamical modelling</p>
+      <p class="section-kicker">Analytic &amp; empirical modelling · Salcido, Bower &amp; Theuns 2020</p>
       <h2>The Universe on a Piece of Paper</h2>
       <p>
-        In <em>"The Universe on a Piece of Paper"</em> (<a
+        In <a
           href="https://doi.org/10.1093/mnras/stz3156"
           target="_blank"
-          rel="noreferrer">Salcido, Bower &amp; Theuns 2020, MNRAS 491, 5083</a
-        >), we separate galaxy evolution into dark-matter halo growth and a star-formation efficiency
-        modelled as a double power law, limited by stellar outflows at low mass and black-hole heating
-        at high mass.
+          rel="noreferrer">Salcido, Bower &amp; Theuns (2020, MNRAS 491, 5083)</a
+        >, we developed a fully analytic, empirical model that separates galaxy evolution into
+        dark-matter halo growth and a star-formation efficiency modelled as a double power law,
+        limited by stellar outflows at low mass and black-hole heating at high mass.
       </p>
       <p>
         With that efficiency as input, the model predicts the galaxy stellar mass function (including
         how its double-Schechter shape arises from the change between stellar and AGN feedback),
         specific star-formation rates, and the cosmic star-formation history.
       </p>
-      <p><a href="/research/analytic-model">The interactive model and its derivation →</a></p>
+      <p><a href="/research/analytic-model">The analytic model, derivation, and interactive explorer →</a></p>
     </article>
 
     <article id="black-hole-mergers" class="research-section">
@@ -369,7 +371,7 @@ import habitabilityImg from "../../assets/images/research-habitability.png";
         <div class="video-embed">
           <iframe
             src="https://www.youtube.com/embed/SLpnMwlpJxI?si=QInk4ErZJeEeHT-S"
-            title="YouTube video player"
+            title="8K 3D 360-degree VR tour of the cosmic web"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; xr-spatial-tracking"
             referrerpolicy="strict-origin-when-cross-origin"
