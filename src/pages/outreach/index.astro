@@ -7,7 +7,7 @@ import type { ImageMetadata } from "astro";
 import creatorImg from "../../assets/images/galaxy-makers-universe-creator.jpg";
 import mediaForbesMultiverseImg from "../../assets/images/media-forbes-multiverse.jpg";
 import mediaHabitableCosmosImg from "../../assets/images/media-habitable-cosmos.png";
-import mediaNbcMultiverseImg from "../../assets/images/media-nbc-multiverse.jpg";
+import mediaGwBlackHolesImg from "../../assets/images/media-gw-black-holes.jpg";
 import mediaAstronomyFlamingoImg from "../../assets/images/media-astronomy-flamingo.png";
 import artemisGalaxyImg from "../../assets/images/artemis-galaxy-z0.png";
 import mediaConvMultiverseImg from "../../assets/images/media-conv-multiverse.png";
@@ -179,14 +179,14 @@ const mediaStories: MediaStory[] = [
     image: mediaForbesMultiverseImg,
   },
   {
-    outlet: "NBC News",
+    outlet: "e! Science News",
     title:
-      "Could alien life exist in parallel universes? New supercomputer studies take a look",
-    date: "May 2018",
+      "Seeds of black holes could be revealed by gravitational waves detected from space",
+    date: "June 2016",
     description:
-      "NBC MACH on our EAGLE study: changing the amount of dark energy barely changes how many stars form.",
-    url: "https://www.nbcnews.com/mach/science/could-alien-life-exist-parallel-universes-ncna876896",
-    image: mediaNbcMultiverseImg,
+      "On our EAGLE and LISA study (Salcido et al. 2016): how space-based gravitational-wave detectors could uncover how the first supermassive black holes formed.",
+    url: "https://esciencenews.com/articles/2016/06/26/seeds.black.holes.could.be.revealed.gravitational.waves.detected.space",
+    image: mediaGwBlackHolesImg,
   },
 ];
 
@@ -414,10 +414,14 @@ const featuredVideos: FeaturedVideo[] = [
       <p class="section-kicker">Press &amp; public writing</p>
       <h2>Selected media coverage</h2>
       <p>
-        Our work on <a href="/research/fine-tuning">dark-energy fine-tuning and galactic habitable zones</a>,
-        and the <a href="/research/flamingo">FLAMINGO simulations</a>
+        Our work on <a href="/research/fine-tuning">dark-energy fine-tuning and galactic habitable zones</a>,{' '}
+        <a href="/research/gws">gravitational-wave forecasts</a>, and the{' '}
+        <a href="/research/flamingo">FLAMINGO simulations</a>{' '}
         has been covered by 120+ news outlets. The counts come from Altmetric, whose news pages list
-        the outlets for four papers: <a
+        the outlets for five papers: <a
+          href="https://oxfordjournals.altmetric.com/details/5039645/news"
+          target="_blank"
+          rel="noreferrer">Salcido et al. 2016</a>, <a
           href="https://oxfordjournals.altmetric.com/details/27669824/news"
           target="_blank"
           rel="noreferrer">Salcido et al. 2018</a>, <a
