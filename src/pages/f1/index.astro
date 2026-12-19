@@ -11,7 +11,8 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
   <p class="section-kicker section-kicker-warm">Industry · Motorsport</p>
   <h1>Formula 1 &amp; applied ML</h1>
   <p class="page-intro">
-    A Formula 1 team produces terabytes of telemetry, wind-tunnel measurements, and CFD output
+    A Formula 1 team produces terabytes of telemetry, wind-tunnel measurements, and computational
+    fluid dynamics (CFD) output
     every development cycle, yet the regulations (the cost cap, aerodynamic testing restrictions,
     and the technical rules) limit how much physical testing it can do.
   </p>
@@ -37,23 +38,23 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
     <p class="section-kicker">Pipeline overview</p>
     <h3>From telemetry to engineering decisions</h3>
     <p>
-      The stages are the same whatever the application: ingest noisy multi-rate data, clean it,
-      fit a physics-informed surrogate, and use the surrogate to choose the next experiment or setup.
-      The diagram is a schematic with synthetic traces, not real car data.
+      Whether the data comes from the track, wind tunnel, or simulator, the workflow turns raw
+      multi-rate measurements into calibrated predictions and setup recommendations. Traces below
+      are illustrative schematics only.
     </p>
     <div class="f1-pipeline-grid" role="list">
       <div class="f1-stage f1-stage-1" role="listitem">
         <p class="f1-stage-kicker">
-          <span class="f1-stage-dot" aria-hidden="true"></span>01 / Sensor ingestion
+          <span class="f1-stage-dot" aria-hidden="true"></span>01 / Data ingestion
         </p>
         <h4 class="f1-stage-title">Multi-rate telemetry</h4>
         <ul class="f1-stage-list">
-          <li>High-rate sensor channels</li>
-          <li>Wind-tunnel aero polars</li>
-          <li>Multi-rate CAN bus sync</li>
+          <li>Trackside sensor streams</li>
+          <li>Wind-tunnel &amp; CFD data</li>
+          <li>Multi-source time alignment</li>
         </ul>
         <div class="f1-stage-plot">
-          <span class="f1-plot-label">EXAMPLE CHANNEL · SYNTHETIC</span>
+          <span class="f1-plot-label">RAW TELEMETRY · SYNTHETIC</span>
           <svg
             class="f1-sparkline"
             viewBox="0 0 220 76"
@@ -87,12 +88,12 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         </p>
         <h4 class="f1-stage-title">Anomaly &amp; shift control</h4>
         <ul class="f1-stage-list">
-          <li>Automated outlier clipping</li>
-          <li>Distribution-shift checks</li>
+          <li>Outlier &amp; fault detection</li>
+          <li>Drift &amp; shift checks</li>
           <li>Non-stationary filtering</li>
         </ul>
         <div class="f1-stage-plot">
-          <span class="f1-plot-label">FAULT ISOLATION (Δ &gt; 3σ)</span>
+          <span class="f1-plot-label">SIGNAL FILTERING &amp; FAULT ISOLATION</span>
           <svg
             class="f1-sparkline"
             viewBox="0 0 220 76"
@@ -135,12 +136,12 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         </p>
         <h4 class="f1-stage-title">Gaussian process emulators</h4>
         <ul class="f1-stage-list">
-          <li>Posterior UQ: μ ± 2σ ribbon</li>
-          <li>Physical priors</li>
-          <li>Aerodynamic mapping</li>
+          <li>Calibrated uncertainty bands</li>
+          <li>Physics-informed priors</li>
+          <li>Aerodynamic response mapping</li>
         </ul>
         <div class="f1-stage-plot">
-          <span class="f1-plot-label">RESPONSE SURFACE POSTERIOR</span>
+          <span class="f1-plot-label">GP POSTERIOR &amp; UNCERTAINTY</span>
           <svg
             class="f1-sparkline"
             viewBox="0 0 220 76"
@@ -175,12 +176,12 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         </p>
         <h4 class="f1-stage-title">Constrained optimisation</h4>
         <ul class="f1-stage-list">
-          <li>Regulatory margin</li>
-          <li>Risk-budget acquisition</li>
-          <li>Next-test / setup selection</li>
+          <li>Physical &amp; regulatory bounds</li>
+          <li>Uncertainty-aware search</li>
+          <li>Next-test &amp; setup selection</li>
         </ul>
         <div class="f1-stage-plot">
-          <span class="f1-plot-label">ACQUISITION α(x) · FIA BOUND</span>
+          <span class="f1-plot-label">OPTIMISATION · REGULATORY BOUND</span>
           <svg
             class="f1-sparkline"
             viewBox="0 0 220 76"
@@ -277,7 +278,8 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
         <p class="entry-date">02 · Surrogate emulation and active learning</p>
         <h3>Gaussian process aerodynamic mapping and Bayesian optimisation</h3>
         <p>
-          Wind-tunnel time, CFD compute, and track testing are all rationed by the sporting
+          Wind-tunnel time, computational fluid dynamics (CFD) simulations, and track testing are
+          all rationed by the sporting
           regulations. I build Gaussian process emulators that map aerodynamic response surfaces over
           many parameters at once, so that fewer evaluations are needed. Combined with constrained
           Bayesian optimisation, the emulators show which setups and geometries are worth testing next.
@@ -323,37 +325,9 @@ import f1MonacoImg from '../../assets/images/f1-vcarb-monaco.jpg';
     </article>
   </div>
 
-  <section class="research-section">
-    <p class="section-kicker">Link to the research</p>
-    <h2>The same statistics in cosmology and Formula 1</h2>
-    <p>
-      The domains differ, but the statistical problems are the same ones I worked on in cosmology:
-    </p>
-    <ul class="timeline-bullets">
-      <li>
-        <strong>Few, expensive evaluations:</strong> a single hydrodynamical simulation costs millions
-        of CPU hours, so Gaussian process and neural emulators
-        (<a href="/research/spk">SP(k)</a>, <a href="/research/flamingo">FLAMINGO</a>, and the <a href="https://arxiv.org/abs/2401.18072" target="_blank" rel="noreferrer">GODMAX</a> JAX emulator)
-        interpolate the parameter space instead. Wind-tunnel and CFD budgets in Formula 1 call for
-        the same approach.
-      </li>
-      <li>
-        <strong>Weak signals and regime shift:</strong> separating <a href="/research/spk">baryonic
-        systematics from the weak-lensing signal</a> in cosmology is a similar task to separating
-        aerodynamic performance from changing track conditions. Both require modelling structural
-        bias and correlated noise without overfitting.
-      </li>
-      <li>
-        <strong>Decisions near a hard limit:</strong> when the result has to stay inside a threshold,
-        a point estimate is not enough. The decision needs a calibrated predictive distribution,
-        whether the quantity is a regulatory margin or a cosmological parameter marginalised over
-        feedback (as in our <a href="/research/flamingo">FLAMINGO</a> and <a href="/research/tsz">tSZ tomography</a> analyses).
-      </li>
-    </ul>
-    <p class="section-nav">
-      <a href="/research">Cosmology &amp; astrophysics research →</a>
-      <span aria-hidden="true"> · </span>
-      <a href="/cv">Experience &amp; CV →</a>
-    </p>
-  </section>
+  <p class="section-nav">
+    <a href="/research">Cosmology &amp; astrophysics research →</a>
+    <span aria-hidden="true"> · </span>
+    <a href="/cv">Experience &amp; CV →</a>
+  </p>
 </BaseLayout>
