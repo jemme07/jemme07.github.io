@@ -13,5 +13,5 @@ export const siteMeta = {
   linkedinUrl: 'https://www.linkedin.com/in/jaime-salcido/',
   githubUrl: 'https://github.com/jemme07',
   adsUrl:
-    'https://scixplorer.org/search?ads_compat=1&d=astrophysics&fq=%7B%21type%3Daqp+v%3D%24fq_database%7D&fq=%7B%21type%3Daqp+v%3D%24fq_author%7D&fq_author=(author_facet_hier%3A%221%5C%2FSalcido%2C+J%5C%2FSalcido%2C+Jaime%22)&fq_database=(database%3A%22astronomy%22+OR+database%3A%22physics%22)&p=1&q=author%3A%22salcido%2C+j%22&sort=date+desc',
+    'https://scixplorer.org/search?ads_compat=1&d=astrophysics&fq=%7B%21type%3Daqp+v%3D%24fq_database%7D&fq=%7B%21type%3Daqp+v%3D%24fq_author%7D&fq_author=(%2A%3A%2A+NOT+author_facet_hier%3A%221%5C%2FSalcido%2C+J%5C%2FSalcido%2C+Jessica+M++O%22+NOT+author_facet_hier%3A%221%5C%2FSalcido%2C+J%5C%2FSalcido%2C+J++E%22+NOT+author_facet_hier%3A%221%5C%2FSalcido%2C+J%5C%2FSalcido%2C+Jessica+M%22)&fq_database=(database%3A%22astronomy%22+OR+database%3A%22physics%22)&p=1&q=author%3A%22salcido%2C+j%22&sort=date+desc',
 };
